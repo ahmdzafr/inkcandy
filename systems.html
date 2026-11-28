@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · MedCORE Systems</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.shelf-row{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:22px}
+@media (max-width:1000px){.shelf-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.shelf-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sys{text-decoration:none; display:flex; flex-direction:column; gap:12px}
+.sys .cov{aspect-ratio:3/4; border:var(--bw) solid var(--line); border-radius:calc(10px*var(--rs)) 16px 16px 10px; box-shadow:var(--sh); padding:14px; display:flex; flex-direction:column; justify-content:space-between; position:relative; transition:transform .3s var(--ease), box-shadow .3s var(--ease)}
+.sys:nth-child(odd) .cov{transform:rotate(-1.5deg)} .sys:nth-child(even) .cov{transform:rotate(1.5deg)}
+.sys:hover .cov{transform:translate(-3px,-6px) rotate(0); box-shadow:var(--sh-lg)}
+.sys .cov::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:3px; background:var(--line); opacity:.3}
+.sys .cov small{font:600 .66rem/1 var(--f-mono); color:var(--on-accent); opacity:.8}
+.sys .cov b{font:800 clamp(1.05rem,1.6vw,1.35rem)/1.05 var(--f-display); color:var(--on-accent); letter-spacing:-.02em}
+.sys .cov .no{font:800 2.4rem/1 var(--f-display); color:var(--on-accent); opacity:.35}
+.sys .bar{height:9px}
+.sys .meta{display:flex; justify-content:space-between; font-size:.82rem; color:var(--ink-3)}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="library" data-shelf="systems">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <nav id="shelf-nav"></nav>
+  <section class="card shelf-hero" style="--acc:linear-gradient(135deg,var(--mint),var(--sky)); --tint:linear-gradient(120deg,var(--mint-t),var(--sky-t))">
+    <div>
+      <div class="crumbs" style="margin:0"><a href="index.html">Home</a> / <a href="library.html">Library</a> / MedCORE Systems</div>
+      <h1>MedCORE <span class="grad-text">Systems.</span></h1>
+      <p class="lede">Ten organ-system books, laid out for print and for screen. Each one goes recognise, decide, act, in the order the exam tests it.</p>
+      <div class="row"><a class="btn btn-ink" href="resource.html?id=cardiology">Continue Cardiology <span data-icon="arrow"></span></a><a class="btn" href="mocks-drills.html">Drill a system</a></div>
+      <div class="facts"><span data-icon="layers">Ten systems</span><span data-icon="file">A4 print-ready</span></div>
+    </div>
+    <div class="big-ic" data-icon="layers"></div>
+  </section>
+  <section class="section" style="padding-top:48px; padding-bottom:20px">
+    <div class="section-head"><h2 style="margin:0">The shelf</h2>
+      <div class="seg" role="group" aria-label="Filter"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="started">Started</button><button aria-pressed="false" data-f="new">Not started</button></div></div>
+    <div class="shelf-row" id="row"></div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/shell.js?v=7"></script>
+<script>
+const SYS = [['Cardiology','coral',34],['Neurology','violet',18],['Respiratory','sky',52],['Dermatology','sun',0],['Urology','mint',8],['Gynaecology','lilac',0],['Obstetrics','tang',26],['Paediatrics','sun',0],['ENT','mint',71],['Ophthalmology','violet',0]];
+function draw(f){
+  const list = SYS.map((s,i)=>[...s,i]).filter(([,,p]) => f==='started' ? p>0 : f==='new' ? p===0 : true);
+  document.getElementById('row').innerHTML = list.map(([n,c,p,i]) => `<a class="sys reveal in" href="resource.html?id=${n.toLowerCase()}">
+    <div class="cov" style="background:var(--${c})"><small>MedCORE Systems</small><span class="no">${String(i+1).padStart(2,'0')}</span><b>${n}</b></div>
+    <div class="bar"><i style="width:${p}%"></i></div><div class="meta"><span>${p ? 'Read '+p+'%' : 'Not started'}</span><span>${p>=70?'Nearly done':''}</span></div></a>`).join('');
+}
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed', x===b)); draw(b.dataset.f); });
+draw('all');
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

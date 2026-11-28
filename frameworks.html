@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Frameworks and Interactive</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.ladder{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:24px; align-items:start}
+@media (max-width:900px){.ladder{grid-template-columns:minmax(0,1fr)}}
+.rungs{display:grid; gap:12px; margin:18px 0}
+.rung{display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; align-items:center; padding:14px 16px; border:var(--bw) solid var(--line); border-radius:var(--r); background:var(--surface); box-shadow:var(--sh-sm); animation:toastIn .45s var(--ease)}
+.rung .n{width:36px; height:36px; border-radius:calc(10px*var(--rs)); border:2px solid var(--line); display:grid; place-items:center; font:700 .86rem/1 var(--f-mono); background:var(--lilac)}
+.rung.locked{background:var(--surface-2); color:var(--ink-3); box-shadow:none; border-style:dashed; animation:none}
+.rung.locked .n{background:var(--surface)}
+.guesses{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+@media (max-width:560px){.guesses{grid-template-columns:minmax(0,1fr)}}
+.guesses button{justify-content:flex-start}
+.guesses button.ok{background:var(--mint)} .guesses button.no{background:var(--coral); opacity:.75}
+.pts{font:800 3.6rem/1 var(--f-display)}
+.frame{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
+@media (max-width:900px){.frame{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.frame{grid-template-columns:minmax(0,1fr)}}
+.frame .card{padding:18px}
+.frame .card b{font:600 .74rem/1 var(--f-mono); color:var(--ink-3)}
+.frame .card h4{margin:8px 0 6px}
+.frame .card p{margin:0; font-size:.9rem; color:var(--ink-2)}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="library" data-shelf="frameworks">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <nav id="shelf-nav"></nav>
+  <section class="card shelf-hero" style="--acc:var(--lilac); --tint:var(--lilac-t)">
+    <div>
+      <div class="crumbs" style="margin:0"><a href="index.html">Home</a> / <a href="library.html">Library</a> / Frameworks &amp; Interactive</div>
+      <h1>Frameworks &amp; <span class="hl violet">Interactive.</span></h1>
+      <p class="lede">Step-by-step tools for working a case from presentation to answer. Climb the Case Ladder: the fewer clues you need, the more points you keep.</p>
+      <div class="row"><a class="btn btn-ink" href="#ladder">Climb a case <span data-icon="ladder"></span></a><a class="btn" href="#frame">See the framework</a></div>
+      <div class="facts"><span data-icon="ladder">One clue at a time</span><span data-icon="spark">Points for speed</span></div>
+    </div>
+    <div class="big-ic" data-icon="ladder"></div>
+  </section>
+
+  <section class="section" id="ladder" style="padding-top:48px; scroll-margin-top:100px">
+    <div class="section-head"><h2 style="margin:0">Case Ladder</h2><p>Guess as soon as you think you know. A wrong guess costs a clue.</p></div>
+    <div class="ladder">
+      <div class="card">
+        <div class="row"><span class="tag violet">Case 01</span><span class="tag">Endocrinology</span></div>
+        <div class="rungs" id="rungs"></div>
+        <div class="row" style="margin-bottom:18px"><button class="btn btn-sm" id="more">Next clue <span data-icon="arrow"></span></button><span class="muted" id="msg" style="font-size:.9rem"></span></div>
+        <h4>Your diagnosis</h4>
+        <div class="guesses" id="guesses"></div>
+      </div>
+      <aside class="stack">
+        <div class="card tint-sun" style="text-align:center"><span class="eyebrow">Points left</span><div class="pts" id="pts">5</div><div class="bar sun" style="margin-top:10px"><i id="ptsBar" style="width:100%"></i></div></div>
+        <div class="card flat"><h4>How it scores</h4><p class="muted" style="margin:0;font-size:.9rem">Five points with one clue. Each extra clue or wrong guess costs one.</p><button class="btn btn-sm btn-ghost" id="reset" style="margin-top:12px">Start again</button></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="frame" style="padding-bottom:20px; scroll-margin-top:100px">
+    <div class="section-head"><h2 style="margin:0">Work any case in five steps</h2></div>
+    <div class="frame">
+      <div class="card tint-violet reveal"><b>01</b><h4>Who</h4><p>Age, sex and background narrow the list before any symptom.</p></div>
+      <div class="card tint-sky reveal" data-d="1"><b>02</b><h4>What changed</h4><p>The new symptom and how fast it came on.</p></div>
+      <div class="card tint-coral reveal" data-d="2"><b>03</b><h4>Red flags</h4><p>Anything that makes this dangerous now.</p></div>
+      <div class="card tint-sun reveal" data-d="3"><b>04</b><h4>Decide</h4><p>The single detail that settles it.</p></div>
+      <div class="card tint-mint reveal" data-d="4"><b>05</b><h4>Act</h4><p>The first thing you would do, in order.</p></div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/shell.js?v=7"></script>
+<script>
+const CASE = {
+  clues:['A 19-year-old has had two days of vomiting and abdominal pain.','For the past week they have been very thirsty and passing a lot of urine.','Their breathing is deep and fast.','Their breath smells of pear drops.','Glucose 28 mmol/L, blood ketones 5.2 mmol/L, pH 7.08.'],
+  options:['Acute appendicitis','Gastroenteritis','Diabetic ketoacidosis','Hyperosmolar hyperglycaemic state'],
+  answer:2,
+  why:'Thirst, polyuria and deep fast breathing, then high ketones with acidosis. Hyperosmolar state has little or no ketosis.'
+};
+let shown, pts, done;
+const msg = document.getElementById('msg');
+function draw(){
+  document.getElementById('rungs').innerHTML = CASE.clues.map((c,i)=> i<shown
+    ? `<div class="rung"><span class="n">${i+1}</span><span>${c}</span></div>`
+    : `<div class="rung locked"><span class="n">${i+1}</span><span>Locked clue</span></div>`).join('');
+  document.getElementById('pts').textContent = pts;
+  document.getElementById('ptsBar').style.width = (pts/5*100)+'%';
+  document.getElementById('more').disabled = done || shown>=CASE.clues.length;
+}
+function start(){
+  shown = 1; pts = 5; done = false; msg.textContent = '';
+  document.getElementById('guesses').innerHTML = CASE.options.map((o,i)=>`<button class="btn btn-sm" data-g="${i}">${o}</button>`).join('');
+  document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => guess(+b.dataset.g, b));
+  draw();
+}
+function guess(i, b){
+  if (done || b.disabled) return;
+  if (i === CASE.answer){
+    done = true; b.classList.add('ok'); shown = CASE.clues.length; draw();
+    msg.innerHTML = `<b style="color:var(--mint-d)">Right, with ${pts} point${pts===1?'':'s'}.</b> ${CASE.why}`;
+    const r = b.getBoundingClientRect(); burst(r.left+r.width/2, r.top, 30);
+  } else {
+    b.classList.add('no'); b.disabled = true; pts = Math.max(0, pts-1);
+    if (shown < CASE.clues.length) shown++;
+    msg.textContent = 'Not that. Here is another clue.'; draw();
+  }
+}
+document.getElementById('more').onclick = () => { if (shown < CASE.clues.length){ shown++; pts = Math.max(0, pts-1); draw(); } };
+document.getElementById('reset').onclick = start;
+start();
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

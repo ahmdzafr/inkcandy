@@ -1,0 +1,37 @@
+window.MCX_CATS = [
+  {id:'core-books', page:'core-books.html', name:'Core Books', color:'violet', icon:'book', blurb:'The main books, one per topic. Read to learn, then answer until it comes without looking.'},
+  {id:'mocks-drills', page:'mocks-drills.html', name:'Mocks & Drills', color:'mint', icon:'bolt', blurb:'Timed practice across every subject, with a full breakdown after each question.'},
+  {id:'past-papers', page:'past-papers.html', name:'Past Papers & Answer Keys', color:'sun', icon:'file', blurb:'Recalled papers, checked and keyed, so you practise on what was actually asked.'},
+  {id:'exam-intel', page:'exam-intelligence.html', name:'Exam Intelligence & Strategy', color:'tang', icon:'target', blurb:'What keeps coming back, and where the marks cluster.'},
+  {id:'quick-ref', page:'quick-reference.html', name:'Quick Reference', color:'sky', icon:'grid', blurb:'One-page sheets for thresholds, clusters and repeat topics.'},
+  {id:'frameworks', page:'frameworks.html', name:'Frameworks & Interactive', color:'lilac', icon:'ladder', blurb:'Step-by-step tools for working a case from presentation to answer.'},
+  {id:'systems', page:'systems.html', name:'MedCORE Systems', color:'grad', icon:'layers', blurb:'Ten organ-system books, laid out for print and for screen.'}
+];
+window.MCX_ITEMS = [
+  ['core-books','MCQ Architecture','How the exam is built, and how its questions are written','Book','resource.html?id=mcq-architecture'],
+  ['core-books','Forge Cards','100 high-yield cards with traps and rapid-fire checks','Cards','cards.html'],
+  ['core-books','Memory Master','Core file: learn it by recalling it, not rereading it','Book','resource.html?id=memory-master'],
+  ['core-books','Logic-First Bank','Clinical reasoning questions on high-yield topics only','Drill','drill.html'],
+  ['mocks-drills','MedCORE Question Bank','Eighteen subjects, a breakdown for every question','Drill','drill.html'],
+  ['past-papers','June 2025 paper','Recalled and keyed, 140 questions','Paper','past-papers.html'],
+  ['past-papers','December 2025 paper','Recalled and keyed, 200 questions','Paper','past-papers.html'],
+  ['past-papers','December 2025 recalled set','Second recall, 187 questions','Paper','past-papers.html'],
+  ['past-papers','May 2026 paper','Recalled and keyed, 200 questions','Paper','past-papers.html'],
+  ['exam-intel','Pattern Analysis','What repeated across four papers','Analysis','resource.html?id=pattern-analysis'],
+  ['exam-intel','High-Yield Topic Pool','Topics ranked by how often they are tested','Analysis','resource.html?id=high-yield-topic-pool'],
+  ['quick-ref','Cheat Card','The night-before sheet','Sheet','cheat-card.html'],
+  ['quick-ref','Magic Table','Thresholds and cut-offs in one table','Sheet','resource.html?id=magic-table'],
+  ['quick-ref','Symptom Clusters','Presentations grouped by what they point to','Sheet','resource.html?id=symptom-clusters'],
+  ['quick-ref','Repeat Offenders','Questions that keep coming back in past papers','Sheet','resource.html?id=repeat-offenders'],
+  ['frameworks','Case Ladder','Climb a case one clue at a time','Tool','drill.html'],
+  ['systems','Cardiology','Systems book','System','resource.html?id=cardiology'],
+  ['systems','Neurology','Systems book','System','resource.html?id=neurology'],
+  ['systems','Respiratory','Systems book','System','resource.html?id=respiratory'],
+  ['systems','Dermatology','Systems book','System','resource.html?id=dermatology'],
+  ['systems','Urology','Systems book','System','resource.html?id=urology'],
+  ['systems','Gynaecology','Systems book','System','resource.html?id=gynaecology'],
+  ['systems','Obstetrics','Systems book','System','resource.html?id=obstetrics'],
+  ['systems','Paediatrics','Systems book','System','resource.html?id=paediatrics'],
+  ['systems','ENT','Systems book','System','resource.html?id=ent'],
+  ['systems','Ophthalmology','Systems book','System','resource.html?id=ophthalmology']
+].map(([cat,title,desc,type,href]) => ({cat,title,desc,type,href}));

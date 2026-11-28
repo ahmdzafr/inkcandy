@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Forge Cards</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+/* ── Original Forge Cards page stylesheet (from site/resources/standalone-htmls-forge-master.html), unchanged except --nav-h ── */
+:root{
+  --med-gold:var(--c2); --gold:var(--c2); --anat-orange:var(--c2);
+  --surg-crimson:var(--c1); --pharm-rose:var(--c1); --derm-sienna:var(--c1); --forensic-umber:var(--c1);
+  --peds-teal:var(--c3); --ent-cyan:var(--c3); --physio-green:var(--c3);
+  --path-blue:var(--c4); --opth-indigo:var(--c4); --gyn-purple:var(--c4); --comm-slate:var(--c4);
+  --accent-red:var(--bad); --text-muted:var(--muted);
+  --faint:color-mix(in srgb,var(--ink) 45%,transparent);
+  --hair:color-mix(in srgb,var(--ink) 14%,transparent);
+  --well:color-mix(in srgb,var(--ink) 4%,var(--bg));
+  --ink-2:color-mix(in srgb,var(--ink) 78%,transparent);
+  --sb-w:300px;
+  --nav-h:77px;
+}
+.tool{position:sticky;top:var(--nav-h);z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:var(--bw) solid var(--ink)}
+.tool .wrap{display:flex;align-items:center;gap:9px;padding:9px 0;flex-wrap:wrap}
+.tool .grow{flex:1}
+.tool .tool-status{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44ch}
+.forge-main{margin-left:var(--sb-w);padding:26px 24px 60px;font-size:.95rem;transition:margin .25s var(--ease)}
+body.forge-nav-hidden .forge-main{margin-left:0}
+.forge-main .card{padding:0;width:210mm;max-width:100%;margin:0 auto 30px;background:var(--surface);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);position:relative;overflow:visible;display:flex;flex-direction:column;animation:cardEnter .4s var(--ease) both;break-inside:avoid}
+@keyframes cardEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.forge-main .card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--subject-color,var(--c2));border-radius:calc(var(--radius) - 3px) calc(var(--radius) - 3px) 0 0}
+.card-header{padding:9mm 12mm 5mm;border-bottom:2px solid var(--hair);position:relative;border-radius:calc(var(--radius) - 3px) calc(var(--radius) - 3px) 0 0}
+.subject-trail{font-family:var(--font-mono);font-size:7pt;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);margin-bottom:4px}
+.topic-name{font-family:var(--font-display);font-weight:var(--dw);text-transform:var(--case);letter-spacing:var(--track);line-height:1.1;font-size:15.5pt;color:var(--ink);margin:0 0 6px}
+.card-meta{display:flex;align-items:center;gap:8px;font-size:7pt;flex-wrap:wrap}
+.yield-stars{font-size:8pt;letter-spacing:1px;background:var(--c2);color:var(--on-accent);border:2px solid var(--ink);border-radius:calc(999px*var(--rs));padding:1px 8px;font-weight:700}
+.frequency-badge{background:var(--c1);color:var(--on-accent);border:2px solid var(--ink);border-radius:calc(999px*var(--rs));padding:1px 8px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:6.5pt}
+.syllabus-code{color:var(--faint);font-family:var(--font-mono);font-size:7pt}
+.zones{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.zone{padding:4mm 5mm;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);position:relative;display:flex;flex-direction:column;transition:background .2s var(--ease)}
+.zone:hover{background:color-mix(in srgb,var(--c2) 5%,transparent)}
+.zone:last-child,.zone:nth-child(3n){border-right:none}
+.zone-header{display:flex;align-items:center;gap:6px;margin-bottom:3mm;padding-bottom:2mm;border-bottom:1px solid var(--hair)}
+.zone-marker{width:19px;height:19px;border-radius:calc(999px*var(--rs));border:2px solid var(--ink);background:var(--c2);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:6pt;font-weight:700;flex-shrink:0}
+.zone-title{font-family:var(--font-mono);font-size:7pt;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--faint)}
+.zone-content{flex:1;font-size:8pt;line-height:1.45;color:var(--ink-2)}
+.zone-oneliner{grid-column:1/-1;grid-row:1;padding:5mm 12mm;background:var(--well);border-bottom:1px solid var(--hair);text-align:center;position:relative;overflow:hidden}
+.zone-oneliner .zone-content{font-family:var(--font-body);font-size:11pt;font-weight:600;font-style:italic;color:var(--ink);line-height:1.5}
+.zone-core{grid-column:1/-1;grid-row:2;padding:4mm 8mm}
+.zone-attack{grid-column:1/3;grid-row:3}
+.zone-memory{grid-column:3;grid-row:3}
+.zone-trap{grid-column:1/3;grid-row:4}
+.zone-trigger{grid-column:3;grid-row:4}
+.zone-links{grid-column:1;grid-row:5}
+.zone-rapid{grid-column:2/4;grid-row:5}
+.zone-confidence{grid-column:1/-1;grid-row:6;flex-direction:row;align-items:center;gap:8px;padding:3mm 8mm;background:var(--well)}
+.forge-main table{width:100%;border-collapse:collapse;font-size:6.8pt;line-height:1.3;margin:2mm 0}
+.forge-main th{background:var(--well);color:var(--ink);font-family:var(--font-mono);font-weight:700;text-align:left;padding:1.5mm 2mm;border-bottom:2px solid var(--ink);font-size:6pt;text-transform:uppercase;letter-spacing:.05em}
+.forge-main td{padding:1.2mm 2mm;border-bottom:1px solid var(--hair);vertical-align:top}
+.forge-main tr:hover td{background:color-mix(in srgb,var(--c3) 6%,transparent)}
+.forge-main td strong,.forge-main td b{color:var(--ink);font-weight:800}
+.attack-pattern{margin-bottom:1.5mm;padding-left:8px;border-left:2px solid var(--hair);transition:border-color .2s,padding-left .2s var(--ease)}
+.attack-pattern:hover{border-left-color:var(--c1);padding-left:10px}
+.attack-pattern-label{font-family:var(--font-mono);font-size:6pt;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:.5mm}
+.attack-pattern-text{font-size:7.5pt;color:var(--ink-2);line-height:1.35}
+.disguise-box,.distractor-box{background:var(--well);border-left:3px solid var(--c1);padding:1.5mm 3mm;margin-top:2mm;font-size:7.2pt;border-radius:0 var(--pill) var(--pill) 0;transition:border-left-width .2s}
+.disguise-box .label,.distractor-box .label{font-family:var(--font-mono);font-weight:700;color:var(--faint);font-size:6pt;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5mm}
+.trap-item{margin-bottom:2.5mm;padding-bottom:2mm;border-bottom:1px solid var(--hair)}
+.trap-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.trap-wrong{color:var(--bad);font-weight:800;font-size:7.2pt;margin-bottom:.5mm;display:flex;align-items:flex-start;gap:3px}
+.trap-wrong::before{content:'\2715';font-weight:700;flex-shrink:0;margin-top:1px}
+.trap-right{color:var(--ok);font-size:7.2pt;font-weight:600;padding-left:10px;line-height:1.35;position:relative}
+.trap-right::before{content:'\2192';position:absolute;left:0;color:var(--ok);font-weight:700}
+.trap-right strong{color:var(--ok);font-weight:800}
+.anchor-box{background:var(--well);border:2px solid var(--hair);border-radius:calc(var(--radius)*.55);padding:2.5mm 3mm;margin-bottom:1.5mm;transition:border-color .2s,box-shadow .2s}
+.anchor-mnemonic{font-family:var(--font-mono);font-weight:700;font-size:8pt;color:var(--on-accent);background:var(--c3);border:2px solid var(--ink);display:inline-block;border-radius:calc(999px*var(--rs));padding:1px 8px;letter-spacing:.08em;margin-bottom:1mm}
+.anchor-desc{font-size:7pt;color:var(--ink-2);line-height:1.35}
+.trigger-box{background:var(--well);border:2px solid var(--hair);border-radius:calc(var(--radius)*.55);padding:2.5mm 3mm;transition:border-color .2s,box-shadow .2s}
+.trigger-text{font-size:7.5pt;font-style:italic;color:var(--ink-2);line-height:1.4}
+.trigger-text em{color:var(--ink);font-weight:800;font-style:normal;background:linear-gradient(transparent 55%,color-mix(in srgb,var(--c4) 45%,transparent) 55%);padding:0 2px;border-radius:calc(3px*var(--rs))}
+.link-item{display:flex;align-items:flex-start;gap:4px;margin-bottom:1.2mm;font-size:7pt;line-height:1.3;font-weight:600;color:var(--ink-2);transition:transform .15s var(--ease)}
+.link-item:hover{transform:translateX(2px)}
+.link-arrow{color:var(--c1);font-weight:800;flex-shrink:0;font-size:6pt}
+.link-reason{color:var(--faint);font-size:6.5pt;font-weight:500}
+.mcq{margin-bottom:2mm;padding-bottom:2mm;border-bottom:1px dashed var(--hair)}
+.mcq:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.mcq-q{font-size:7.2pt;font-weight:600;color:var(--ink-2);margin-bottom:.8mm;line-height:1.35}
+.mcq-q-num{color:var(--on-accent);background:var(--c2);border-radius:calc(4px*var(--rs));padding:0 3px;font-weight:800;font-family:var(--font-mono);font-size:6.5pt}
+.mcq-options{font-size:6.5pt;color:var(--faint);margin-bottom:.8mm;line-height:1.45;font-family:var(--font-mono)}
+.mcq-answer{font-size:7pt;color:var(--ok);font-weight:800;padding-left:4px}
+.mcq-why{font-size:6.5pt;color:var(--faint);margin-left:4px;font-weight:500}
+.confidence-prompt{font-family:var(--font-body);font-size:8.5pt;font-style:italic;font-weight:600;color:var(--ink-2)}
+.confidence-stars{font-size:12pt;letter-spacing:3px;cursor:pointer;margin-left:auto;transition:color .2s;user-select:none}
+.card-footer{padding:3mm 12mm;border-top:2px solid var(--hair);font-size:6pt;color:var(--faint);font-family:var(--font-mono);text-align:center;background:var(--well);border-radius:0 0 calc(var(--radius) - 3px) calc(var(--radius) - 3px)}
+.forge-brand{position:absolute;bottom:3mm;right:12mm;font-family:var(--font-mono);font-size:5.5pt;font-weight:700;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;transition:color .2s}
+.forge-main .card:hover .forge-brand{color:var(--ink-2)}
+.forge-nav{position:fixed;left:0;top:0;bottom:0;width:var(--sb-w);z-index:41;border-right:var(--bw) solid var(--ink);display:flex;flex-direction:column;padding-top:calc(var(--nav-h) + 54px);transition:transform .25s var(--ease)}
+body.forge-nav-hidden .forge-nav{transform:translateX(-102%)}
+.forge-nav-head{padding:14px 14px 12px;border-bottom:2px solid var(--hair)}
+.forge-nav-title{font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:8px}
+.forge-nav-count{margin-left:auto;color:var(--on-accent);background:var(--c2);border:2px solid var(--ink);border-radius:calc(999px*var(--rs));padding:0 8px;font-variant-numeric:tabular-nums}
+.forge-search{width:100%;margin-top:10px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);padding:.6em 1.1em;font-family:var(--font-body);font-size:.85rem;outline:none;transition:box-shadow .2s}
+.forge-nav-actions{display:flex;gap:6px;margin-top:10px}
+.forge-nav-actions button{flex:1;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-size:.72rem;padding:.55em .3em;cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.forge-nav-actions button:hover{background:var(--c2);color:var(--on-accent)}
+.forge-nav-status{margin-top:8px;font-family:var(--font-mono);font-size:.62rem;color:var(--faint);letter-spacing:.05em}
+.forge-nav-list{flex:1;overflow-y:auto;padding:8px 0 24px;overscroll-behavior:contain}
+.forge-nav-group{padding:14px 14px 6px;font-family:var(--font-mono);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.forge-nav-item{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;cursor:pointer;font-size:.8rem;font-weight:600;color:var(--ink-2);border-left:3px solid transparent;transition:all .15s var(--ease);line-height:1.35}
+.forge-nav-item:hover{background:var(--well);border-left-color:var(--hair)}
+.forge-nav-item.active{color:var(--ink);font-weight:800}
+.forge-nav-dot{width:9px;height:9px;border-radius:calc(999px*var(--rs));border:1.5px solid var(--ink);flex:none}
+.forge-nav-num{font-family:var(--font-mono);font-size:.65rem;color:var(--faint);width:28px;flex:none;text-align:right}
+.forge-nav-item.hidden-item{display:none}
+body.forge-single .forge-main .card{display:none!important}
+body.forge-single .forge-main .card.forge-active{display:flex!important}
+body.forge-reading{--sb-w:0px}
+body.forge-reading .forge-nav,body.forge-reading .tool,body.forge-reading .kbd-hint{display:none!important}
+body.forge-reading .forge-main .card{display:flex!important;width:100%;max-width:900px}
+.reading-exit{position:fixed;bottom:64px;right:24px;z-index:400;display:none;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--c3);color:var(--on-accent);font-weight:700;font-size:.85rem;padding:.6em 1.1em;border-radius:calc(12px*var(--rs));cursor:pointer;box-shadow:var(--shadow)}
+body.forge-reading .reading-exit{display:inline-flex}
+.kbd-hint{position:fixed;bottom:64px;left:calc(50% + var(--sb-w)/2);transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:12px;border:2px solid var(--ink);background:var(--surface);padding:7px 14px;font-family:var(--font-mono);font-size:.64rem;color:var(--faint);white-space:nowrap;opacity:.85}
+.kbd-hint kbd{font-family:var(--font-mono);border:1.5px solid var(--ink);border-bottom-width:3px;border-radius:calc(5px*var(--rs));padding:0 4px;color:var(--ink)}
+.preview-note{max-width:210mm;margin:0 auto 22px}
+body.forge-page .tool,body.forge-page .site-footer{margin-left:var(--sb-w);transition:margin .25s var(--ease)}
+body.forge-nav-hidden .tool,body.forge-nav-hidden .site-footer{margin-left:0}
+@media screen and (max-width:900px){
+  .forge-main{margin-left:0;padding:18px 14px 60px}
+  .forge-nav{transform:translateX(-104%);width:min(300px,86vw);box-shadow:var(--shadow-hover)}
+  body.nav-open .forge-nav{transform:none}
+  body.forge-page .tool,body.forge-page .site-footer{margin-left:0}
+  .kbd-hint{display:none}
+}
+@media screen and (max-width:640px){
+  .tool .grow,.tool .tool-status{display:none}
+  .zones{grid-template-columns:1fr}
+  .zones>.zone{grid-column:auto;grid-row:auto}
+  .zone{border-right:none}
+  .zone-content{font-size:12pt;line-height:1.55;overflow-x:auto}
+  .forge-main table{font-size:9pt}
+  .card-header,.zone-core,.zone-oneliner,.card-footer{padding-left:16px;padding-right:16px}
+  .topic-name{font-size:1.35rem}
+  .mcq-q,.trap-wrong,.trap-right{font-size:1rem}
+  .mcq-options,.mcq-answer,.mcq-why,.attack-pattern-text,.trigger-text,.anchor-desc,.disguise-box,.distractor-box,.link-item{font-size:.92rem}
+}
+@media print{
+  .tool,.forge-nav,.kbd-hint,.reading-exit,.preview-note{display:none!important}
+  .forge-main{margin-left:0!important;padding:0!important}
+  .forge-main .card{width:190mm;margin:0;box-shadow:none;border-radius:0;animation:none!important;display:flex!important;page-break-after:always}
+  @page{size:A4;margin:10mm}
+}
+@media(prefers-reduced-motion:reduce){.forge-main .card{animation:none!important}}
+</style>
+<link rel="stylesheet" href="assets/candy-ink-kit.css">
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="cards" class="forge-page">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+
+<div class="tool">
+  <div class="wrap">
+    <button class="btn sm ghost" id="navToggle" title="Toggle card index" aria-expanded="true">☰ Index</button>
+    <button class="btn sm ghost" id="sitePrev" title="Previous card (←)">← Prev</button>
+    <button class="btn sm ghost" id="siteNext" title="Next card (→)">Next →</button>
+    <button class="btn sm ghost" id="siteReadingToggle" title="Toggle reading mode (R)">Read</button>
+    <button class="btn sm ghost" id="sitePrint" title="Print deck">Print</button>
+    <span class="grow"></span>
+    <span class="tool-status" id="toolStatus">Master deck · keyboard: ← → · / search · R read · S shuffle</span>
+  </div>
+</div>
+
+<aside class="forge-nav" id="forgeNav" aria-label="Forge card index">
+  <div class="forge-nav-head">
+    <div class="forge-nav-title">Forge Card Index <span class="forge-nav-count" id="forgeCount">3</span></div>
+    <input class="forge-search" id="forgeSearch" type="text" placeholder="Filter cards by topic…" autocomplete="off" />
+    <div class="forge-nav-actions">
+      <button id="forgeShowAll" title="Show all cards">Show All</button>
+      <button id="forgeShuffle" title="Random card (S)">Shuffle</button>
+      <button id="forgePrev" title="Previous card">← Prev</button>
+      <button id="forgeNext" title="Next card">Next →</button>
+    </div>
+    <div class="forge-nav-status" id="forgeStatus">All cards visible</div>
+  </div>
+  <div class="forge-nav-list" id="forgeNavList"></div>
+</aside>
+
+<button class="reading-exit" id="readingExit" title="Exit reading mode (Esc)">Exit reading</button>
+<div class="kbd-hint" id="kbdHint"><span><kbd>←</kbd> <kbd>→</kbd> navigate</span> <span><kbd>/</kbd> search</span> <span><kbd>R</kbd> read</span> <span><kbd>S</kbd> shuffle</span> <span><kbd>Esc</kbd> exit</span></div>
+
+<main class="forge-main" id="forgeMain">
+<div class="callout note preview-note no-print"><span class="ic" data-icon="eye"></span><h4>Restyle preview: cards 01 to 03 of 100</h4><p>Card text and markup are copied unchanged from your Forge Master file. Only the stylesheet bridge is new, so all 100 cards pick up this look when the bridge is added to the real page.</p></div>
+
+<article class="card" style="--subject-color: var(--med-gold);">
+  <header class="card-header">
+    <div class="subject-trail">Medicine › Cardiology</div>
+    <h1 class="topic-name">ACS: STEMI &amp; NSTEMI</h1>
+    <div class="card-meta">
+      <span class="yield-stars">★★★★★</span>
+      <span class="frequency-badge">Very High</span>
+      <span class="syllabus-code">CVS-IHD/ACS</span>
+    </div>
+  </header>
+  <div class="zones">
+    <div class="zone zone-oneliner">
+      <div class="zone-content">
+        ST elevation on ECG in a patient with ischemic chest pain = STEMI = immediate reperfusion (Primary PCI if &lt;90 min, else fibrinolysis if &lt;12h and no contraindications). Do NOT wait for troponin.
+      </div>
+    </div>
+    <div class="zone zone-core">
+      <div class="zone-header"><div class="zone-marker">II</div><div class="zone-title">Core Concept</div></div>
+      <div class="zone-content">
+        <table>
+          <thead><tr><th>Feature</th><th>Stable Angina</th><th>NSTEMI</th><th>STEMI</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Trigger</strong></td><td>Exertion</td><td>Rest</td><td>Rest</td></tr>
+            <tr><td><strong>ECG</strong></td><td>ST depression</td><td>ST dep / T inv</td><td><strong>Regional ST elevation</strong></td></tr>
+            <tr><td><strong>Troponin</strong></td><td>Negative</td><td><strong>Elevated</strong></td><td>Elevated (don't wait)</td></tr>
+            <tr><td><strong>Priority</strong></td><td>Outpatient</td><td>Risk-stratify</td><td><strong>Reperfusion NOW</strong></td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th>Post-MI Complication</th><th>Timing</th><th>Key Clue</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Acute MR</strong></td><td>2-7 days</td><td>Murmur + pulmonary edema</td></tr>
+            <tr><td><strong>VSD</strong></td><td>3-5 days</td><td>Harsh murmur + shock</td></tr>
+            <tr><td><strong>Free-wall rupture</strong></td><td>3-5 days</td><td>Tamponade / PEA collapse</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:6.5pt;color:var(--text-muted);margin-top:1mm;"><strong style="color:var(--gold);">RV Infarct Triad:</strong> Inferior STEMI + hypotension + clear lungs + raised JVP → FLUIDS, NO nitrates</p>
+      </div>
+    </div>
+    <div class="zone zone-attack">
+      <div class="zone-header"><div class="zone-marker">III</div><div class="zone-title">Exam Attack Map</div></div>
+      <div class="zone-content">
+        <div class="attack-pattern"><div class="attack-pattern-label">Pattern 1</div><div class="attack-pattern-text">Classic chest pain + ST elevation → "Best next step?" → Reperfusion (PCI vs fibrinolysis based on time)</div></div>
+        <div class="attack-pattern"><div class="attack-pattern-label">Pattern 2</div><div class="attack-pattern-text">Chest pain + ST depression + elevated troponin → NSTEMI → antithrombotics + risk stratification</div></div>
+        <div class="attack-pattern"><div class="attack-pattern-label">Pattern 3</div><div class="attack-pattern-text">Post-MI + new murmur + shock → mechanical complication (discriminate VSD vs MR vs rupture)</div></div>
+        <div class="disguise-box"><div class="label">Favorite Disguise</div>Atypical chest pain in diabetic/elderly woman — dyspnea, fatigue, epigastric discomfort without chest pain</div>
+        <div class="distractor-box"><div class="label">Classic Distractor</div>"Wait for troponin before starting treatment" — troponin rises 4-6h after onset</div>
+      </div>
+    </div>
+    <div class="zone zone-memory">
+      <div class="zone-header"><div class="zone-marker">IV</div><div class="zone-title">Memory Anchor</div></div>
+      <div class="zone-content">
+        <div class="anchor-box"><div class="anchor-mnemonic">STEPS</div><div class="anchor-desc"><strong>S</strong>T elevation → act NOW<br><strong>T</strong>ime &lt; 90 min → PCI<br><strong>E</strong>lse &lt; 12h → Fibrinolysis<br><strong>P</strong>ost-fibrinolysis: reassess<br><strong>S</strong>erial ECGs</div></div>
+        <div class="anchor-box"><div class="anchor-mnemonic">HARSH</div><div class="anchor-desc"><strong>H</strong>arsh + shock = VSD<br><strong>A</strong>pical + edema = MR<br><strong>R</strong>upture = collapse</div></div>
+        <div class="anchor-box" style="margin-bottom:0;"><div class="anchor-mnemonic">NOSE</div><div class="anchor-desc"><strong>N</strong>itrates = NO<br><strong>O</strong>bserve JVP (raised)<br><strong>S</strong>upine + fluids<br><strong>E</strong>xtend preload</div></div>
+      </div>
+    </div>
+    <div class="zone zone-trap">
+      <div class="zone-header"><div class="zone-marker">V</div><div class="zone-title">Trap Field</div></div>
+      <div class="zone-content">
+        <div class="trap-item"><div class="trap-wrong">Wait for troponin before acting in STEMI</div><div class="trap-right"><strong>Reality:</strong> Diagnostic STEMI ECG demands immediate reperfusion. Troponin rises 4-6h after onset. <strong>The ECG is the decision-changing clue.</strong></div></div>
+        <div class="trap-item"><div class="trap-wrong">Oxygen for every chest pain patient</div><div class="trap-right"><strong>Reality:</strong> Routine oxygen in normoxic patients is NOT indicated. Give ONLY if hypoxic or distressed. <strong>Normal saturation = no routine oxygen.</strong></div></div>
+        <div class="trap-item"><div class="trap-wrong">Nitrates in RV infarct</div><div class="trap-right"><strong>Reality:</strong> Inferior STEMI + hypotension + raised JVP = RV infarction. RV is preload-dependent. <strong>Give FLUIDS, not nitrates.</strong></div></div>
+        <div class="trap-item"><div class="trap-wrong">Fibrinolysis in NSTEMI</div><div class="trap-right"><strong>Reality:</strong> Fibrinolysis is for STEMI (complete occlusion), NOT NSTEMI. <strong>No ST elevation = no fibrinolysis.</strong></div></div>
+      </div>
+    </div>
+    <div class="zone zone-trigger">
+      <div class="zone-header"><div class="zone-marker">VI</div><div class="zone-title">Clinical Trigger</div></div>
+      <div class="zone-content">
+        <div class="trigger-box"><div class="trigger-text">"When you see <em>crushing retrosternal chest pain + diaphoresis + regional ST elevation</em>, immediately activate the STEMI pathway. The discriminator is the ECG — ST elevation = complete occlusion = time is myocardium."</div></div>
+        <div class="trigger-box" style="margin-top:2mm;"><div class="trigger-text">"When you see <em>inferior STEMI + hypotension + clear lungs + raised JVP</em>, think RV infarction. Give fluids, avoid nitrates."</div></div>
+        <div class="trigger-box" style="margin-top:2mm;"><div class="trigger-text">"When you see <em>post-MI patient (day 2-7) + new murmur</em>, discriminate: pulmonary edema = acute MR, shock = VSD, collapse = free-wall rupture."</div></div>
+      </div>
+    </div>
+    <div class="zone zone-links">
+      <div class="zone-header"><div class="zone-marker">VII</div><div class="zone-title">Cross-Links</div></div>
+      <div class="zone-content">
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Heart Failure</strong><div class="link-reason">Acute MR → pulmonary edema overlap</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>ECG Localization</strong><div class="link-reason">II,III,aVF = RCA; V1-V4 = LAD</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Antiplatelet Pharmacology</strong><div class="link-reason">Aspirin, clopidogrel, heparin in ACS</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Aortic Dissection</strong><div class="link-reason">Must exclude before fibrinolysis</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Pericarditis</strong><div class="link-reason">Diffuse ST elevation vs regional</div></div></div>
+      </div>
+    </div>
+    <div class="zone zone-rapid">
+      <div class="zone-header"><div class="zone-marker">VIII</div><div class="zone-title">Rapid Fire</div></div>
+      <div class="zone-content">
+        <div class="mcq"><div class="mcq-q"><span class="mcq-q-num">Q1.</span> 58M, crushing chest pain 70 min, ST elevation II/III/aVF, BP 110/70. PCI center 3h away. Best next step?</div><div class="mcq-options">A) Wait for troponin &nbsp; B) Morphine only &nbsp; C) Fibrinolysis &nbsp; D) Transfer for PCI &nbsp; E) Stress test</div><div class="mcq-answer">→ C <span class="mcq-why">STEMI + PCI &gt;90min + onset &lt;12h → fibrinolysis. ST elevation is diagnostic — don't wait for troponin.</span></div></div>
+        <div class="mcq"><div class="mcq-q"><span class="mcq-q-num">Q2.</span> 62M inferior STEMI, hypotension (85/50), clear lungs, raised JVP. Management?</div><div class="mcq-options">A) Furosemide &nbsp; B) Nitroglycerin &nbsp; C) Saline bolus &nbsp; D) Dopamine &nbsp; E) Emergency PCI</div><div class="mcq-answer">→ C <span class="mcq-why">RV infarct triad → preload dependent. FLUIDS first. Nitrates/diuretics → collapse.</span></div></div>
+        <div class="mcq"><div class="mcq-q"><span class="mcq-q-num">Q3.</span> 55F anterior STEMI 4 days ago, sudden pulmonary edema + pansystolic murmur at apex radiating to axilla. Diagnosis?</div><div class="mcq-options">A) VSD &nbsp; B) Acute MR &nbsp; C) Free-wall rupture &nbsp; D) Aneurysm &nbsp; E) Aortic regurg</div><div class="mcq-answer">→ B <span class="mcq-why">Apex murmur + pulmonary edema = acute MR (papillary muscle rupture). VSD = harsh + shock.</span></div></div>
+      </div>
+    </div>
+    <div class="zone zone-confidence">
+      <div class="zone-header" style="margin-bottom:0;"><div class="zone-marker">IX</div><div class="zone-title">Confidence Check</div></div>
+      <div class="confidence-prompt">"Can I explain the ACS spectrum, reperfusion decision, and post-MI complications in 60 seconds?"</div>
+      <div class="confidence-stars">☆☆☆☆☆</div>
+    </div>
+  </div>
+  <footer class="card-footer">Dec 2025 · May 2026 Intel (177 MCQs) · Core-bank Q1+Q3 repeat · MedCORE Day 22 · Hybrid Drill Sheet ACS</footer>
+  <div class="forge-brand">Forge Card 01</div>
+</article>
+
+<article class="card" style="--subject-color: var(--med-gold);">
+  <header class="card-header">
+    <div class="subject-trail">Medicine › Renal</div>
+    <h1 class="topic-name">Acute Kidney Injury (AKI)</h1>
+    <div class="card-meta">
+      <span class="yield-stars">★★★★★</span>
+      <span class="frequency-badge">Very High</span>
+      <span class="syllabus-code">Renal-AKI/CKD</span>
+    </div>
+  </header>
+  <div class="zones">
+    <div class="zone zone-oneliner">
+      <div class="zone-content">
+        AKI discrimination: Pre-renal (FeNa &lt;1%, osm &gt;500) = hypoperfusion → fluids; ATN (FeNa &gt;2%, osm &lt;350, muddy brown casts) → stop nephrotoxins; Post-renal = obstruction → relieve. Hyperkalemia + ECG changes → IV calcium gluconate FIRST, then shift K+, then remove K+ (dialysis if anuric).
+      </div>
+    </div>
+    <div class="zone zone-core">
+      <div class="zone-header"><div class="zone-marker">II</div><div class="zone-title">Core Concept</div></div>
+      <div class="zone-content">
+        <table>
+          <thead><tr><th>Parameter</th><th>Pre-Renal</th><th>ATN</th><th>Post-Renal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>FeNa</strong></td><td>&lt; 1%</td><td><strong>&gt; 2%</strong></td><td>Variable</td></tr>
+            <tr><td><strong>Osmolality</strong></td><td>&gt; 500</td><td><strong>&lt; 350</strong></td><td>Variable</td></tr>
+            <tr><td><strong>Casts</strong></td><td>Hyaline</td><td><strong>Muddy brown</strong></td><td>Normal/RBCs</td></tr>
+            <tr><td><strong>Cause</strong></td><td>Hypoperfusion</td><td>Nephrotoxin</td><td>Obstruction</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th>Hyperkalemia Step</th><th>Action</th><th>Mechanism</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. FIRST</strong></td><td><strong>IV Calcium Gluconate</strong></td><td>Membrane stabilization</td></tr>
+            <tr><td><strong>2. THEN</strong></td><td>Insulin + Dextrose ± B2 agonist</td><td>Shift K+ into cells</td></tr>
+            <tr><td><strong>3. DEFINITIVE</strong></td><td>Hemodialysis / Kayexalate</td><td>Remove K+ from body</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:6.5pt;color:var(--text-muted);margin-top:1mm;"><strong style="color:var(--gold);">ECG Progression:</strong> Peaked T waves → widened QRS → sine wave → VF | <strong style="color:var(--gold);">Dialysis (AEIOU):</strong> Acidosis, Electrolytes, Intoxication, Overload, Uremia</p>
+      </div>
+    </div>
+    <div class="zone zone-attack">
+      <div class="zone-header"><div class="zone-marker">III</div><div class="zone-title">Exam Attack Map</div></div>
+      <div class="zone-content">
+        <div class="attack-pattern"><div class="attack-pattern-label">Pattern 1</div><div class="attack-pattern-text">Oliguria + dehydration + elevated urea/Cr → Pre-renal AKI → FeNa &lt;1% confirms</div></div>
+        <div class="attack-pattern"><div class="attack-pattern-label">Pattern 2</div><div class="attack-pattern-text">Aminoglycosides/contrast → rising Cr → ATN → muddy brown casts, FeNa &gt;2%</div></div>
+        <div class="attack-pattern"><div class="attack-pattern-label">Pattern 3</div><div class="attack-pattern-text">Elderly male + anuria alternating with polyuria → Post-renal → hydronephrosis on US</div></div>
+        <div class="attack-pattern"><div class="attack-pattern-label">Pattern 4</div><div class="attack-pattern-text">CKD + K+ 6.8 + peaked T waves + widened QRS → "Immediate management?" → IV calcium gluconate</div></div>
+        <div class="disguise-box"><div class="label">Favorite Disguise</div>Pre-renal vs ATN in sepsis — both coexist. Diuretics raise FeNa (falsely elevated); use FEurea instead</div>
+        <div class="distractor-box"><div class="label">Classic Distractor</div>"Start dialysis immediately" — calcium gluconate must come FIRST to stabilize the membrane</div>
+      </div>
+    </div>
+    <div class="zone zone-memory">
+      <div class="zone-header"><div class="zone-marker">IV</div><div class="zone-title">Memory Anchor</div></div>
+      <div class="zone-content">
+        <div class="anchor-box"><div class="anchor-mnemonic">C-S-R</div><div class="anchor-desc"><strong>C</strong>alcium FIRST (membrane)<br><strong>S</strong>hift K+ with insulin/dextrose<br><strong>R</strong>emove K+ with dialysis</div></div>
+        <div class="anchor-box"><div class="anchor-mnemonic">MUD</div><div class="anchor-desc"><strong>M</strong>uddy brown casts<br><strong>U</strong>rine osm &lt; 350<br><strong>D</strong>iuretic-confounded? Use FEurea</div></div>
+        <div class="anchor-box" style="margin-bottom:0;"><div class="anchor-mnemonic">LOW Ca, HIGH PTH</div><div class="anchor-desc"><strong>L</strong>ow calcium · <strong>O</strong>steitis fibrosa · <strong>W</strong>asted bone<br><strong>P</strong>TH high · <strong>H</strong>igh ALP (renal osteodystrophy)</div></div>
+      </div>
+    </div>
+    <div class="zone zone-trap">
+      <div class="zone-header"><div class="zone-marker">V</div><div class="zone-title">Trap Field</div></div>
+      <div class="zone-content">
+        <div class="trap-item"><div class="trap-wrong">Kayexalate/insulin as FIRST step in hyperkalemia with ECG changes</div><div class="trap-right"><strong>Reality:</strong> Calcium gluconate is ALWAYS first if ECG changes. Stabilizes membrane within minutes. <strong>The heart needs immediate protection.</strong></div></div>
+        <div class="trap-item"><div class="trap-wrong">FeNa is always reliable</div><div class="trap-right"><strong>Reality:</strong> Diuretics increase FeNa by blocking Na reabsorption. In diuretic-treated patients, use <strong>FEurea</strong> (&lt;35% = pre-renal).</div></div>
+        <div class="trap-item"><div class="trap-wrong">Renal osteodystrophy = hypercalcemia</div><div class="trap-right"><strong>Reality:</strong> Secondary HPT in CKD causes <strong>hypocalcemia</strong> (from low calcitriol). Hypercalcemia suggests primary HPT.</div></div>
+        <div class="trap-item"><div class="trap-wrong">Dialysis before calcium in hyperkalemia</div><div class="trap-right"><strong>Reality:</strong> Dialysis takes time to arrange. <strong>Calcium buys time</strong> by stabilizing the membrane immediately.</div></div>
+      </div>
+    </div>
+    <div class="zone zone-trigger">
+      <div class="zone-header"><div class="zone-marker">VI</div><div class="zone-title">Clinical Trigger</div></div>
+      <div class="zone-content">
+        <div class="trigger-box"><div class="trigger-text">"When you see <em>oliguria + dehydration + elevated urea/Cr</em>, think pre-renal AKI. Discriminator: FeNa &lt;1%, osm &gt;500. Give fluids."</div></div>
+        <div class="trigger-box" style="margin-top:2mm;"><div class="trigger-text">"When you see <em>aminoglycosides/contrast + rising Cr + muddy brown casts</em>, think ATN. Discriminator: FeNa &gt;2%. Stop nephrotoxins."</div></div>
+        <div class="trigger-box" style="margin-top:2mm;"><div class="trigger-text">"When you see <em>hyperkalemia + peaked T waves ± widened QRS</em>, immediately give IV calcium gluconate. Discriminator: ECG changes = membrane instability."</div></div>
+      </div>
+    </div>
+    <div class="zone zone-links">
+      <div class="zone-header"><div class="zone-marker">VII</div><div class="zone-title">Cross-Links</div></div>
+      <div class="zone-content">
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>CKD</strong><div class="link-reason">AKI → CKD progression; complications</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Acid-Base</strong><div class="link-reason">Metabolic acidosis in AKI/CKD</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Cardiorenal Syndrome</strong><div class="link-reason">Pre-renal AKI from low cardiac output</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Rhabdomyolysis</strong><div class="link-reason">Cause of intrinsic AKI (myoglobinuric)</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Transplant</strong><div class="link-reason">Rising Cr → biopsy before treatment</div></div></div>
+      </div>
+    </div>
+    <div class="zone zone-rapid">
+      <div class="zone-header"><div class="zone-marker">VIII</div><div class="zone-title">Rapid Fire</div></div>
+      <div class="zone-content">
+        <div class="mcq"><div class="mcq-q"><span class="mcq-q-num">Q1.</span> 27M, 3 days diarrhea/vomiting, oliguric, dehydrated, BP 90/60, urea 110, Cr 5.2. Urine osm 580, FeNa 0.5%. Cause?</div><div class="mcq-options">A) ATN &nbsp; B) Pre-renal AKI &nbsp; C) Post-renal &nbsp; D) GN &nbsp; E) AIN</div><div class="mcq-answer">→ B <span class="mcq-why">Volume loss + FeNa &lt;1% + osm &gt;500 = pre-renal. Kidneys intact but underperfused. Give fluids.</span></div></div>
+        <div class="mcq"><div class="mcq-q"><span class="mcq-q-num">Q2.</span> 65M CKD stage 4, K+ 6.8, peaked T waves, widened QRS. Immediate management?</div><div class="mcq-options">A) Insulin+dextrose &nbsp; B) Bicarbonate &nbsp; C) Calcium gluconate &nbsp; D) Dialysis &nbsp; E) Kayexalate</div><div class="mcq-answer">→ C <span class="mcq-why">ECG changes = membrane instability. Calcium stabilizes FIRST. Does NOT lower K+ but protects heart.</span></div></div>
+        <div class="mcq"><div class="mcq-q"><span class="mcq-q-num">Q3.</span> 70M anuria alternating with polyuria, suprapubic fullness, bilateral hydronephrosis. Next step?</div><div class="mcq-options">A) IV fluids &nbsp; B) Furosemide &nbsp; C) Catheterization &nbsp; D) Dialysis &nbsp; E) Biopsy</div><div class="mcq-answer">→ C <span class="mcq-why">Post-renal AKI from obstruction (BPH). Relieve obstruction = catheter. Reversible if prompt.</span></div></div>
+      </div>
+    </div>
+    <div class="zone zone-confidence">
+      <div class="zone-header" style="margin-bottom:0;"><div class="zone-marker">IX</div><div class="zone-title">Confidence Check</div></div>
+      <div class="confidence-prompt">"Can I classify AKI using urine indices, manage hyperkalemia in sequence, and explain renal osteodystrophy in 60 seconds?"</div>
+      <div class="confidence-stars">☆☆☆☆☆</div>
+    </div>
+  </div>
+  <footer class="card-footer">Dec 2025 · May 2026 Intel (177 MCQs) · Core-bank Q1+Q3 repeat · MedCORE Day 33 · QBank Q30/Q44/Q80/Q188</footer>
+  <div class="forge-brand">Forge Card 02</div>
+</article>
+
+<article class="card" style="--subject-color: var(--med-gold);">
+  <header class="card-header">
+    <div class="subject-trail">Medicine › Endocrinology</div>
+    <h1 class="topic-name">Diabetic Ketoacidosis (DKA)</h1>
+    <div class="card-meta">
+      <span class="yield-stars">★★★★★</span>
+      <span class="frequency-badge">Very High</span>
+      <span class="syllabus-code">Endocrinology-DM</span>
+    </div>
+  </header>
+  <div class="zones">
+    <div class="zone zone-oneliner">
+      <div class="zone-content">
+        DKA = hyperglycemia + ketosis + metabolic acidosis (pH &lt;7.3, HCO3 &lt;18). Management: IV FLUIDS FIRST (1L NS over 1h) → THEN IV insulin (0.1 U/kg/h) → Monitor K+ (total body depleted despite normal/high serum). Missed insulin = HYPERkalemia (not hypokalemia) — most repeated exam diabetes pattern.
+      </div>
+    </div>
+    <div class="zone zone-core">
+      <div class="zone-header"><div class="zone-marker">II</div><div class="zone-title">Core Concept</div></div>
+      <div class="zone-content">
+        <table>
+          <thead><tr><th>Parameter</th><th>DKA</th><th>HHS</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Patient</strong></td><td>T1DM (young)</td><td>T2DM (older)</td></tr>
+            <tr><td><strong>Glucose</strong></td><td>250-500</td><td><strong>&gt; 600</strong></td></tr>
+            <tr><td><strong>pH</strong></td><td><strong>&lt; 7.3</strong></td><td>&gt; 7.3</td></tr>
+            <tr><td><strong>Ketones</strong></td><td><strong>Strong positive</strong></td><td>Trace/negative</td></tr>
+            <tr><td><strong>Osmolality</strong></td><td>Variable</td><td><strong>&gt; 320</strong></td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th>DKA Step</th><th>Action</th><th>Key Point</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td><strong>IV Fluids</strong></td><td>1L NS over 1h, THEN insulin</td></tr>
+            <tr><td><strong>2</strong></td><td><strong>IV Insulin</strong></td><td>0.1 U/kg/h — NOT without fluids</td></tr>
+            <tr><td><strong>3</strong></td><td><strong>Monitor K+</strong></td><td>Replace when serum &lt;5.3</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:6.5pt;color:var(--text-muted);margin-top:1mm;"><strong style="color:var(--accent-red);">Most Repeated Pattern:</strong> Missed insulin → K+ stays extracellular → HYPERkalemia → peaked T waves → IV calcium gluconate</p>
+      </div>
+    </div>
+    <div class="zone zone-attack">
+      <div class="zone-header"><div class="zone-marker">III</div><div class="zone-title">Exam Attack Map</div></div>
+      <div class="zone-content">
+        <div class="attack-pattern"><div class="attack-pattern-label">Pattern 1</div><div class="attack-pattern-text">Young T1DM + stopped insulin + vomiting + Kussmaul + pH 7.29 → "Initial management?" → IV fluids FIRST</div></div>
+        <div class="attack-pattern"><div class="attack-pattern-label">Pattern 2</div><div class="attack-pattern-text">Diabetic + missed insulin doses + palpitations → ECG → peaked T waves → HYPERkalemia</div></div>
+        <div class="attack-pattern"><div class="attack-pattern-label">Pattern 3</div><div class="attack-pattern-text">T2DM on max metformin + HbA1c 10.2% + eGFR 42 → "Avoid which drug?" → Sulfonylurea</div></div>
+        <div class="attack-pattern"><div class="attack-pattern-label">Pattern 4</div><div class="attack-pattern-text">DM + microalbuminuria → "First-line drug?" → ACE inhibitor (renoprotective)</div></div>
+        <div class="disguise-box"><div class="label">Favorite Disguise</div>"Palpitations + breathlessness after missing insulin" — disguised as cardiac, but it's hyperkalemia from insulin deficiency</div>
+        <div class="distractor-box"><div class="label">Classic Distractor</div>"Start insulin immediately" for DKA — insulin without fluids risks vascular collapse</div>
+      </div>
+    </div>
+    <div class="zone zone-memory">
+      <div class="zone-header"><div class="zone-marker">IV</div><div class="zone-title">Memory Anchor</div></div>
+      <div class="zone-content">
+        <div class="anchor-box"><div class="anchor-mnemonic">FIK</div><div class="anchor-desc"><strong>F</strong>luids FIRST (1L NS over 1h)<br><strong>I</strong>nsulin SECOND (0.1 U/kg/h)<br><strong>K+</strong> monitor THIRD (replace when &lt;5.3)</div></div>
+        <div class="anchor-box"><div class="anchor-mnemonic">HIGH K+</div><div class="anchor-desc"><strong>H</strong>yperkalemia from missed insulin<br><strong>I</strong>nsulin drives K+ IN — without it, K+ stays OUT<br><strong>G</strong>oes HIGH in serum<br><strong>H</strong>armful ECG → calcium first</div></div>
+        <div class="anchor-box" style="margin-bottom:0;"><div class="anchor-mnemonic">Somogyi = SORRY</div><div class="anchor-desc">Rebound hyperglycemia from nocturnal hypoglycemia<br>Dose was too high → SORRY → <strong>decrease</strong> dose</div></div>
+      </div>
+    </div>
+    <div class="zone zone-trap">
+      <div class="zone-header"><div class="zone-marker">V</div><div class="zone-title">Trap Field</div></div>
+      <div class="zone-content">
+        <div class="trap-item"><div class="trap-wrong">DKA → insulin first</div><div class="trap-right"><strong>Reality:</strong> Fluid resuscitation is ALWAYS first. Insulin without fluids risks vascular collapse. <strong>Sequence is non-negotiable.</strong></div></div>
+        <div class="trap-item"><div class="trap-wrong">Missed insulin → hypokalemia</div><div class="trap-right"><strong>Reality:</strong> Insulin drives K+ into cells. Missed insulin = K+ stays extracellular = <strong>HYPERkalemia.</strong> Most repeated exam diabetes pattern.</div></div>
+        <div class="trap-item"><div class="trap-wrong">Somogyi → increase insulin dose</div><div class="trap-right"><strong>Reality:</strong> Somogyi = rebound from nocturnal hypoglycemia. Need to <strong>DECREASE</strong> dose, not increase.</div></div>
+        <div class="trap-item"><div class="trap-wrong">Cold neuropathic foot</div><div class="trap-right"><strong>Reality:</strong> Neuropathic foot is <strong>WARM</strong> with bounding pulses (AV shunting). Cold = ischaemic.</div></div>
+      </div>
+    </div>
+    <div class="zone zone-trigger">
+      <div class="zone-header"><div class="zone-marker">VI</div><div class="zone-title">Clinical Trigger</div></div>
+      <div class="zone-content">
+        <div class="trigger-box"><div class="trigger-text">"When you see <em>young T1DM + stopped insulin + Kussmaul + pH &lt;7.3</em>, think DKA. Triad: hyperglycemia + ketosis + acidosis. Management: fluids FIRST."</div></div>
+        <div class="trigger-box" style="margin-top:2mm;"><div class="trigger-text">"When you see <em>diabetic + missed insulin + palpitations</em>, check ECG. Peaked T waves = hyperkalemia from insulin deficiency. Insulin drives K+ into cells — without it, K+ stays OUT."</div></div>
+        <div class="trigger-box" style="margin-top:2mm;"><div class="trigger-text">"When you see <em>glucose &gt;600 + NO ketones + NO acidosis</em>, think HHS. Discriminator: profound hyperglycemia + high osmolality + minimal ketones."</div></div>
+      </div>
+    </div>
+    <div class="zone zone-links">
+      <div class="zone-header"><div class="zone-marker">VII</div><div class="zone-title">Cross-Links</div></div>
+      <div class="zone-content">
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Hyperkalemia</strong><div class="link-reason">Missed insulin → hyperkalemia (Card 02)</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Metformin</strong><div class="link-reason">First-line T2DM; stop if eGFR &lt;30</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Acid-Base</strong><div class="link-reason">AG metabolic acidosis in DKA; MUDPILES</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Diabetic Nephropathy</strong><div class="link-reason">Microalbuminuria → ACEi → CKD</div></div></div>
+        <div class="link-item"><span class="link-arrow">→</span><div><strong>Sick-Day Rules</strong><div class="link-reason">NEVER stop insulin during illness</div></div></div>
+      </div>
+    </div>
+    <div class="zone zone-rapid">
+      <div class="zone-header"><div class="zone-marker">VIII</div><div class="zone-title">Rapid Fire</div></div>
+      <div class="zone-content">
+        <div class="mcq"><div class="mcq-q"><span class="mcq-q-num">Q1.</span> 14F T1DM stopped insulin, vomiting, Kussmaul. ABG: pH 7.29, HCO3 12. Initial management?</div><div class="mcq-options">A) IV insulin &nbsp; B) Bicarbonate &nbsp; C) Normal saline &nbsp; D) KCl &nbsp; E) SC insulin</div><div class="mcq-answer">→ C <span class="mcq-why">DKA = fluids FIRST (1L NS over 1h), THEN insulin. Insulin without fluids risks vascular collapse.</span></div></div>
+        <div class="mcq"><div class="mcq-q"><span class="mcq-q-num">Q2.</span> 60M DM on insulin missed doses, palpitations, breathlessness. ECG: tall peaked T waves. K+ 6.8. Immediate management?</div><div class="mcq-options">A) Insulin+dextrose &nbsp; B) Calcium gluconate &nbsp; C) Dialysis &nbsp; D) Kayexalate &nbsp; E) Furosemide</div><div class="mcq-answer">→ B <span class="mcq-why">Missed insulin → hyperkalemia. ECG changes → calcium FIRST. Most repeated exam diabetes pattern.</span></div></div>
+        <div class="mcq"><div class="mcq-q"><span class="mcq-q-num">Q3.</span> 50F obese, polyuria/polydipsia, HbA1c 8.5%. First-line pharmacotherapy?</div><div class="mcq-options">A) Sulfonylurea &nbsp; B) Insulin &nbsp; C) Metformin &nbsp; D) Lifestyle alone &nbsp; E) SGLT-2i</div><div class="mcq-answer">→ C <span class="mcq-why">Metformin is ALWAYS first-line in obese T2DM. Lifestyle is adjunct, not monotherapy once HbA1c ≥6.5%.</span></div></div>
+      </div>
+    </div>
+    <div class="zone zone-confidence">
+      <div class="zone-header" style="margin-bottom:0;"><div class="zone-marker">IX</div><div class="zone-title">Confidence Check</div></div>
+      <div class="confidence-prompt">"Can I explain DKA management sequence, missed-insulin hyperkalemia, and DKA vs HHS discrimination in 60 seconds?"</div>
+      <div class="confidence-stars">☆☆☆☆☆</div>
+    </div>
+  </div>
+  <footer class="card-footer">Dec 2025 · May 2026 Intel (177 MCQs) · Core-bank Q2+Q4 repeat · MedCORE Day 39 · QBank Q3/Q34/Q38/Q39/Q109/Q189</footer>
+  <div class="forge-brand">Forge Card 03</div>
+</article>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/shell.js?v=7"></script>
+<script>
+(() => {
+  const body = document.body, main = document.getElementById('forgeMain');
+  const cards = [...main.querySelectorAll('article.card')];
+  const list = document.getElementById('forgeNavList'), status = document.getElementById('forgeStatus');
+  let cur = -1;
+  const title = c => c.querySelector('.topic-name').textContent.trim();
+  const group = c => c.querySelector('.subject-trail').textContent.split('›')[0].trim();
+  // build the index
+  let last = '';
+  cards.forEach((c, i) => {
+    const g = group(c);
+    if (g !== last){ list.insertAdjacentHTML('beforeend', `<div class="forge-nav-group">${g}</div>`); last = g; }
+    list.insertAdjacentHTML('beforeend', `<div class="forge-nav-item" data-i="${i}" tabindex="0"><span class="forge-nav-num">${String(i+1).padStart(2,'0')}</span><span class="forge-nav-dot" style="background:${getComputedStyle(c).getPropertyValue('--subject-color')||'var(--c2)'}"></span><span>${title(c)}</span></div>`);
+  });
+  document.getElementById('forgeCount').textContent = cards.length;
+  const items = [...list.querySelectorAll('.forge-nav-item')];
+  function show(i){
+    cur = (i + cards.length) % cards.length;
+    body.classList.add('forge-single');
+    cards.forEach((c, k) => c.classList.toggle('forge-active', k === cur));
+    items.forEach((it, k) => it.classList.toggle('active', k === cur));
+    status.textContent = `Card ${cur+1} of ${cards.length} · ${title(cards[cur])}`;
+    body.classList.remove('nav-open');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function showAll(){ cur = -1; body.classList.remove('forge-single'); items.forEach(it => it.classList.remove('active')); status.textContent = `${cards.length} cards · all visible`; }
+  items.forEach(it => { it.onclick = () => show(+it.dataset.i); it.onkeydown = e => { if (e.key==='Enter') show(+it.dataset.i); }; });
+  const step = d => show(cur < 0 ? (d > 0 ? 0 : cards.length-1) : cur + d);
+  ['forgeNext','siteNext'].forEach(id => document.getElementById(id).onclick = () => step(1));
+  ['forgePrev','sitePrev'].forEach(id => document.getElementById(id).onclick = () => step(-1));
+  document.getElementById('forgeShowAll').onclick = showAll;
+  document.getElementById('forgeShuffle').onclick = () => show(Math.floor(Math.random()*cards.length));
+  const tgl = document.getElementById('navToggle');
+  tgl.onclick = () => {
+    if (matchMedia('(max-width:900px)').matches){ body.classList.toggle('nav-open'); return; }
+    const hidden = body.classList.toggle('forge-nav-hidden'); tgl.setAttribute('aria-expanded', !hidden);
+  };
+  const reading = on => body.classList.toggle('forge-reading', on);
+  document.getElementById('siteReadingToggle').onclick = () => reading(!body.classList.contains('forge-reading'));
+  document.getElementById('readingExit').onclick = () => reading(false);
+  document.getElementById('sitePrint').onclick = () => print();
+  // filter
+  const search = document.getElementById('forgeSearch');
+  search.oninput = () => {
+    const t = search.value.trim().toLowerCase(); let n = 0;
+    items.forEach((it, i) => { const hit = !t || cards[i].textContent.toLowerCase().includes(t); it.classList.toggle('hidden-item', !hit); n += hit; });
+    status.textContent = t ? `${n} of ${cards.length} cards match` : `${cards.length} cards · all visible`;
+  };
+  // confidence stars, saved per card
+  cards.forEach((c, i) => {
+    const s = c.querySelector('.confidence-stars'); if (!s) return;
+    const key = 'medcore.forge.conf.' + (i+1);
+    const paint = n => { s.textContent = '★'.repeat(n) + '☆'.repeat(5-n); s.classList.toggle('set', n > 0); s.setAttribute('aria-label', n + ' of 5'); };
+    paint(+localStorage.getItem(key) || 0);
+    s.setAttribute('role','button'); s.tabIndex = 0;
+    s.onclick = e => { const r = s.getBoundingClientRect(); const n = Math.min(5, Math.max(1, Math.ceil((e.clientX - r.left) / r.width * 5))); localStorage.setItem(key, n); paint(n); if (n === 5) burst(e.clientX, e.clientY, 16); };
+  });
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input,textarea')){ if (e.key === 'Escape') e.target.blur(); return; }
+    if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === '/'){ e.preventDefault(); search.focus(); }
+    else if (e.key.toLowerCase() === 'r') reading(!body.classList.contains('forge-reading'));
+    else if (e.key.toLowerCase() === 's') document.getElementById('forgeShuffle').click();
+    else if (e.key === 'Escape'){ reading(false); showAll(); }
+  });
+  status.textContent = `${cards.length} cards · all visible`;
+})();
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

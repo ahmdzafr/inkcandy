@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Mocks and Drills</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.modes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+@media (max-width:860px){.modes{grid-template-columns:minmax(0,1fr)}}
+.mode{display:flex; flex-direction:column; gap:12px; text-decoration:none}
+.mode .cat-ic{width:58px; height:58px}
+.mode h3{margin:6px 0 0}
+.mode p{margin:0; color:var(--ink-2)}
+.mode .go{margin-top:auto; display:flex; justify-content:space-between; align-items:center; padding-top:14px; border-top:2px solid var(--hair); font-weight:700}
+.mode .go svg{width:20px; height:20px; transition:transform .2s var(--ease)}
+.mode:hover .go svg{transform:translateX(6px)}
+.subjects{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+@media (max-width:900px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.subjects{grid-template-columns:minmax(0,1fr)}}
+.subject{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; align-items:center; padding:16px 18px; text-decoration:none}
+.subject h4{margin:0}
+.subject .pct{font:800 1.2rem/1 var(--f-display)}
+.subject .bar{grid-column:1/-1; height:10px}
+.subject small{grid-column:1/-1; color:var(--ink-3); font-size:.8rem}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="library" data-shelf="mocks-drills">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <nav id="shelf-nav"></nav>
+  <section class="card shelf-hero" style="--acc:var(--mint); --tint:var(--mint-t)">
+    <div>
+      <div class="crumbs" style="margin:0"><a href="index.html">Home</a> / <a href="library.html">Library</a> / Mocks &amp; Drills</div>
+      <h1>Mocks &amp; <span class="hl mint">Drills.</span></h1>
+      <p class="lede">The MedCORE Question Bank: eighteen subjects, with a breakdown for every question. Pick a mode, pick a subject, and answer under time.</p>
+      <div class="row"><a class="btn btn-ink" href="drill.html?mode=sprint">60-second sprint <span data-icon="play"></span></a><a class="btn" href="mocks.html">Build a custom block</a></div>
+      <div class="facts"><span data-icon="bolt">Three modes</span><span data-icon="rule">Six-part explanations</span><span data-icon="pencil">Miss log</span></div>
+    </div>
+    <div class="big-ic" data-icon="bolt"></div>
+  </section>
+
+  <section class="section" style="padding-top:48px">
+    <div class="section-head"><h2 style="margin:0">Choose a mode</h2><p>Practice to learn, timed to test, sprint to warm up.</p></div>
+    <div class="modes">
+      <a class="card lift mode reveal" href="drill.html?mode=practice"><span class="cat-ic c-mint" data-icon="rule"></span><span class="tag mint" style="align-self:start">Learn</span><h3>Practice</h3><p>One question at a time. Check your answer and read the full explanation straight away.</p><span class="go">Start practice <span data-icon="arrow"></span></span></a>
+      <a class="card lift mode reveal" data-d="1" href="drill.html?mode=timed"><span class="cat-ic c-violet" data-icon="clock"></span><span class="tag violet" style="align-self:start">Test</span><h3>Timed block</h3><p>Ninety seconds a question, like the real thing. Explanations wait until you finish.</p><span class="go">Start a block <span data-icon="arrow"></span></span></a>
+      <a class="card lift mode reveal" data-d="2" href="drill.html?mode=sprint"><span class="cat-ic c-sun" data-icon="bolt"></span><span class="tag sun" style="align-self:start">Warm up</span><h3>60-second sprint</h3><p>Five questions, one minute. Every miss is listed at the end.</p><span class="go">Start a sprint <span data-icon="arrow"></span></span></a>
+    </div>
+  </section>
+
+  <section style="padding-bottom:20px">
+    <div class="section-head"><div><h2 style="margin:0">Drill by subject</h2></div>
+      <div class="input-wrap" style="width:min(320px,100%)"><span data-icon="search"></span><input class="input" id="find" type="search" placeholder="Find a subject" aria-label="Find a subject"></div></div>
+    <div class="subjects" id="subjects"></div>
+    <div class="empty" id="none" hidden><h3>No subject matches</h3><p class="muted" style="margin:0">Try a shorter word.</p></div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/shell.js?v=7"></script>
+<script>
+const SUBJ = [['Cardiology',82],['Respiratory',68],['Endocrinology',76],['Nephrology',49],['Neurology',71],['Gastroenterology',63],['Haematology',58],['Infectious disease',66],['Rheumatology',54],['Dermatology',72],['Psychiatry',69],['Paediatrics',61],['Obstetrics',64],['Gynaecology',59],['Surgery',57],['ENT',74],['Ophthalmology',70],['Pharmacology',52]];
+const host = document.getElementById('subjects');
+function draw(){
+  const t = document.getElementById('find').value.trim().toLowerCase();
+  const list = SUBJ.filter(([n]) => n.toLowerCase().includes(t));
+  host.innerHTML = list.map(([n,v]) => `<a class="card lift subject" href="drill.html"><h4>${n}</h4><span class="pct">${v}%</span>
+    <div class="bar ${v<55?'coral':v<65?'sun':''}"><i style="width:${v}%"></i></div><small>${v<55?'Needs work':v<65?'Getting there':'Strong'} · tap to drill</small></a>`).join('');
+  document.getElementById('none').hidden = list.length > 0;
+}
+document.getElementById('find').oninput = draw; draw();
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

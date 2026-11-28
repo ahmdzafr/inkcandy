@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Session review</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.res-hero{display:grid; grid-template-columns:auto minmax(0,1fr); gap:36px; align-items:center; padding:34px}
+@media (max-width:760px){.res-hero{grid-template-columns:minmax(0,1fr); text-align:center} .res-hero .ring{margin:auto}}
+.res-hero .ring{width:180px} .res-hero .ring::before{inset:20px} .res-hero .ring b{font-size:2.6rem}
+.kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:22px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{padding:14px 16px; border:2px solid var(--line); border-radius:calc(12px*var(--rs)); background:var(--surface)}
+.kpi span{display:block; font:600 .74rem/1 var(--f-mono); color:var(--ink-3); letter-spacing:.05em; text-transform:uppercase}
+.kpi b{font:800 1.8rem/1.1 var(--f-display)}
+.review{display:grid; gap:14px}
+.ritem{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:16px; align-items:start}
+.ritem .st{width:42px; height:42px; border-radius:calc(12px*var(--rs)); border:2px solid var(--line); display:grid; place-items:center}
+.ritem .st svg{width:22px; height:22px; color:var(--on-accent)}
+.ritem.ok .st{background:var(--mint)} .ritem.no .st{background:var(--coral)} .ritem.skip .st{background:var(--surface-2)}
+.ritem h4{margin:0 0 6px} .ritem p{margin:0; font-size:.94rem; color:var(--ink-2)}
+.ritem .ans{margin-top:10px; display:flex; flex-wrap:wrap; gap:8px}
+.ritem .rule{margin-top:12px; padding:12px 14px; border-radius:calc(11px*var(--rs)); background:var(--mint-t); border:2px solid var(--line); font-size:.92rem}
+.ritem .note{margin-top:10px; padding:12px 14px; border-radius:calc(11px*var(--rs)); background:var(--sun-t); border:2px dashed var(--line); font-size:.92rem}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="drill">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-hero">
+    <div class="crumbs"><a href="index.html">Home</a> / <a href="drill.html">Drills</a> / Review</div>
+    <h1 style="margin:0">Session review</h1>
+  </div>
+  <section class="card res-hero reveal">
+    <div class="ring" id="ring" style="--v:0"><b id="pct">0%</b></div>
+    <div>
+      <span class="eyebrow" id="modeLbl"><i class="dot"></i>Practice</span>
+      <h2 style="margin:10px 0 8px" id="headline">Good work.</h2>
+      <p class="lede" style="margin:0" id="sub"></p>
+      <div class="kpis">
+        <div class="kpi"><span>Correct</span><b id="kOk">0</b></div>
+        <div class="kpi"><span>Wrong</span><b id="kNo">0</b></div>
+        <div class="kpi"><span>Flagged</span><b id="kFl">0</b></div>
+        <div class="kpi"><span>Time</span><b id="kT">0:00</b></div>
+      </div>
+      <div class="row" style="margin-top:22px">
+        <a class="btn btn-coral" href="drill.html" id="retry">Retry the misses <span data-icon="refresh"></span></a>
+        <a class="btn" href="drill.html?mode=sprint">New sprint</a>
+        <a class="btn btn-ghost" href="stats.html">See progress</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:48px">
+    <div class="section-head"><div><h2 style="margin:0">Every question</h2></div>
+      <div class="tabs" role="tablist"><button aria-selected="true" data-f="all">All</button><button aria-selected="false" data-f="no">Misses</button><button aria-selected="false" data-f="fl">Flagged</button></div>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/questions.js"></script>
+<script src="assets/shell.js?v=7"></script>
+<script>
+let data = JSON.parse(sessionStorage.getItem('medcore.session') || 'null');
+if (!data){ // demo session so the page is never empty
+  data = {mode:'practice', secs:412, items:MCX_QUESTIONS.map((q,i)=>({id:q.id, chosen:[0,0,1,3,0,4][i], flag:i===2, conf:null, note:i===2?'Inferior leads point to the RCA, not the circumflex.':''}))};
+}
+const byId = Object.fromEntries(MCX_QUESTIONS.map(q=>[q.id,q]));
+const rows = data.items.map(it => ({...it, q:byId[it.id]})).filter(r=>r.q);
+const ok = rows.filter(r=>r.chosen===r.q.answer).length;
+const no = rows.filter(r=>r.chosen!==null && r.chosen!==r.q.answer).length;
+const skip = rows.filter(r=>r.chosen===null).length;
+const pct = rows.length ? Math.round(ok/rows.length*100) : 0;
+const L = 'ABCDE';
+document.getElementById('kOk').textContent = ok;
+document.getElementById('kNo').textContent = no + (skip ? ' +' + skip : '');
+document.getElementById('kFl').textContent = rows.filter(r=>r.flag).length;
+document.getElementById('kT').textContent = Math.floor(data.secs/60)+':'+String(data.secs%60).padStart(2,'0');
+document.getElementById('modeLbl').innerHTML = '<i class="dot"></i>' + data.mode[0].toUpperCase()+data.mode.slice(1);
+const ringEl = document.getElementById('ring');
+ringEl.style.setProperty('--c', pct>=70 ? 'var(--mint)' : pct>=40 ? 'var(--sun)' : 'var(--coral)');
+let v = 0; const step = () => { v = Math.min(pct, v+2); ringEl.style.setProperty('--v', v); document.getElementById('pct').textContent = v+'%'; if (v<pct) requestAnimationFrame(step); }; step();
+document.getElementById('headline').textContent = pct>=80 ? 'Strong session.' : pct>=50 ? 'Solid. Now fix the misses.' : 'Every miss here is a mark later.';
+document.getElementById('sub').textContent = no+skip ? `You missed ${no+skip}. Write down the deciding detail for each before you move on.` : 'No misses. Read the rules once more, then move up a level.';
+if (pct >= 80) setTimeout(()=>{ const r = ringEl.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2, 40); }, 700);
+if (!(no+skip)) document.getElementById('retry').style.display='none';
+
+function draw(f){
+  const list = rows.filter(r => f==='no' ? r.chosen!==r.q.answer : f==='fl' ? r.flag : true);
+  document.getElementById('review').innerHTML = list.length ? list.map((r,i) => {
+    const st = r.chosen===null ? 'skip' : r.chosen===r.q.answer ? 'ok' : 'no';
+    return `<article class="card ritem ${st}">
+      <span class="st">${icon(st==='ok'?'check':st==='no'?'x':'clock')}</span>
+      <div><h4>${r.q.topic}</h4><p>${r.q.stem}</p>
+        <div class="ans">
+          ${st==='skip' ? '<span class="tag">Not answered</span>' : `<span class="tag ${st==='ok'?'mint':'coral'}">You: ${L[r.chosen]}</span>`}
+          ${st!=='ok' ? `<span class="tag mint">Answer: ${L[r.q.answer]} · ${r.q.options[r.q.answer]}</span>` : ''}
+          ${r.flag ? '<span class="tag sun">Flagged</span>' : ''}${r.conf ? `<span class="tag">${r.conf}</span>` : ''}
+        </div>
+        ${st!=='ok' ? `<div class="rule"><b>Rule.</b> ${r.q.rule}</div>` : ''}
+        ${r.note ? `<div class="note"><b>Your note.</b> ${r.note}</div>` : ''}
+      </div>
+      <span class="tag">${r.q.subject}</span></article>`;
+  }).join('') : '<div class="empty"><h3>Nothing here</h3><p class="muted" style="margin:0">No questions match this filter.</p></div>';
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected', x===b)); draw(b.dataset.f);
+});
+draw('all');
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

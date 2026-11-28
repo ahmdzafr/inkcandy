@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Cheat Card</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+/* Cheat Card in Candy Ink. Class names match the original file so the content block drops straight in. */
+.cc{padding:34px 0 10px}
+.cc .header{display:grid; grid-template-columns:1fr auto; gap:18px 28px; align-items:end; margin-bottom:26px}
+.cc .header h1{font-size:clamp(2.6rem,6vw,4.6rem); margin:10px 0 8px}
+.cc .header h1 .hl{background:linear-gradient(transparent 58%,var(--sun) 58%); padding:0 .08em}
+.cc .subtitle{color:var(--ink-2); font-size:1.02rem; margin:0; max-width:60ch}
+.cc .head-tools{display:flex; gap:10px; flex-wrap:wrap}
+
+.banner{position:relative; overflow:hidden; background:var(--coral); color:var(--on-accent); border:var(--bw) solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh), var(--amb); padding:26px 30px; display:grid; grid-template-columns:auto 1fr; gap:6px 20px; align-items:center}
+.banner::after{content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px; border-radius:50%; background:var(--sun); border:var(--bw) solid var(--line); opacity:.9}
+.banner .ic{grid-row:span 2; width:54px; height:54px; border-radius:calc(14px*var(--rs)); background:var(--surface); border:var(--bw) solid var(--line); display:grid; place-items:center; box-shadow:var(--sh-sm); position:relative; z-index:1}
+.banner .ic svg{width:28px; height:28px; color:var(--ink)}
+.banner .answer-text{font-family:var(--f-display); font-weight:800; letter-spacing:-.02em; font-size:clamp(1.35rem,2.6vw,1.9rem); line-height:1.1; position:relative; z-index:1}
+.banner .answer-sub{font-size:.98rem; font-weight:600; position:relative; z-index:1; max-width:62ch}
+
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:24px 0}
+.stat{border:var(--bw) solid var(--line); border-radius:var(--r); box-shadow:var(--sh); padding:18px 18px 16px; background:var(--surface); transition:transform .2s var(--ease), box-shadow .2s var(--ease)}
+.stat:hover{transform:translate(-2px,-2px); box-shadow:var(--sh-lg)}
+.stat .num{font-family:var(--f-display); font-weight:800; font-size:2.7rem; line-height:1; letter-spacing:-.03em}
+.stat .label{font-weight:700; color:var(--ink-2); margin-top:6px; font-size:.9rem}
+.stat .bar{margin-top:12px; height:10px}
+.stat:nth-child(1){background:var(--mint-t)} .stat:nth-child(1) .bar>i{background:var(--mint)}
+.stat:nth-child(2){background:var(--coral-t)} .stat:nth-child(2) .bar>i{background:var(--coral)}
+.stat:nth-child(3){background:var(--sun-t)} .stat:nth-child(3) .bar>i{background:var(--sun)}
+.stat:nth-child(4){background:var(--violet-t)} .stat:nth-child(4) .bar>i{background:var(--violet)}
+
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:20px 0; align-items:start}
+.full-width{margin:20px 0}
+.section{background:var(--surface); border:var(--bw) solid var(--line); border-radius:var(--r); box-shadow:var(--sh), var(--amb); padding:20px 22px 22px}
+.section-title{display:flex; align-items:center; gap:10px; font-family:var(--f-display); font-weight:800; font-size:1.18rem; letter-spacing:-.015em; margin:0 0 14px; padding-bottom:12px; border-bottom:2px dashed var(--hair)}
+.section-title .ic{width:32px; height:32px; border-radius:calc(10px*var(--rs)); border:2px solid var(--line); display:grid; place-items:center; flex:none; box-shadow:2px 2px 0 var(--line)}
+.section-title .ic svg{width:17px; height:17px; color:var(--on-accent)}
+.section-title .n{margin-left:auto; font:600 .72rem/1 var(--f-mono); color:var(--ink-3)}
+
+.disease-row{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 12px; margin:5px 0; border-radius:var(--r-sm); background:var(--surface-2); border:2px solid transparent; font-weight:600; font-size:.93rem; position:relative; overflow:hidden; transition:border-color .15s, transform .15s var(--ease)}
+.disease-row:hover{border-color:var(--line); transform:translateX(3px)}
+.disease-row::before{content:""; position:absolute; inset:0 auto 0 0; width:var(--w,0%); background:color-mix(in srgb,var(--sky) 26%,transparent); z-index:0}
+.disease-row>*{position:relative; z-index:1}
+.disease-row .count{font:700 .8rem/1 var(--f-mono); background:var(--surface); border:2px solid var(--line); border-radius:calc(8px*var(--rs)); padding:4px 8px; white-space:nowrap}
+.sec-top .disease-row::before{background:color-mix(in srgb,var(--coral) 24%,transparent)}
+
+.rule{padding:10px 14px; margin:7px 0; border-radius:var(--r-sm); background:var(--surface-2); border:2px solid var(--hair); border-left:5px solid var(--coral); font-size:.93rem; line-height:1.5; transition:border-color .15s, box-shadow .15s, transform .15s var(--ease)}
+.rule:hover{border-color:var(--line); box-shadow:var(--sh-sm); transform:translate(-1px,-1px)}
+.rule .stem-text{font-weight:600}
+.rule .answer-text{font-weight:800; color:var(--coral-d); background:var(--coral-t); border-radius:calc(6px*var(--rs)); padding:0 6px}
+.rule .sub-hint{display:block; margin-top:4px; color:var(--ink-3); font-size:.8rem; font-style:normal; font-weight:600}
+.rule .sub-hint::before{content:"✗ "; color:var(--coral-d)}
+.numbers-list .rule{border-left-color:var(--sky)}
+.numbers-list .rule strong{color:var(--ink); background:var(--sky-t); border-radius:calc(6px*var(--rs)); padding:0 6px}
+.numbers-list .rule .sub-hint::before{content:"→ "; color:var(--ink-3)}
+.rule.hide,.mgmt-row.hide{display:none}
+.filter{margin-bottom:12px}
+.filter .input{padding-top:10px; padding-bottom:10px}
+.empty-note{display:none; color:var(--ink-3); font-weight:600; padding:10px 2px}
+
+.mgmt-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+.mgmt-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:11px 14px; border-radius:var(--r-sm); background:var(--mint-t); border:2px solid var(--line); font-size:.92rem; transition:transform .15s var(--ease), box-shadow .15s}
+.mgmt-row:hover{transform:translate(-2px,-2px); box-shadow:var(--sh-sm)}
+.mgmt-row .condition{font-weight:800}
+.mgmt-row .arr{font-weight:800; color:var(--mint-d)}
+.mgmt-row .treatment{font-weight:600; color:var(--ink-2)}
+.mgmt-row:nth-child(4n+2){background:var(--sky-t)} .mgmt-row:nth-child(4n+3){background:var(--sun-t)} .mgmt-row:nth-child(4n){background:var(--lilac-t)}
+
+.protocol{counter-reset:protocol; display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.protocol-item{counter-increment:protocol; position:relative; padding:14px 14px 14px 56px; border:2px solid var(--line); border-radius:var(--r-sm); background:var(--surface-2); font-weight:600; font-size:.92rem; line-height:1.45}
+.protocol-item::before{content:counter(protocol); position:absolute; left:12px; top:12px; width:32px; height:32px; border-radius:calc(10px*var(--rs)); display:grid; place-items:center; background:var(--violet); color:var(--on-accent); border:2px solid var(--line); box-shadow:2px 2px 0 var(--line); font:800 .9rem/1 var(--f-display)}
+.protocol-item:nth-child(3n+2)::before{background:var(--coral)} .protocol-item:nth-child(3n)::before{background:var(--sun)}
+
+.priority-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; counter-reset:prio}
+.priority-item{counter-increment:prio; position:relative; padding:14px 16px 14px; border:2px solid var(--line); border-radius:var(--r-sm); background:var(--surface); font-size:.9rem; transition:transform .15s var(--ease), box-shadow .15s}
+.priority-item:hover{transform:translate(-2px,-2px); box-shadow:var(--sh-sm)}
+.priority-item::after{content:counter(prio,decimal-leading-zero); position:absolute; right:12px; top:12px; font:700 .7rem/1 var(--f-mono); color:var(--ink-3)}
+.priority-item .subj{font-family:var(--f-display); font-weight:800; font-size:1.05rem}
+.priority-item .count{font:700 .78rem/1 var(--f-mono); background:var(--sun); border:2px solid var(--line); border-radius:calc(7px*var(--rs)); padding:2px 6px; margin-left:4px}
+.priority-item .note{color:var(--ink-2); font-size:.82rem; font-weight:600; display:inline-block; margin-top:6px}
+.priority-item:nth-child(1),.priority-item:nth-child(2){background:var(--coral-t)}
+.priority-item:nth-child(1) .count,.priority-item:nth-child(2) .count{background:var(--coral)}
+
+.cc .footer{margin:26px 0 0; text-align:center; font:600 .8rem/1.5 var(--f-mono); color:var(--ink-3)}
+
+@media (max-width:980px){.protocol{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)} .grid{grid-template-columns:1fr} .cc .header{grid-template-columns:1fr}}
+@media (max-width:620px){.mgmt-grid,.protocol{grid-template-columns:1fr} .banner{grid-template-columns:1fr} .banner .ic{grid-row:auto} .stat .num{font-size:2.2rem}}
+@media print{
+  .site-header,.site-footer,.head-tools,.filter{display:none!important}
+  .section,.stat,.banner{box-shadow:none!important}
+  .rule,.disease-row,.mgmt-row,.priority-item,.protocol-item{break-inside:avoid}
+}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="cards">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+
+<main class="wrap cc">
+<div class="container">
+
+<div class="header">
+  <div>
+    <span class="eyebrow"><span class="dot"></span>Quick reference</span>
+    <h1><span class="hl">Cheat Card</span></h1>
+    <p class="subtitle">Intelligent reference &middot; 200 MCQs &middot; All 5 recalled papers analyzed &middot; September 2026</p>
+  </div>
+  <div class="head-tools">
+    <button class="btn btn-ghost" onclick="print()"><span data-icon="file"></span>Print</button>
+    <a class="btn btn-mint" href="quick-reference.html"><span data-icon="arrow"></span>More references</a>
+  </div>
+</div>
+
+<div class="banner reveal">
+  <span class="ic" data-icon="target"></span>
+  <div class="answer-text">Medicine + Surgery = 50% of the Exam</div>
+  <div class="answer-sub">52 Medicine and 48 Surgery questions dominate. The remaining 50% spans 12 subjects. Prioritize accordingly.</div>
+</div>
+
+<div class="stats">
+  <div class="stat reveal" data-d="1"><div class="num">52</div><div class="label">Medicine</div><div class="bar"><i style="--v:26%"></i></div></div>
+  <div class="stat reveal" data-d="2"><div class="num">48</div><div class="label">Surgery</div><div class="bar"><i style="--v:24%"></i></div></div>
+  <div class="stat reveal" data-d="3"><div class="num">28</div><div class="label">O&amp;G + Paeds</div><div class="bar"><i style="--v:14%"></i></div></div>
+  <div class="stat reveal" data-d="4"><div class="num">40</div><div class="label">Other Subjects</div><div class="bar"><i style="--v:20%"></i></div></div>
+</div>
+
+<div class="grid">
+
+<div class="section sec-top reveal">
+<div class="section-title"><span class="ic" style="background:var(--coral)" data-icon="flame"></span>Top Diseases by Frequency</div>
+<div class="disease-row"><span class="name">Hypertension</span><span class="count">4</span></div><div class="disease-row"><span class="name">Renal</span><span class="count">4</span></div><div class="disease-row"><span class="name">Hernia</span><span class="count">4</span></div><div class="disease-row"><span class="name">Appendicitis</span><span class="count">2</span></div><div class="disease-row"><span class="name">Anemia</span><span class="count">2</span></div><div class="disease-row"><span class="name">Ectopic</span><span class="count">2</span></div><div class="disease-row"><span class="name">Pancreatitis</span><span class="count">2</span></div><div class="disease-row"><span class="name">Fibroid</span><span class="count">2</span></div><div class="disease-row"><span class="name">Stroke</span><span class="count">1</span></div><div class="disease-row"><span class="name">Hemorrhage</span><span class="count">1</span></div><div class="disease-row"><span class="name">Hydrocele</span><span class="count">1</span></div><div class="disease-row"><span class="name">Varicocele</span><span class="count">1</span></div><div class="disease-row"><span class="name">Celiac</span><span class="count">1</span></div><div class="disease-row"><span class="name">Cancer</span><span class="count">1</span></div><div class="disease-row"><span class="name">Panic</span><span class="count">1</span></div>
+</div>
+
+<div class="section reveal" data-d="1">
+<div class="section-title"><span class="ic" style="background:var(--violet)" data-icon="search"></span>Diagnosis by Clinical Pattern<span class="n" id="ruleCount"></span></div>
+<div class="filter input-wrap"><span data-icon="search"></span><input class="input" id="ruleFilter" type="search" placeholder="Filter patterns, e.g. rash, chest, AF" autocomplete="off"></div>
+<div id="rules">
+<div class="rule"><span class="stem-text">Crushing chest + ST elevation</span> &rarr; <span class="answer-text">STEMI</span><span class="sub-hint">Not dissection: tearing pain</span></div><div class="rule"><span class="stem-text">Pink frothy sputum + crackles</span> &rarr; <span class="answer-text">Acute LVF</span><span class="sub-hint">Not pneumonia: fever present</span></div><div class="rule"><span class="stem-text">Irregularly irregular + no P waves</span> &rarr; <span class="answer-text">AF</span><span class="sub-hint">Not flutter: sawtooth</span></div><div class="rule"><span class="stem-text">Syncope on exertion + carotid murmur</span> &rarr; <span class="answer-text">Aortic Stenosis</span><span class="sub-hint">Not MR: apex radiating</span></div><div class="rule"><span class="stem-text">EF 30% + orthopnea</span> &rarr; <span class="answer-text">HFrEF</span><span class="sub-hint">Not HFpEF: EF preserved</span></div><div class="rule"><span class="stem-text">Midsystolic click + posture change</span> &rarr; <span class="answer-text">MVP</span><span class="sub-hint">Not HCM: Valsalva louder</span></div><div class="rule"><span class="stem-text">Bark-like cough + stridor + night</span> &rarr; <span class="answer-text">Croup</span><span class="sub-hint">Not epiglottitis: no drooling</span></div><div class="rule"><span class="stem-text">Hematuria + renal mass</span> &rarr; <span class="answer-text">RCC</span><span class="sub-hint">Not UTI: no mass</span></div><div class="rule"><span class="stem-text">Sudden vision loss + cherry red</span> &rarr; <span class="answer-text">CRAO</span><span class="sub-hint">Not detachment: no floaters</span></div><div class="rule"><span class="stem-text">RAPD + eye exam</span> &rarr; <span class="answer-text">Optic Neuritis</span><span class="sub-hint">Not glaucoma: IOP normal</span></div><div class="rule"><span class="stem-text">Unilateral purulent nasal discharge</span> &rarr; <span class="answer-text">Bacterial Sinusitis</span><span class="sub-hint">Bilateral = allergic</span></div><div class="rule"><span class="stem-text">Abnormal Pap + dysplastic cells</span> &rarr; <span class="answer-text">CIN</span><span class="sub-hint">Not invasive cancer yet</span></div><div class="rule"><span class="stem-text">Non-reducible + tender hernia</span> &rarr; <span class="answer-text">Strangulated</span><span class="sub-hint">Emergency, not elective</span></div><div class="rule"><span class="stem-text">Postmenopausal bleeding</span> &rarr; <span class="answer-text">Endometrial Cancer</span><span class="sub-hint">Cancer until proven</span></div><div class="rule"><span class="stem-text">Fever + rash + conjunctivitis</span> &rarr; <span class="answer-text">Kawasaki Disease</span><span class="sub-hint">Not measles: no Koplik</span></div><div class="rule"><span class="stem-text">Tremor + rigidity + bradykinesia</span> &rarr; <span class="answer-text">Parkinson Disease</span><span class="sub-hint">Not essential: resting</span></div><div class="rule"><span class="stem-text">Auditory hallucinations + paranoia</span> &rarr; <span class="answer-text">Schizophrenia</span><span class="sub-hint">Not bipolar: no mania</span></div><div class="rule"><span class="stem-text">Moon face + purple striae</span> &rarr; <span class="answer-text">Cushing Syndrome</span><span class="sub-hint">Not Addison: hypotension</span></div><div class="rule"><span class="stem-text">Hyperpigmentation + hypotension</span> &rarr; <span class="answer-text">Addison Disease</span><span class="sub-hint">Not Cushing: hypertension</span></div><div class="rule"><span class="stem-text">Heat intolerance + AF</span> &rarr; <span class="answer-text">Graves Disease</span><span class="sub-hint">Not toxic nodule: diffuse</span></div><div class="rule"><span class="stem-text">Low C-peptide + polyuria</span> &rarr; <span class="answer-text">Type 1 DM</span><span class="sub-hint">Not type 2: high C-peptide</span></div><div class="rule"><span class="stem-text">Episodic HTN + headache</span> &rarr; <span class="answer-text">Pheochromocytoma</span><span class="sub-hint">Not anxiety: VMA elevated</span></div><div class="rule"><span class="stem-text">Malar rash + photosensitivity</span> &rarr; <span class="answer-text">SLE</span><span class="sub-hint">Not rheumatoid: symmetric</span></div><div class="rule"><span class="stem-text">Dysphagia + Raynaud + sclerodactyly</span> &rarr; <span class="answer-text">Scleroderma</span><span class="sub-hint">Not CREST: diffuse</span></div><div class="rule"><span class="stem-text">RS cells + painless lymphadenopathy</span> &rarr; <span class="answer-text">Hodgkin Lymphoma</span><span class="sub-hint">Not NHL: RS cells</span></div>
+</div>
+<div class="empty-note" id="ruleEmpty">No pattern matches that filter.</div>
+</div>
+
+</div>
+
+<div class="full-width">
+<div class="section reveal">
+<div class="section-title"><span class="ic" style="background:var(--mint)" data-icon="shield"></span>Management Protocols</div>
+<div class="mgmt-grid">
+<div class="mgmt-row"><span class="condition">Confirmed appendicitis</span> <span class="arr">&rarr;</span> <span class="treatment">Appendectomy</span></div><div class="mgmt-row"><span class="condition">Symptomatic gallstones</span> <span class="arr">&rarr;</span> <span class="treatment">Cholecystectomy</span></div><div class="mgmt-row"><span class="condition">Testicular torsion</span> <span class="arr">&rarr;</span> <span class="treatment">Emergency orchiopexy</span></div><div class="mgmt-row"><span class="condition">Ruptured ectopic</span> <span class="arr">&rarr;</span> <span class="treatment">Emergency salpingectomy</span></div><div class="mgmt-row"><span class="condition">Acute pancreatitis</span> <span class="arr">&rarr;</span> <span class="treatment">NPO + IV fluids + pain</span></div><div class="mgmt-row"><span class="condition">Acute anaphylaxis</span> <span class="arr">&rarr;</span> <span class="treatment">Epinephrine first-line</span></div><div class="mgmt-row"><span class="condition">Organophosphate + muscarinic</span> <span class="arr">&rarr;</span> <span class="treatment">Atropine</span></div><div class="mgmt-row"><span class="condition">Benzodiazepine overdose</span> <span class="arr">&rarr;</span> <span class="treatment">Charcoal + support</span></div><div class="mgmt-row"><span class="condition">Kerosene ingestion</span> <span class="arr">&rarr;</span> <span class="treatment">Never syrup of ipecac</span></div><div class="mgmt-row"><span class="condition">Preterm labor 32 weeks</span> <span class="arr">&rarr;</span> <span class="treatment">Betamethasone + mag + tocolysis</span></div><div class="mgmt-row"><span class="condition">AAA &gt;5.5 cm</span> <span class="arr">&rarr;</span> <span class="treatment">Elective repair</span></div><div class="mgmt-row"><span class="condition">AAA &lt;5.5 cm</span> <span class="arr">&rarr;</span> <span class="treatment">Observation</span></div><div class="mgmt-row"><span class="condition">DCIS after lumpectomy</span> <span class="arr">&rarr;</span> <span class="treatment">Radiation therapy</span></div><div class="mgmt-row"><span class="condition">Invasive ductal carcinoma</span> <span class="arr">&rarr;</span> <span class="treatment">Mastectomy + axillary staging</span></div><div class="mgmt-row"><span class="condition">Stable ectopic</span> <span class="arr">&rarr;</span> <span class="treatment">Methotrexate</span></div><div class="mgmt-row"><span class="condition">Unstable ectopic</span> <span class="arr">&rarr;</span> <span class="treatment">Immediate surgery</span></div>
+</div>
+</div>
+</div>
+
+<div class="grid">
+
+<div class="section numbers-list reveal">
+<div class="section-title"><span class="ic" style="background:var(--sky)" data-icon="rule"></span>Key Numbers</div>
+<div class="rule"><strong>Measles R0 = 12-18</strong> <span class="sub-hint">Most infectious disease</span></div><div class="rule"><strong>PCT reabsorbs 65-70% Na+</strong> <span class="sub-hint">Proximal tubule primary</span></div><div class="rule"><strong>AAA repair threshold = 5.5 cm</strong> <span class="sub-hint">Elective vs observation</span></div><div class="rule"><strong>Conus medullaris = L1/L2</strong> <span class="sub-hint">Adult spinal cord end</span></div><div class="rule"><strong>Sternal angle = T4/T5</strong> <span class="sub-hint">Angle of Louis landmark</span></div><div class="rule"><strong>Diaphragm = C3-C5</strong> <span class="sub-hint">Phrenic nerve innervation</span></div><div class="rule"><strong>Copy circle at age 3</strong> <span class="sub-hint">Developmental milestone</span></div><div class="rule"><strong>Newborn vaccines = BCG + HepB</strong> <span class="sub-hint">Birth-dose immunization</span></div>
+</div>
+
+<div class="section sec-stems reveal" data-d="1">
+<div class="section-title"><span class="ic" style="background:var(--sun)" data-icon="chart"></span>Stem Types (Question Format)</div>
+<div class="disease-row"><span class="name">Other</span><span class="count">132 (66%)</span></div><div class="disease-row"><span class="name">Mass/Hematologic</span><span class="count">22 (11%)</span></div><div class="disease-row"><span class="name">Pain</span><span class="count">14 (7%)</span></div><div class="disease-row"><span class="name">Cardiorespiratory</span><span class="count">8 (4%)</span></div><div class="disease-row"><span class="name">Fever</span><span class="count">6 (3%)</span></div><div class="disease-row"><span class="name">GI Symptoms</span><span class="count">3 (2%)</span></div><div class="disease-row"><span class="name">Constitutional</span><span class="count">3 (2%)</span></div><div class="disease-row"><span class="name">Neurological</span><span class="count">3 (2%)</span></div><div class="disease-row"><span class="name">Urinary</span><span class="count">3 (2%)</span></div><div class="disease-row"><span class="name">Respiratory</span><span class="count">2 (1%)</span></div><div class="disease-row"><span class="name">Jaundice</span><span class="count">2 (1%)</span></div><div class="disease-row"><span class="name">Syncope/Dizziness</span><span class="count">1 (0%)</span></div><div class="disease-row"><span class="name">Edema</span><span class="count">1 (0%)</span></div>
+</div>
+
+</div>
+
+<div class="full-width">
+<div class="section reveal">
+<div class="section-title"><span class="ic" style="background:var(--violet)" data-icon="clock"></span>Exam Day Protocol</div>
+<div class="protocol">
+<div class="protocol-item">Read every stem for the negative word (NOT, EXCEPT, NEVER)</div><div class="protocol-item">Unilateral discharge = bacterial; bilateral = allergic or viral</div><div class="protocol-item">Acute presentation = fix it now; chronic = manage long-term</div><div class="protocol-item">Stable patient = medical; unstable = surgical</div><div class="protocol-item">Hard irregular mass = assume malignancy until proven</div><div class="protocol-item">Postmenopausal bleeding = endometrial cancer until proven</div><div class="protocol-item">Testicular mass = testicular cancer until proven</div><div class="protocol-item">Positional chest pain = pericarditis; crushing radiating = MI</div><div class="protocol-item">Time is tissue — torsion, STEMI, stroke all need immediate action</div>
+</div>
+</div>
+</div>
+
+<div class="full-width">
+<div class="section reveal">
+<div class="section-title"><span class="ic" style="background:var(--coral)" data-icon="layers"></span>Study Priority Order</div>
+<div class="priority-list">
+<div class="priority-item"><span class="subj">Medicine</span> <span class="count">(52)</span><br><span class="note">Cardiology, GI, Renal top sub-areas</span></div><div class="priority-item"><span class="subj">Surgery</span> <span class="count">(48)</span><br><span class="note">GI, Breast, Orthopedic dominate</span></div><div class="priority-item"><span class="subj">Paediatrics</span> <span class="count">(14)</span><br><span class="note">Neonatal and general pediatric</span></div><div class="priority-item"><span class="subj">Obstetrics &amp; Gynaecology</span> <span class="count">(14)</span><br><span class="note">Preeclampsia, ectopic, abnormal bleeding</span></div><div class="priority-item"><span class="subj">Pathology</span> <span class="count">(11)</span><br><span class="note">Cancer diagnosis from biopsy</span></div><div class="priority-item"><span class="subj">Anatomy</span> <span class="count">(11)</span><br><span class="note">Sternal angle, celiac trunk, diaphragm</span></div><div class="priority-item"><span class="subj">Physiology</span> <span class="count">(10)</span><br><span class="note">PCT, hypothalamus, aldosterone</span></div><div class="priority-item"><span class="subj">Pharmacology</span> <span class="count">(8)</span><br><span class="note">Atropine, tetracycline antagonism</span></div><div class="priority-item"><span class="subj">Biochemistry</span> <span class="count">(6)</span><br><span class="note">PKU enzyme, kwashiorkor, Down's</span></div><div class="priority-item"><span class="subj">Community Medicine</span> <span class="count">(6)</span><br><span class="note">Triage, R0, outbreak definition</span></div><div class="priority-item"><span class="subj">Forensic Medicine</span> <span class="count">(4)</span><br><span class="note">Putrefaction order, evidence kit</span></div><div class="priority-item"><span class="subj">Psychiatry</span> <span class="count">(4)</span><br><span class="note">MDD, schizophrenia, panic disorder</span></div><div class="priority-item"><span class="subj">ENT</span> <span class="count">(6)</span><br><span class="note">Allergic rhinitis, polyps, laryngitis</span></div><div class="priority-item"><span class="subj">Ophthalmology</span> <span class="count">(6)</span><br><span class="note">RAPD, CRAO, glaucoma</span></div>
+</div>
+</div>
+</div>
+
+<div class="footer">Cheat Card &middot; Generated from 5 recalled papers (858 MCQs) &middot; 200 MCQ prediction &middot; September 2026</div>
+
+</div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/shell.js?v=7"></script>
+<script>
+// frequency bars behind each count row, scaled to the largest value in its list
+document.querySelectorAll('.section').forEach(sec => {
+  const rows = [...sec.querySelectorAll('.disease-row')]; if (!rows.length) return;
+  const vals = rows.map(r => parseInt(r.querySelector('.count').textContent, 10) || 0), max = Math.max(...vals);
+  rows.forEach((r, i) => r.style.setProperty('--w', (vals[i] / max * 100) + '%'));
+});
+// pattern filter
+const rules = [...document.querySelectorAll('#rules .rule')], rc = document.getElementById('ruleCount');
+const setCount = n => rc.textContent = n === rules.length ? rules.length + ' patterns' : n + ' of ' + rules.length;
+document.getElementById('ruleFilter').addEventListener('input', e => {
+  const t = e.target.value.trim().toLowerCase(); let n = 0;
+  rules.forEach(r => { const hit = !t || r.textContent.toLowerCase().includes(t); r.classList.toggle('hide', !hit); n += hit; });
+  document.getElementById('ruleEmpty').style.display = n ? 'none' : 'block'; setCount(n);
+});
+setCount(rules.length);
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

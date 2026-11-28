@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Sign in</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.auth{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:center; padding:56px 0 40px}
+@media (max-width:880px){.auth{grid-template-columns:minmax(0,1fr)} .auth-art{display:none}}
+.auth-card{max-width:460px; width:100%; justify-self:center; padding:32px}
+.auth-art{position:relative; min-height:460px}
+.auth-art .card{position:absolute}
+.auth-art .a1{top:10px; left:6%; width:62%; transform:rotate(-4deg); background:var(--mint-t)}
+.auth-art .a2{top:150px; right:2%; width:58%; transform:rotate(3deg); background:var(--sun-t)}
+.auth-art .a3{bottom:10px; left:14%; width:60%; transform:rotate(-1.5deg); background:var(--violet-t)}
+.err{display:none; color:var(--coral-d); font-weight:600; font-size:.86rem}
+.field.bad .input{border-color:var(--coral-d)} .field.bad .err{display:block}
+.pw{position:relative} .pw button{position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:0; color:var(--ink-3); cursor:pointer; padding:6px}
+.pw button svg{width:20px; height:20px}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <section class="auth">
+    <div class="card auth-card reveal">
+      <div class="tabs" role="tablist" style="margin-bottom:24px"><button role="tab" aria-selected="true" data-t="in">Sign in</button><button role="tab" aria-selected="false" data-t="up">Create account</button></div>
+      <h2 id="h">Welcome back.</h2>
+      <p class="muted" id="p" style="margin-top:-4px">Your progress is waiting where you left it.</p>
+      <form class="stack" id="form" novalidate style="gap:16px; margin-top:20px">
+        <div class="field" id="fUser" hidden><label for="user">Username</label><input class="input" id="user" autocomplete="username"><span class="err">Pick a username.</span></div>
+        <div class="field" id="fMail"><label for="mail">Email</label><div class="input-wrap"><span data-icon="mail"></span><input class="input" id="mail" type="email" autocomplete="email" placeholder="you@example.com"></div><span class="err">That email doesn’t look right.</span></div>
+        <div class="field" id="fPw"><label for="pw">Password</label><div class="pw"><input class="input" id="pw" type="password" autocomplete="current-password"><button type="button" id="eye" aria-label="Show password"></button></div><span class="err">At least 8 characters.</span><span class="hint" id="forgot">Forgot it? Ask the librarian to reset it.</span></div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="go">Sign in <span data-icon="arrow"></span></button>
+      </form>
+      <p class="muted" style="font-size:.84rem;margin:18px 0 0">Browsing the catalogue is open to everyone. Opening a file needs a free account.</p>
+    </div>
+    <div class="auth-art" aria-hidden="true">
+      <div class="card a1"><span class="tag mint">Correct</span><h3 style="margin-top:10px">Right coronary artery</h3><p class="muted" style="margin:0">Inferior leads point to the RCA.</p></div>
+      <div class="card a2"><span class="tag sun">Streak</span><h3 style="margin-top:10px">12 days in a row</h3><div class="bar sun"><i style="width:63%"></i></div></div>
+      <div class="card a3"><span class="tag violet">Next up</span><h3 style="margin-top:10px">May 2026 paper</h3><p class="muted" style="margin:0">Pick up where you left off.</p></div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/shell.js?v=7"></script>
+<script>
+let mode = 'in';
+const eye = document.getElementById('eye'), pw = document.getElementById('pw');
+eye.innerHTML = icon('eye'); eye.onclick = () => pw.type = pw.type==='password' ? 'text' : 'password';
+document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
+  mode = b.dataset.t; document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected', x===b));
+  const up = mode==='up';
+  document.getElementById('fUser').hidden = !up; document.getElementById('forgot').hidden = up;
+  document.getElementById('h').textContent = up ? 'Make a free account.' : 'Welcome back.';
+  document.getElementById('p').textContent = up ? 'It takes about a minute and keeps your progress with you.' : 'Your progress is waiting where you left it.';
+  document.getElementById('go').innerHTML = (up ? 'Create account ' : 'Sign in ') + icon('arrow');
+});
+document.getElementById('form').onsubmit = e => {
+  e.preventDefault();
+  const checks = [['fMail', /\S+@\S+\.\S+/.test(document.getElementById('mail').value)], ['fPw', pw.value.length>=8]];
+  if (mode==='up') checks.push(['fUser', document.getElementById('user').value.trim().length>1]);
+  checks.forEach(([id,ok]) => document.getElementById(id).classList.toggle('bad', !ok));
+  if (checks.every(c=>c[1])){ toast(mode==='up' ? 'Account created. Welcome in.' : 'Signed in.'); setTimeout(()=>location.href='account.html', 900); }
+};
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

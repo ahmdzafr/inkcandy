@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · FAQ</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.faq{display:grid; grid-template-columns:300px minmax(0,1fr); gap:36px; align-items:start}
+@media (max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq aside{position:sticky; top:100px}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-hero"><div class="crumbs"><a href="index.html">Home</a> / FAQ</div>
+    <h1 style="margin:0">Questions, <span class="hl mint">answered.</span></h1>
+    <p class="lede" style="margin-top:14px">Signing in, what is in the library, and how to use it.</p></div>
+  <section class="faq" style="margin-bottom:32px">
+    <aside class="card tint-sun"><span class="cat-ic c-sun" data-icon="bulb"></span><h3 style="margin-top:16px">Still stuck?</h3><p class="muted">The librarian answers questions about access and resets passwords.</p><a class="btn btn-sm" href="mailto:">Ask the librarian</a></aside>
+    <div id="faq"></div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/shell.js?v=7"></script>
+<script>
+const FAQS = [
+  ['What is MedCORE?','A private study library for exam preparation. It brings together question banks, timed mock sets, drill cards and reference sheets, all arranged around the syllabus. The focus is on answering questions and learning from your mistakes, not just reading pages.'],
+  ['Do I need an account?','You can browse the catalogue without an account. To open a file, you need a free account. It takes about a minute to set up and keeps your progress with you.'],
+  ['How is progress tracked?','Every question you answer is saved to your account. When you get one wrong, we record the date, your answer, the correct answer and the detail that made the difference. Your accuracy, streaks and study time are tracked for each subject.'],
+  ['How is each question explained?','Every question breaks down into the topic it tests, the detail that separates the right answer from the wrong ones, the trap the examiner is using, the rule behind it, and why each other option fails. You also get a memory aid.'],
+  ['Can I use this offline?','You need a connection to open a file the first time and to sign in. After that, moving between pages and revealing answers works in your browser.'],
+  ['Is my data sold or tracked?','No. Your account stores only your email, username and progress. We don’t build profiles from what you read, and we don’t run advertising.'],
+  ['Who is this for?','Anyone preparing for a licensing or postgraduate multiple-choice exam.'],
+  ['Who runs MedCORE?','It is built by AHMDZAFR as a personal study resource, shared with a small group of readers. It is not connected to any exam authority.']
+];
+document.getElementById('faq').innerHTML = FAQS.map(([q,a],i)=>`<details class="acc reveal in" ${i===0?'open':''}><summary><span class="num">${String(i+1).padStart(2,'0')}</span>${q}<span class="pm">${icon('x')}</span></summary><div class="acc-body"><p style="margin:0">${a}</p></div></details>`).join('');
+document.querySelectorAll('.acc .pm svg').forEach(s=>s.style.cssText='width:16px;height:16px;transform:rotate(45deg)');
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

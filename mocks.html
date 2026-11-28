@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Mocks</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.builder{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:24px}
+@media (max-width:900px){.builder{grid-template-columns:minmax(0,1fr)}}
+.subj{display:flex; flex-wrap:wrap; gap:8px}
+.opt-row{display:flex; justify-content:space-between; align-items:center; gap:14px; padding:14px 0; border-bottom:2px solid var(--hair)}
+.opt-row:last-child{border-bottom:0}
+.opt-row b{display:block} .opt-row small{color:var(--ink-3)}
+.summary{background:var(--violet); color:var(--on-accent); display:flex; flex-direction:column; gap:16px}
+.summary h3,.summary p{color:var(--on-accent)}
+.summary .big{font:800 4rem/1 var(--f-display)}
+.summary .meta{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.summary .meta div{background:var(--surface); color:var(--ink); border:2px solid var(--line); border-radius:calc(12px*var(--rs)); padding:12px}
+.summary .meta span{display:block; font:600 .72rem/1 var(--f-mono); color:var(--ink-3); text-transform:uppercase; letter-spacing:.05em}
+.summary .meta b{font:800 1.3rem/1.2 var(--f-display)}
+.quick{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-bottom:26px}
+@media (max-width:860px){.quick{grid-template-columns:minmax(0,1fr)}}
+.quick button{text-align:left; cursor:pointer; font:inherit; color:inherit; display:flex; flex-direction:column; gap:10px}
+.quick button h3{margin:0; font-size:1.3rem}
+.quick button p{margin:0; color:var(--ink-2); font-size:.92rem}
+.quick .meta-line{display:flex; gap:8px; flex-wrap:wrap; margin-top:auto}
+.versus{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+@media (max-width:760px){.versus{grid-template-columns:minmax(0,1fr)}}
+.versus ul{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:9px}
+.versus li{display:flex; gap:10px; align-items:flex-start; font-size:.95rem}
+.versus li svg{width:18px; height:18px; flex:none; margin-top:3px}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="mocks">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-hero">
+    <div class="crumbs"><a href="index.html">Home</a> / Mocks</div>
+    <h1 style="margin:0">Build a mock. <span class="grad-text">Sit it like the real day.</span></h1>
+    <p class="lede" style="margin-top:14px">A mock is a rehearsal: mixed subjects, a running clock, and no answers until the end. Start from a ready-made length or build your own block.</p>
+  </div>
+
+  <div class="quick" id="quick">
+    <button class="card lift reveal" type="button" data-n="200" data-all="1"><span class="tag violet" style="align-self:start">Full length</span><h3>Full mock</h3><p>Every subject, the full number of questions, one sitting.</p><span class="meta-line"><span class="tag">200 questions</span><span class="tag">300 min</span></span></button>
+    <button class="card lift reveal" type="button" data-d="1" data-n="100" data-all="1"><span class="tag mint" style="align-self:start">Half length</span><h3>Half mock</h3><p>Every subject at half the length. A good weekday sitting.</p><span class="meta-line"><span class="tag">100 questions</span><span class="tag">150 min</span></span></button>
+    <button class="card lift reveal" type="button" data-d="2" data-n="60" data-big="1"><span class="tag coral" style="align-self:start">High yield</span><h3>Medicine and Surgery</h3><p>The two subjects that carry half the paper, mixed together.</p><span class="meta-line"><span class="tag">60 questions</span><span class="tag">90 min</span></span></button>
+  </div>
+
+  <section class="builder" id="builder">
+    <div class="card reveal">
+      <h3>Custom block</h3>
+      <div class="field" style="margin:12px 0 20px"><label>Subjects</label><div class="subj" id="subj"></div></div>
+      <div class="field"><label for="len">Questions: <span id="lenV">40</span></label><input class="range" id="len" type="range" min="10" max="200" step="10" value="40"></div>
+      <div style="margin-top:12px">
+        <div class="opt-row"><div><b>Timed</b><small>Ninety seconds a question, explanations at the end</small></div><label class="switch"><input type="checkbox" id="timed" checked><span></span></label></div>
+        <div class="opt-row"><div><b>Only questions I missed</b><small>Pulls from your miss log first</small></div><label class="switch"><input type="checkbox" id="misses"><span></span></label></div>
+        <div class="opt-row"><div><b>Shuffle options</b><small>So you learn the answer, not its position</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+      </div>
+    </div>
+    <div class="card summary reveal" data-d="1">
+      <span class="eyebrow" style="color:var(--on-accent)"><i class="dot" style="background:var(--sun)"></i>Your block</span>
+      <div><div class="big" id="sumN">40</div><p style="margin:4px 0 0">questions, ready to start</p></div>
+      <div class="meta">
+        <div><span>Time</span><b id="sumT">60 min</b></div>
+        <div><span>Subjects</span><b id="sumS">3</b></div>
+      </div>
+      <a class="btn btn-sun btn-lg btn-block" id="startBtn" href="drill.html?mode=timed">Start block <span data-icon="play"></span></a>
+    </div>
+  </section>
+
+  <section class="section" id="versus">
+    <div class="section-head"><div><span class="eyebrow"><i class="dot" style="background:var(--violet)"></i>Mock or drill?</span><h2 style="margin-top:12px">Same questions, two different jobs</h2></div><p>Both use the same question bank. What changes is when you see the answer, and what you are training.</p></div>
+    <div class="versus">
+      <div class="card tint-mint reveal"><span class="tag mint">Drills · to learn</span><h3 style="margin:12px 0 0">Practice one subject until it sticks</h3>
+        <ul><li><span data-icon="check"></span>Pick one subject or topic</li><li><span data-icon="check"></span>See the answer and the full explanation after every question</li><li><span data-icon="check"></span>No clock, or a short sprint to warm up</li><li><span data-icon="check"></span>Best while you are still covering a subject</li></ul>
+        <a class="btn btn-sm" style="margin-top:16px" href="drill.html">Go to drills <span data-icon="arrow"></span></a></div>
+      <div class="card tint-violet reveal" data-d="1"><span class="tag violet">Mocks · to test</span><h3 style="margin:12px 0 0">Rehearse the real sitting</h3>
+        <ul><li><span data-icon="check"></span>Mixed subjects, so you switch topics like on the day</li><li><span data-icon="check"></span>Answers and explanations wait until the end</li><li><span data-icon="check"></span>Ninety seconds a question, with a score at the finish</li><li><span data-icon="check"></span>Best once a subject is covered, to find what did not stick</li></ul>
+        <a class="btn btn-sm btn-primary" style="margin-top:16px" href="#builder">Build a mock <span data-icon="arrow"></span></a></div>
+    </div>
+    <div class="callout note" style="margin-top:20px"><span class="ic" data-icon="file"></span><h4>Looking for the recalled papers?</h4><p>They have their own page now. <a href="past-papers.html">Go to Past papers</a> to sit one under real timing.</p></div>
+  </section>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/shell.js?v=7"></script>
+<script>
+const SUBJ = ['Cardiology','Respiratory','Endocrinology','Nephrology','Neurology','Gastroenterology','Haematology','Infectious disease','Rheumatology','Dermatology','Psychiatry','Paediatrics','Obstetrics','Gynaecology','Surgery','ENT','Ophthalmology','Pharmacology'];
+const on = new Set(['Cardiology','Endocrinology','Nephrology']);
+const host = document.getElementById('subj');
+function draw(){
+  host.innerHTML = SUBJ.map(s=>`<button class="chip ${on.has(s)?'on':''}" aria-pressed="${on.has(s)}" data-s="${s}">${s}</button>`).join('');
+  host.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ on.has(b.dataset.s)?on.delete(b.dataset.s):on.add(b.dataset.s); draw(); sum(); });
+}
+const len = document.getElementById('len'), timed = document.getElementById('timed');
+function sum(){
+  const n = +len.value; document.getElementById('lenV').textContent = n; document.getElementById('sumN').textContent = n;
+  document.getElementById('sumT').textContent = timed.checked ? Math.round(n*1.5)+' min' : 'Untimed';
+  document.getElementById('sumS').textContent = on.size || 'All';
+  document.getElementById('startBtn').href = 'drill.html?mode=' + (timed.checked ? 'timed' : 'practice');
+}
+len.oninput = sum; timed.onchange = sum; draw(); sum();
+// ready-made lengths fill the builder, then scroll to it
+document.querySelectorAll('#quick [data-n]').forEach(b => b.onclick = () => {
+  on.clear();
+  if (b.dataset.big) ['Surgery'].concat(SUBJ.slice(0, 10)).forEach(s => on.add(s));
+  len.value = b.dataset.n; timed.checked = true; draw(); sum();
+  document.getElementById('builder').scrollIntoView({behavior:'smooth', block:'start'});
+  toast(b.querySelector('h3').textContent + ' set up. Check it and press Start.');
+});
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

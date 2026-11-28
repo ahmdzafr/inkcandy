@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Progress</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.tiles{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile span{font:600 .74rem/1 var(--f-mono); letter-spacing:.05em; text-transform:uppercase; color:var(--ink-2)}
+.tile b{display:block; font:800 2.6rem/1.05 var(--f-display); margin-top:8px}
+.tile small{color:var(--ink-2)}
+.dash{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:22px; margin-top:22px}
+@media (max-width:900px){.dash{grid-template-columns:minmax(0,1fr)}}
+.chart-box{position:relative; width:100%; height:clamp(240px,34vh,340px); overflow:hidden}
+.subj-list{display:grid; gap:12px; margin-top:8px}
+.subj-row{display:grid; grid-template-columns:120px minmax(0,1fr) 44px; gap:12px; align-items:center; font-size:.92rem; font-weight:600}
+.subj-row b{font:700 .86rem/1 var(--f-mono); text-align:right}
+.heat{display:grid; grid-template-columns:repeat(15,minmax(0,1fr)); gap:5px; margin-top:12px}
+.heat i{aspect-ratio:1; border-radius:calc(5px*var(--rs)); border:1.5px solid var(--line); background:var(--surface-2)}
+.heat i[data-l="1"]{background:#C8F3E1} .heat i[data-l="2"]{background:#8FE6C2} .heat i[data-l="3"]{background:#34D399} .heat i[data-l="4"]{background:#0E9F68}
+.focus li{display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:2px solid var(--hair)}
+.focus li:last-child{border:0}
+.focus ul{list-style:none; margin:0; padding:0}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="stats">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-hero">
+    <div class="crumbs"><a href="index.html">Home</a> / Progress</div>
+    <div class="row" style="justify-content:space-between;align-items:end">
+      <div><h1 style="margin:0">Your <span class="hl mint">progress.</span></h1><p class="lede" style="margin-top:12px">Questions answered, accuracy by subject, and where to go next.</p></div>
+      <div class="seg" role="group" aria-label="Range"><button aria-pressed="false">7 days</button><button aria-pressed="true">30 days</button><button aria-pressed="false">All time</button></div>
+    </div>
+  </div>
+  <section class="tiles">
+    <div class="card tile tint-violet reveal"><span>Questions done</span><b>1,284</b><small>+212 this week</small></div>
+    <div class="card tile tint-mint reveal" data-d="1"><span>Accuracy</span><b>71%</b><small>up 4 points</small></div>
+    <div class="card tile tint-sun reveal" data-d="2"><span>Streak</span><b>12 days</b><small>best: 19</small></div>
+    <div class="card tile tint-coral reveal" data-d="3"><span>Misses logged</span><b>146</b><small>38 still to review</small></div>
+  </section>
+  <section class="dash">
+    <div class="card reveal"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Accuracy over time</h3><span class="tag">Daily, %</span></div>
+      <div class="chart-box"><canvas id="line" role="img" aria-label="Line chart of daily accuracy over 30 days"></canvas></div></div>
+    <div class="card reveal" data-d="1"><h3>By subject</h3><div class="subj-list" id="subj"></div></div>
+    <div class="card reveal"><h3 style="margin-bottom:4px">Study days</h3><p class="muted" style="font-size:.88rem;margin:0">Each square is a day. Darker means more questions.</p><div class="heat" id="heat"></div></div>
+    <div class="card reveal focus" data-d="1"><h3>Where to focus</h3><ul>
+      <li><span class="cat-ic c-coral" style="width:40px;height:40px"></span><div><b>Nephrology</b><div class="muted" style="font-size:.88rem">Lowest accuracy. Twelve misses unreviewed.</div></div><a class="btn btn-sm" style="margin-left:auto" href="drill.html">Drill</a></li>
+      <li><span class="cat-ic c-sun" style="width:40px;height:40px"></span><div><b>Flagged questions</b><div class="muted" style="font-size:.88rem">Nine flagged last week.</div></div><a class="btn btn-sm" style="margin-left:auto" href="results.html">Review</a></li>
+      <li><span class="cat-ic c-violet" style="width:40px;height:40px"></span><div><b>May 2026 paper</b><div class="muted" style="font-size:.88rem">Half finished.</div></div><a class="btn btn-sm" style="margin-left:auto" href="past-papers.html">Continue</a></li>
+    </ul></div>
+  </section>
+  <section class="section" style="padding-top:44px">
+    <div class="section-head"><h2 style="margin:0">Recent sessions</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Mode</th><th>Subjects</th><th>Score</th><th></th></tr></thead><tbody>
+      <tr><td>22 Nov</td><td><span class="tag violet">Timed</span></td><td>Cardiology, Endocrinology</td><td><b>34 / 40</b></td><td><a href="results.html">Review</a></td></tr>
+      <tr><td>21 Nov</td><td><span class="tag sun">Sprint</span></td><td>Mixed</td><td><b>4 / 5</b></td><td><a href="results.html">Review</a></td></tr>
+      <tr><td>20 Nov</td><td><span class="tag mint">Practice</span></td><td>Nephrology</td><td><b>11 / 20</b></td><td><a href="results.html">Review</a></td></tr>
+    </tbody></table></div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="https://artifactcdn.diabrowser.engineering/ajax/libs/Chart.js/chart.umd.js"></script>
+<script src="assets/shell.js?v=7"></script>
+<script>
+document.querySelectorAll('.focus .cat-ic').forEach((el,i)=>el.innerHTML = icon(['trap','flag','file'][i]));
+const S = [['Cardiology',82],['Endocrinology',76],['Neurology',71],['Respiratory',68],['Obstetrics',64],['Nephrology',49]];
+document.getElementById('subj').innerHTML = S.map(([n,v])=>`<div class="subj-row"><span>${n}</span><div class="bar ${v<55?'coral':v<70?'sun':''}"><i style="width:${v}%"></i></div><b>${v}%</b></div>`).join('');
+document.getElementById('heat').innerHTML = Array.from({length:60},(_,i)=>`<i data-l="${[0,1,2,3,4,2,3,1,0,3,4,2][(i*7)%12]}" title="Day ${i+1}"></i>`).join('');
+
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const days = Array.from({length:30},(_,i)=>`${i+1}`);
+const vals = days.map((_,i)=>Math.round(60 + i*.4 + Math.sin(i/2.2)*6));
+let chart;
+function make(){
+  if (chart) chart.destroy();
+  chart = new Chart(document.getElementById('line'), {
+    type:'line',
+    data:{labels:days, datasets:[{label:'Accuracy', data:vals, borderColor:css('--violet-d'), borderWidth:2, pointRadius:0, pointHoverRadius:5, pointHoverBackgroundColor:'#8B7CFF', pointHoverBorderColor:css('--surface'), pointHoverBorderWidth:2, tension:.35, fill:true,
+      backgroundColor:ctx=>{ const g = ctx.chart.ctx.createLinearGradient(0,0,0,ctx.chart.height); g.addColorStop(0,'rgba(139,124,255,.35)'); g.addColorStop(1,'rgba(139,124,255,0)'); return g; }}]},
+    options:{responsive:true, maintainAspectRatio:false, interaction:{mode:'index', intersect:false},
+      plugins:{legend:{display:false}, tooltip:{backgroundColor:css('--surface'), titleColor:css('--ink'), bodyColor:css('--ink'), borderColor:css('--line'), borderWidth:2, padding:10, displayColors:false, callbacks:{title:i=>'Day '+i[0].label, label:i=>i.parsed.y+'% correct'}}},
+      scales:{x:{grid:{display:false}, ticks:{color:css('--ink-3'), maxTicksLimit:6}, border:{color:css('--hair')}},
+              y:{min:40, max:100, grid:{color:css('--hair')}, ticks:{color:css('--ink-3'), stepSize:20, callback:v=>v+'%'}, border:{display:false}}}}
+  });
+}
+make(); addEventListener('mcx:mode', make);
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b)));
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

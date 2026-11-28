@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Page not found</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.lost{text-align:center; padding:70px 0 40px; position:relative}
+.lost .big{font:800 clamp(7rem,22vw,15rem)/.9 var(--f-display); letter-spacing:-.06em; display:flex; justify-content:center; gap:.04em}
+.lost .big span{display:inline-block; -webkit-text-stroke:3px var(--line); animation:bob 4s ease-in-out infinite}
+.lost .big span:nth-child(1){color:var(--coral); --rot:-6deg}
+.lost .big span:nth-child(2){color:var(--sun); animation-delay:-1.3s; --rot:4deg}
+.lost .big span:nth-child(3){color:var(--mint); animation-delay:-2.6s; --rot:-3deg}
+.lost .ecg{width:min(520px,90%); height:60px; margin:10px auto 26px; color:var(--violet)}
+.lost .ecg path{stroke-dasharray:900; animation:ecg 3s linear infinite}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap lost">
+  <div class="big" aria-hidden="true"><span>4</span><span>0</span><span>4</span></div>
+  <svg class="ecg" viewBox="0 0 520 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 30h150l12-18 14 36 16-46 14 28h60l12 0h240"/></svg>
+  <h2>No pulse on this page.</h2>
+  <p class="lede" style="margin:0 auto 26px">The link is broken or the file has moved. Try the library, or answer something while you are here.</p>
+  <div class="row" style="justify-content:center"><a class="btn btn-primary" href="library.html">Open the library</a><a class="btn" href="drill.html?mode=sprint">60-second sprint</a><a class="btn btn-ghost" href="index.html">Home</a></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/shell.js?v=7"></script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Library</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.lib-tools{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:center; padding:16px; margin-bottom:22px}
+@media (max-width:760px){.lib-tools{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:30px}
+.shelf{margin-bottom:46px; scroll-margin-top:100px}
+.shelf-head{display:flex; gap:16px; align-items:center; margin-bottom:18px}
+.shelf-head h2{font-size:clamp(1.5rem,2.6vw,2.1rem); margin:0}
+.shelf-head p{margin:4px 0 0; color:var(--ink-2); font-size:.95rem}
+.items{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+@media (max-width:960px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.items{grid-template-columns:minmax(0,1fr)}}
+.item{display:flex; flex-direction:column; gap:10px; text-decoration:none; padding:20px; min-height:170px}
+.item h3{font-size:1.2rem; margin:4px 0 0}
+.item p{margin:0; color:var(--ink-2); font-size:.93rem}
+.item .foot{margin-top:auto; display:flex; justify-content:space-between; align-items:center}
+.item .foot .bar{flex:1; max-width:120px; height:10px}
+.item .open{width:36px; height:36px; border-radius:calc(10px*var(--rs)); border:2px solid var(--line); display:grid; place-items:center; background:var(--surface-2); transition:background .2s, transform .2s var(--ease)}
+.item:hover .open{background:var(--sun); transform:rotate(-45deg)}
+.item .open svg{width:18px; height:18px}
+.item .spine{position:absolute; left:0; top:18px; bottom:18px; width:6px; border-radius:0 6px 6px 0; border:2px solid var(--line); border-left:0}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="library">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-hero">
+    <div class="crumbs"><a href="index.html">Home</a> / Library</div>
+    <h1 style="margin:0">The <span class="hl">library.</span></h1>
+    <p class="lede" style="margin-top:14px">Seven shelves. Start with the one where you are weakest, open a file, and get to work.</p>
+  </div>
+  <div class="card lib-tools">
+    <div class="input-wrap"><span data-icon="search"></span><input class="input" id="q" type="search" placeholder="Search books, papers, sheets…" aria-label="Search the library"></div>
+    <div class="seg" role="group" aria-label="Sort"><button aria-pressed="true" data-s="shelf">By shelf</button><button aria-pressed="false" data-s="az">A to Z</button></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="shelves"></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/catalog.js?v=3"></script>
+<script src="assets/shell.js?v=7"></script>
+<script>
+const col = c => c==='grad' ? 'var(--sky)' : `var(--${c})`;
+let active = location.hash.slice(1) || 'all', sort = 'shelf';
+const progress = t => (t.length*37 % 100);
+function chips(){
+  document.getElementById('chips').innerHTML = [{id:'all',name:'Everything',color:'ink'},...MCX_CATS].map(c =>
+    `<button class="chip ${active===c.id?'on':''}" data-c="${c.id}">${c.id==='all'?'':`<i class="sw" style="background:${col(c.color)}"></i>`}${c.name}</button>`).join('');
+  document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { active = b.dataset.c; history.replaceState(null,'', active==='all'?'#':'#'+active); chips(); draw(); });
+}
+function card(x){
+  const c = MCX_CATS.find(k=>k.id===x.cat), p = progress(x.title);
+  return `<a class="card lift item" href="${x.href}">
+    <span class="spine" style="background:${col(c.color)}"></span>
+    <div class="row"><span class="tag">${x.type}</span>${p>70?'<span class="tag mint">Nearly done</span>':p<15?'<span class="tag sun">New</span>':''}</div>
+    <h3>${x.title}</h3><p>${x.desc}</p>
+    <div class="foot"><div class="bar" style="--v:${p}%" title="Your progress"><i></i></div><span class="open">${icon('arrow')}</span></div></a>`;
+}
+function draw(){
+  const term = document.getElementById('q').value.trim().toLowerCase();
+  const match = x => (active==='all'||x.cat===active) && (!term || (x.title+' '+x.desc).toLowerCase().includes(term));
+  const host = document.getElementById('shelves');
+  if (sort==='az'){
+    const list = MCX_ITEMS.filter(match).sort((a,b)=>a.title.localeCompare(b.title));
+    host.innerHTML = list.length ? `<div class="items">${list.map(card).join('')}</div>` : empty();
+    return;
+  }
+  const html = MCX_CATS.filter(c=>active==='all'||c.id===active).map(c => {
+    const list = MCX_ITEMS.filter(x=>x.cat===c.id && match(x)); if (!list.length) return '';
+    return `<section class="shelf" id="${c.id}"><div class="shelf-head"><span class="cat-ic c-${c.color}">${icon(c.icon)}</span><div><h2>${c.name}</h2><p>${c.blurb}</p></div><a class="btn btn-sm" style="margin-left:auto" href="${c.page}">Open shelf</a></div>
+      <div class="items">${list.map(card).join('')}</div></section>`;
+  }).join('');
+  host.innerHTML = html || empty();
+}
+const empty = () => `<div class="empty"><h3>Nothing on this shelf matches</h3><p class="muted">Try a shorter word, or clear the search.</p><button class="btn btn-sm" onclick="document.getElementById('q').value='';draw()">Clear search</button></div>`;
+document.getElementById('q').oninput = draw;
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sort = b.dataset.s; document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed', x===b)); draw(); });
+chips(); draw();
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

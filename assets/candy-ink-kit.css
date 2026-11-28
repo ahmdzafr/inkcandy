@@ -1,0 +1,105 @@
+/* Candy Ink bridge for Studyverse kit pages.
+   Drop in AFTER /assets/studyverse.css (and after any page <style>):
+     <link rel="stylesheet" href="/assets/candy-ink-kit.css">
+   It re-points the kit tokens (--bg, --ink, --c1..c4, --ok, --bad, --shadow ...)
+   to Candy Ink, so every kit page re-skins with its content untouched.
+   !important is deliberate: studyverse.js writes the palette inline on <html>.
+   Each token reads the Candy Ink variable first, so Settings › Look & feel (assets/look.js)
+   restyles kit pages too; the hex after the comma is the fallback when look.js is absent. */
+
+html{
+  --bg:var(--paper,#FFF8EE) !important; --surface:#FFFFFF !important;
+  --ink:#17142B !important; --muted:var(--ink-2,#47435F) !important; --on-accent:#17142B !important;
+  --c1:var(--coral,#FF6EA9) !important;   /* coral: traps, frequency */
+  --c2:var(--sun,#FFC53D) !important;     /* sunshine: yield, highlights */
+  --c3:var(--sky,#5CC8FF) !important;     /* sky: memory anchors */
+  --c4:var(--violet,#8B7CFF) !important;  /* violet: brand, groups */
+  --ok:var(--mint-d,#0E7A55) !important; --bad:var(--coral-d,#C2185B) !important;
+  --bw:2.5px !important; --radius:calc(15px*var(--rs,1)) !important; --pill:calc(10px*var(--rbs,1)) !important;
+  --shadow:5px 5px 0 var(--shadow-c,#17142B), var(--amb,0 24px 48px -24px rgba(84,67,216,.35)) !important;
+  --shadow-hover:8px 8px 0 var(--shadow-c,#17142B), var(--amb,0 28px 56px -24px rgba(84,67,216,.4)) !important;
+  --font-display:var(--f-display,"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif) !important;
+  --font-body:var(--f-body,"Plus Jakarta Sans","Avenir Next","Segoe UI",system-ui,sans-serif) !important;
+  --font-mono:var(--f-mono,"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace) !important;
+  --dw:800 !important; --case:none !important; --track:-.02em !important;
+  --ease:cubic-bezier(.2,.9,.25,1.15) !important;
+}
+html[data-mode="dark"], html.dark{
+  --bg:var(--paper,#0E1023) !important; --surface:#1A1D3D !important;
+  --ink:#F4F2FF !important; --muted:var(--ink-2,#C9C6E6) !important;
+  --ok:var(--mint-d,#5CE7B1) !important; --bad:var(--coral-d,#FF8EBD) !important;
+  --shadow:5px 5px 0 var(--shadow-c,#04040C), var(--amb,0 24px 48px -20px rgba(0,0,0,.6)) !important;
+  --shadow-hover:8px 8px 0 var(--shadow-c,#04040C), var(--amb,0 28px 56px -20px rgba(0,0,0,.65)) !important;
+}
+
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb,var(--ink) 12%,transparent) 1px, transparent 0);
+  background-size:22px 22px;
+}
+
+/* kit chrome */
+header.nav{border-bottom:var(--bw) solid var(--ink); background:color-mix(in srgb,var(--bg) 86%,transparent); backdrop-filter:blur(14px)}
+header.nav .logo{font-family:var(--font-display); font-weight:800; letter-spacing:-.03em}
+header.nav .logo-mark{background:var(--c4); color:var(--on-accent); border:var(--bw) solid var(--ink); border-radius:12px; box-shadow:3px 3px 0 var(--ink)}
+header.nav .links a{font-weight:700; border-radius:11px; border:2px solid transparent}
+header.nav .links a[aria-current="page"]{background:var(--c2); color:var(--on-accent); border-color:var(--ink); box-shadow:3px 3px 0 var(--ink)}
+.btn{border:var(--bw) solid var(--ink); border-radius:12px; font-family:var(--font-body); font-weight:700; text-transform:none; letter-spacing:0; box-shadow:3px 3px 0 var(--ink); transition:transform .18s var(--ease), box-shadow .18s var(--ease)}
+.btn:hover{transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink)}
+.btn.sm{padding:8px 13px; font-size:.84rem}
+.btn.ghost{background:var(--surface); color:var(--ink)}
+
+/* ---------- Forge Cards ---------- */
+.forge-main .card{transition:transform .25s var(--ease), box-shadow .25s var(--ease)}
+.forge-main .card:hover{transform:translate(-2px,-2px); box-shadow:var(--shadow-hover)}
+.forge-main .card::before{height:8px; background:linear-gradient(90deg,var(--c4),var(--c1) 50%,var(--c2))}
+.card-header{background:color-mix(in srgb,var(--c4) 7%,var(--surface))}
+.topic-name{letter-spacing:-.025em}
+.yield-stars{box-shadow:2px 2px 0 var(--ink)}
+.frequency-badge{box-shadow:2px 2px 0 var(--ink)}
+.zone-oneliner{background:color-mix(in srgb,var(--c2) 16%,var(--surface)) !important}
+.zone-oneliner .zone-content{font-style:normal}
+.zone-confidence{background:color-mix(in srgb,var(--c4) 9%,var(--surface)) !important}
+.zone-core .zone-marker{background:var(--c4)}
+.zone-attack .zone-marker{background:var(--c1)}
+.zone-memory .zone-marker{background:var(--c3)}
+.zone-trap .zone-marker{background:var(--c1)}
+.zone-trigger .zone-marker{background:var(--c4)}
+.zone-links .zone-marker{background:var(--c2)}
+.zone-rapid .zone-marker{background:#34D399}
+.zone-confidence .zone-marker{background:#C9A7FF}
+.zone-marker{width:24px; height:24px; border-radius:8px; box-shadow:2px 2px 0 var(--ink)}
+.zone-trap{background:color-mix(in srgb,var(--c1) 6%,transparent)}
+.zone-rapid{background:color-mix(in srgb,#34D399 7%,transparent)}
+.disguise-box,.distractor-box{border-left-width:4px; border-radius:0 10px 10px 0}
+.distractor-box{border-left-color:var(--c4)}
+.anchor-box,.trigger-box{border-radius:12px; border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.anchor-box:hover,.trigger-box:hover{box-shadow:3px 3px 0 var(--ink)}
+.anchor-mnemonic{box-shadow:2px 2px 0 var(--ink)}
+.mcq-q-num{border:1.5px solid var(--ink)}
+.confidence-stars{color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.confidence-stars:hover,.confidence-stars.set{color:var(--c2)}
+.forge-nav{background:var(--surface)}
+.forge-nav-group{color:var(--c4)}
+.forge-nav-item.active{border-left-color:var(--c1); background:color-mix(in srgb,var(--c2) 22%,transparent)}
+.forge-search{border-radius:12px}
+.forge-search:focus{box-shadow:4px 4px 0 var(--c4)}
+.forge-nav-actions button{border-radius:10px; font-family:var(--font-body); font-weight:700; text-transform:none; letter-spacing:0}
+.forge-nav-actions button:hover{transform:translate(-2px,-2px); box-shadow:3px 3px 0 var(--ink)}
+.kbd-hint{border-radius:12px; box-shadow:3px 3px 0 var(--ink)}
+
+/* screen readability: the sheet was sized for A4 print */
+@media screen and (min-width:641px){
+  .zone-content{font-size:9pt}
+  .zone-oneliner .zone-content{font-size:12pt}
+  table{font-size:7.8pt} th{font-size:6.8pt}
+  .attack-pattern-text,.trigger-text,.trap-wrong,.trap-right,.mcq-q{font-size:8.4pt}
+  .anchor-desc,.link-item,.disguise-box,.distractor-box,.mcq-options,.mcq-answer,.mcq-why{font-size:7.8pt}
+  .topic-name{font-size:19pt}
+}
+@media (prefers-reduced-motion:reduce){.forge-main .card,.forge-main .card:hover{transition:none; transform:none}}
+@media print{
+  .forge-main .card:hover{transform:none}
+  .zone-oneliner,.zone-confidence,.zone-trap,.zone-rapid,.card-header{background:none !important}
+}

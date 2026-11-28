@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Cards</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.deck{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:28px; align-items:start}
+@media (max-width:920px){.deck{grid-template-columns:minmax(0,1fr)}}
+.flip{perspective:1600px; height:430px; cursor:pointer}
+.flip .in{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .7s var(--ease)}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; flex-direction:column; padding:34px}
+.face.back{transform:rotateY(180deg); overflow:auto}
+.face.front{background:var(--violet-t)}
+.face.front h2{font-size:clamp(2rem,4vw,3.2rem); margin:auto 0 12px}
+.face .hint{margin-top:auto; display:flex; gap:8px; align-items:center; color:var(--ink-3); font-size:.88rem}
+.face .hint svg{width:18px; height:18px}
+.stack-bg{position:relative}
+.stack-bg::before,.stack-bg::after{content:""; position:absolute; inset:0; border:var(--bw) solid var(--line); border-radius:var(--r); background:var(--sun); transform:rotate(2.5deg) translate(8px,8px); z-index:-1}
+.stack-bg::after{background:var(--mint); transform:rotate(-2deg) translate(-6px,12px); z-index:-2}
+.rate{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:24px}
+.rate .btn{flex-direction:column; gap:4px; padding:14px}
+.rate small{font:600 .74rem/1 var(--f-mono); opacity:.8}
+.boxes{display:grid; gap:10px}
+.box-row{display:grid; grid-template-columns:90px minmax(0,1fr) 34px; gap:10px; align-items:center; font-size:.9rem}
+.box-row b{font-family:var(--f-mono); font-size:.8rem}
+.face.back .callout{margin-top:12px}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="cards">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-hero">
+    <div class="crumbs"><a href="index.html">Home</a> / <a href="library.html#core-books">Core Books</a> / Forge Cards</div>
+    <h1 style="margin:0">Forge <span class="hl coral">Cards.</span></h1>
+    <p class="lede" style="margin-top:14px">Say the answer out loud before you flip. Then be honest about how it went.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-ghost" href="forge-cards.html"><span data-icon="layers"></span>Open the full Forge deck</a><a class="btn btn-ghost" href="cheat-card.html"><span data-icon="rule"></span>Cheat Card</a></div>
+  </div>
+  <section class="deck">
+    <div>
+      <div class="stack-bg"><div class="flip" id="flip" tabindex="0" role="button" aria-label="Flip card">
+        <div class="in">
+          <div class="card face front" id="front"></div>
+          <div class="card face back" id="back"></div>
+        </div>
+      </div></div>
+      <div class="rate" id="rate" style="visibility:hidden">
+        <button class="btn btn-coral" data-r="0">Missed it<small>see again soon</small></button>
+        <button class="btn btn-sun" data-r="1">Shaky<small>in a few days</small></button>
+        <button class="btn btn-mint" data-r="2">Knew it<small>next week</small></button>
+      </div>
+    </div>
+    <aside class="stack">
+      <div class="card"><h4>Today</h4><div class="row" style="justify-content:space-between"><span class="muted">Card</span><b id="pos">1 / 6</b></div><div class="bar" style="margin-top:10px"><i id="posBar"></i></div></div>
+      <div class="card"><h4>Your boxes</h4><div class="boxes" id="boxes"></div><p class="muted" style="font-size:.84rem;margin:12px 0 0">Cards you miss drop back to box 1 and return sooner.</p></div>
+      <div class="card flat"><div class="keys" style="display:grid;gap:8px;font-size:.86rem;color:var(--ink-2)"><div><span class="kbd">Space</span> flip</div><div><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> rate</div></div></div>
+    </aside>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/questions.js"></script>
+<script src="assets/shell.js?v=7"></script>
+<script>
+const cards = MCX_QUESTIONS;
+const boxes = [3,2,1,0,0];
+let i = 0;
+const flip = document.getElementById('flip');
+function draw(){
+  const c = cards[i];
+  document.getElementById('front').innerHTML = `<div class="row"><span class="tag violet">${c.subject}</span><span class="tag">Card ${String(i+1).padStart(2,'0')}</span></div>
+    <h2>${c.topic}</h2><p class="lede" style="margin:0">${c.detail}</p><div class="hint">${icon('refresh')}Tap or press space to flip</div>`;
+  document.getElementById('back').innerHTML = `<div class="row"><span class="tag mint">Answer</span><span class="tag">${c.topic}</span></div>
+    <h3 style="margin-top:14px">${c.options[c.answer]}</h3>
+    <div class="callout rule"><span class="ic">${icon('rule')}</span><h4>The rule</h4><p>${c.rule}</p></div>
+    <div class="callout trap"><span class="ic">${icon('trap')}</span><h4>The trap</h4><p>${c.trap}</p></div>
+    <div class="callout" style="background:var(--lilac-t)"><span class="ic" style="background:var(--lilac)">${icon('bulb')}</span><h4>Memory aid</h4><p>${c.aid}</p></div>`;
+  document.getElementById('pos').textContent = `${i+1} / ${cards.length}`;
+  document.getElementById('posBar').style.width = ((i+1)/cards.length*100)+'%';
+  document.getElementById('boxes').innerHTML = boxes.map((n,k)=>`<div class="box-row"><b>Box ${k+1}</b><div class="bar ${['coral','sun','sun','violet',''][k]}"><i style="width:${n/cards.length*100}%"></i></div><b>${n}</b></div>`).join('');
+}
+function toggle(){ flip.classList.toggle('on'); document.getElementById('rate').style.visibility = flip.classList.contains('on') ? 'visible' : 'hidden'; }
+function rate(r){
+  if (!flip.classList.contains('on')) return;
+  const msg = ['Back to box 1.','Shaky: it will come back in a few days.','Moved up a box.'][r];
+  toast(msg, ['var(--coral)','var(--sun)','var(--mint)'][r]);
+  if (r===2){ const b = document.querySelector('[data-r="2"]').getBoundingClientRect(); burst(b.left+b.width/2, b.top, 18); }
+  flip.classList.remove('on'); document.getElementById('rate').style.visibility='hidden';
+  setTimeout(()=>{ i = (i+1) % cards.length; draw(); }, 300);
+}
+flip.onclick = toggle;
+document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => rate(+b.dataset.r));
+document.addEventListener('keydown', e => { if (e.key===' '){ e.preventDefault(); toggle(); } if (['1','2','3'].includes(e.key)) rate(+e.key-1); });
+draw();
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

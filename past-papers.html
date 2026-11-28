@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Past Papers and Answer Keys</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.papers{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px}
+@media (max-width:960px){.papers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.papers{grid-template-columns:minmax(0,1fr)}}
+.paper{padding:0; overflow:hidden; display:flex; flex-direction:column}
+.paper .top{padding:24px 20px 20px; border-bottom:var(--bw) solid var(--line); position:relative; min-height:140px}
+.paper .top .mon{font:800 2.6rem/1 var(--f-display); letter-spacing:-.03em; color:var(--on-accent)}
+.paper .top .yr{font:600 .84rem/1.3 var(--f-mono); color:var(--on-accent)}
+.paper .bot{padding:16px 20px 20px; display:flex; flex-direction:column; gap:12px; flex:1}
+.paper .bot p{margin:0; font-size:.92rem; color:var(--ink-2)}
+.paper .bot .btn{margin-top:auto}
+.stamp{position:absolute; right:14px; top:14px; width:62px; height:62px; border-radius:50%; border:2px dashed var(--line); display:grid; place-items:center; font:700 .68rem/1.15 var(--f-mono); text-align:center; transform:rotate(12deg); background:var(--surface); color:var(--ink)}
+.timeline{position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; padding-top:28px}
+.timeline::before{content:""; position:absolute; left:0; right:0; top:11px; height:4px; border-radius:calc(4px*var(--rs)); background:linear-gradient(90deg,var(--sun),var(--mint),var(--coral),var(--violet)); border:1.5px solid var(--line)}
+.timeline div{position:relative}
+.timeline div::before{content:""; position:absolute; top:-26px; left:0; width:20px; height:20px; border-radius:50%; border:var(--bw) solid var(--line); background:var(--surface)}
+.timeline b{font:800 1.15rem/1.2 var(--f-display); display:block}
+.timeline span{font-size:.88rem; color:var(--ink-2)}
+@media (max-width:700px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:36px}}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="papers" data-shelf="past-papers">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <nav id="shelf-nav"></nav>
+  <section class="card shelf-hero" style="--acc:var(--sun); --tint:var(--sun-t)">
+    <div>
+      <div class="crumbs" style="margin:0"><a href="index.html">Home</a> / <a href="library.html">Library</a> / Past Papers</div>
+      <h1>Past Papers &amp; <span class="hl">Answer Keys.</span></h1>
+      <p class="lede">Recalled papers, checked and keyed, so you practise on what was actually asked. Sit each one in a single go, under time.</p>
+      <div class="row"><a class="btn btn-ink" href="#papers">Choose a paper <span data-icon="arrow"></span></a><a class="btn" href="exam-intelligence.html">See the patterns</a></div>
+      <div class="facts"><span data-icon="file">Four papers</span><span data-icon="check">Checked keys</span><span data-icon="clock">Real timing</span></div>
+    </div>
+    <div class="big-ic" data-icon="file"></div>
+  </section>
+
+  <section class="section" id="papers" style="padding-top:48px">
+    <div class="section-head"><h2 style="margin:0">The papers</h2><p>Newest last. Start with the oldest, so the newest is a true test.</p></div>
+    <div class="papers">
+      <article class="card lift paper reveal"><div class="top" style="background:var(--sun)"><div class="mon">June</div><div class="yr">2025</div><span class="stamp">Sat<br>72%</span></div>
+        <div class="bot"><span class="tag">140 questions</span><p>Recalled and keyed, with why each wrong option is wrong.</p><a class="btn btn-sm" href="drill.html?mode=timed">Re-sit</a></div></article>
+      <article class="card lift paper reveal" data-d="1"><div class="top" style="background:var(--mint)"><div class="mon">Dec</div><div class="yr">2025</div></div>
+        <div class="bot"><span class="tag">200 questions</span><p>Answer key and an explanation for every question.</p><a class="btn btn-sm btn-primary" href="drill.html?mode=timed">Sit paper</a></div></article>
+      <article class="card lift paper reveal" data-d="2"><div class="top" style="background:var(--coral)"><div class="mon">Dec</div><div class="yr">2025 · recalled set</div></div>
+        <div class="bot"><span class="tag">187 questions</span><p>A second recall of the same sitting, rebuilt from candidates.</p><a class="btn btn-sm btn-primary" href="drill.html?mode=timed">Sit paper</a></div></article>
+      <article class="card lift paper reveal" data-d="3"><div class="top" style="background:var(--violet)"><div class="mon">May</div><div class="yr">2026</div><span class="stamp">In<br>progress</span></div>
+        <div class="bot"><span class="tag">200 questions</span><p>The latest full paper, each question explained.</p><a class="btn btn-sm btn-mint" href="drill.html?mode=timed">Continue</a></div></article>
+    </div>
+  </section>
+
+  <section style="padding-bottom:20px">
+    <div class="section-head"><h2 style="margin:0">How to sit a paper</h2></div>
+    <div class="card"><div class="timeline">
+      <div><b>Block the time</b><span>One sitting, no pauses, phone away.</span></div>
+      <div><b>Answer everything</b><span>No blanks. Flag what you guessed.</span></div>
+      <div><b>Mark it honestly</b><span>Guesses that landed still count as gaps.</span></div>
+      <div><b>Log every miss</b><span>The deciding detail, in your own words.</span></div>
+    </div></div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/shell.js?v=7"></script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

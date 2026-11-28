@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{document.documentElement.dataset.theme=localStorage.getItem('magnetic-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script><title>Magnetic · a cursor playground</title>
+<!-- When hosting yourself, add back the Google Fonts link for Bricolage Grotesque + Plus Jakarta Sans. -->
+<style>
+:root{--ink:#20231f;--cream:#faf6ed;--mint:#34D399;--coral:#FF6EA9;--sun:#FFC53D;--violet:#8B7CFF;color-scheme:light;
+--display:'Bricolage Grotesque','Avenir Next Condensed','Avenir Next','Helvetica Neue',sans-serif;
+--body:'Plus Jakarta Sans','Avenir Next','Helvetica Neue',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:14px}main{max-width:1200px;margin:auto;padding:32px 30px 72px}header{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:2.5px solid var(--ink)}.brand{font-weight:800;letter-spacing:-.7px;font-size:20px}.brand b{display:inline-block;background:var(--mint);border:2.5px solid;border-radius:8px;padding:2px 8px;margin-right:9px}.tag{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.intro{padding:38px 0 30px;display:flex;justify-content:space-between;gap:24px;align-items:end}h1,h2,h3{font-family:var(--display);font-weight:800;margin:0}h1{font-size:clamp(42px,6vw,76px);letter-spacing:-3px;line-height:1.02}h1 span{color:#5c48c5}.intro p{max-width:290px;line-height:1.7;margin:0 0 3px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px}.panel{background:white;border:2.5px solid var(--ink);border-radius:15px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}.panel-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:2.5px solid var(--ink)}h2{font-size:21px;letter-spacing:-.5px}.pill{background:var(--sun);border:2px solid;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:800;white-space:nowrap}.stage{min-height:380px;display:flex;gap:24px;align-items:center;justify-content:center;padding:55px 30px;background-image:radial-gradient(#dcded6 1px,transparent 1px);background-size:18px 18px}.magnetic{will-change:transform;border:2.5px solid var(--ink);border-radius:15px;box-shadow:5px 5px 0 var(--ink);flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;position:relative;color:var(--ink);cursor:crosshair;padding:17px}.small{width:108px;height:85px;background:var(--mint);justify-content:center;text-align:center}.medium{width:145px;height:155px;background:var(--coral)}.large{width:178px;height:225px;background:var(--sun)}.magnetic h3{font-size:27px;line-height:1;letter-spacing:-1px}.small h3{font-size:20px}.symbol{font-size:36px;line-height:1}.card-foot{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-top:10px}.stage-note{border-top:2.5px solid var(--ink);padding:16px 22px;font-size:12px;line-height:1.6}.dot{display:inline-block;width:8px;height:8px;background:var(--mint);border-radius:50%;margin-right:6px}.settings .panel-head{background:#eeeaff}.controls{padding:18px 22px 4px}.control{margin-bottom:20px}.control label{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.6px}.control output{font-size:12px;letter-spacing:0;background:var(--cream);padding:3px 8px;border:1.5px solid;border-radius:6px;min-width:48px;text-align:center}.control small{display:block;font-size:10px;color:#596056;margin-top:6px}input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:12px;border:2px solid var(--ink);border-radius:20px;background:linear-gradient(to right,var(--violet) 0 var(--pct,35%),#f0ede6 var(--pct,35%) 100%);margin:14px 0 2px;cursor:pointer}input[type=range]::-webkit-slider-thumb{appearance:none;width:23px;height:23px;background:var(--sun);border:2.5px solid var(--ink);border-radius:7px;box-shadow:2px 2px 0 var(--ink)}input[type=range]::-moz-range-thumb{width:19px;height:19px;background:var(--sun);border:2.5px solid var(--ink);border-radius:7px;box-shadow:2px 2px 0 var(--ink)}input:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:5px}.buttons{display:flex;gap:10px;padding:0 22px 20px}button{font:800 11px var(--body);border:2px solid var(--ink);border-radius:8px;padding:11px 13px;background:white;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}button:active{translate:2px 2px;box-shadow:1px 1px 0 var(--ink)}#copy{background:var(--mint);flex:1}.code-panel{margin-top:24px;padding:20px 22px;background:#eeeaff}.code-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.code-heading h2{font-size:17px}.code-heading span{font-size:10px;font-weight:700}pre{font-size:12px;line-height:1.8;white-space:pre-wrap;margin:13px 0 0;overflow-wrap:anywhere}#status{min-height:18px;font-size:11px;margin-top:8px;font-weight:700}.explain{margin-top:32px;display:grid;grid-template-columns:1fr 2fr;gap:24px;border-top:2.5px solid;padding-top:23px}.explain h2{font-size:27px}.explain p{margin:0 0 7px;font-size:12px;line-height:1.65}.number{color:#5c48c5;font-weight:800;margin-right:10px}footer{margin-top:30px;display:flex;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:1px}.touch-note{display:none;background:#fff0c5;padding:10px 22px;border-top:2.5px solid;font-size:12px;line-height:1.6}@media(hover:none){.touch-note{display:block}.dot{background:var(--sun)}}@media(prefers-reduced-motion:reduce){.touch-note{display:block}}@media(max-width:1050px){.workspace{grid-template-columns:minmax(0,1fr) 300px}.stage{gap:17px;padding:45px 20px}.small{width:88px}.medium{width:110px}.large{width:135px}}@media(max-width:850px){.workspace{grid-template-columns:1fr}.stage{min-height:345px;gap:26px}.small{width:108px}.medium{width:145px}.large{width:178px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.intro{align-items:start;flex-direction:column}.intro p{max-width:460px}}@media(max-width:540px){main{padding:22px 18px 72px}header .tag{font-size:8px;max-width:90px;line-height:1.7;text-align:right}.intro{padding:30px 0 24px}h1{letter-spacing:-2px}.stage{gap:14px;padding:32px 16px;min-height:290px}.magnetic{padding:11px}.small{width:72px;height:72px}.medium{width:89px;height:130px}.large{width:105px;height:190px}.magnetic h3{font-size:23px}.small h3{font-size:17px}.card-foot{font-size:8px}.symbol{font-size:30px}.controls{display:block}.explain{grid-template-columns:1fr;gap:14px}.panel-head{padding:16px}.pill{font-size:8px}.code-heading span{font-size:8px}}body{isolation:isolate}main{position:relative;z-index:1}#ambient-dots,#ambient-glow,#ambient-warm{position:fixed;pointer-events:none;z-index:0}#ambient-dots{inset:0;width:100%;height:100%}#ambient-glow{left:0;top:0;width:650px;height:650px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.58),rgba(139,124,255,.24) 46%,transparent 72%);filter:blur(48px);opacity:0;will-change:transform}#ambient-warm{left:0;top:0;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,197,61,.38),rgba(52,211,153,.38) 35%,transparent 72%);filter:blur(24px);opacity:0;will-change:transform}@media(hover:none){#ambient-glow,#ambient-warm{display:none}}.header-actions{display:flex;gap:20px;align-items:center}#theme-toggle{white-space:nowrap;color:var(--ink);background:var(--cream)}:root[data-theme=dark]{color-scheme:dark;--cream:#111713;--ink:#f3f3e9}[data-theme=dark] .panel{background:#202a24;box-shadow:5px 5px 0 #65776b}[data-theme=dark] .settings .panel-head,[data-theme=dark] .code-panel{background:#302a45}[data-theme=dark] h1 span,[data-theme=dark] .number{color:#b9adff}[data-theme=dark] .control small{color:#c3cec6}[data-theme=dark] .stage{background-image:radial-gradient(#4b5b50 1px,transparent 1px)}[data-theme=dark] .magnetic{color:#17201b;box-shadow:5px 5px 0 #65776b}[data-theme=dark] .brand b,[data-theme=dark] .pill,[data-theme=dark] #copy{color:#17201b}[data-theme=dark] button{background:#28352c;color:var(--ink);box-shadow:3px 3px 0 #65776b}[data-theme=dark] input[type=range]{background:linear-gradient(to right,var(--violet) 0 var(--pct,35%),#3c4942 var(--pct,35%) 100%)}[data-theme=dark] .touch-note{background:#3b341a}@media(max-width:540px){.header-actions{gap:9px}#theme-toggle{font-size:9px;padding:9px 8px}header .tag{display:none}}
+@media print{#ambient-dots,#ambient-glow,#ambient-warm,.buttons,#theme-toggle{display:none}.magnetic{transform:none!important}.panel,.magnetic{box-shadow:none}main{padding-bottom:0}}
+</style></head><body><div id="ambient-glow" aria-hidden="true"></div><div id="ambient-warm" aria-hidden="true"></div><canvas id="ambient-dots" aria-hidden="true"></canvas><main><header><div class="brand"><b>↗</b>magnetic.</div><div class="header-actions"><div class="tag">Interaction lab / 001</div><button id="theme-toggle" type="button" aria-pressed="false">☾ Dark mode</button></div></header><section class="intro"><h1>A little pull.<br>A lot of <span>personality.</span></h1><p>The cursor is the magnet. These cards follow its lead. Tune the physics, find your feel, and take the recipe with you.</p></section><div class="workspace"><div><section class="panel"><div class="panel-head"><h2>The playground</h2><span class="pill">HOVER + WIGGLE ↗</span></div><div class="stage"><div class="magnetic small"><h3>pull me ↗</h3></div><div class="magnetic medium"><span class="symbol" aria-hidden="true">✳</span><div><h3>skew<br>me.</h3><div class="card-foot">A little jelly</div></div></div><div class="magnetic large"><span class="symbol" aria-hidden="true">↗</span><div><h3>stay<br>curious.</h3><div class="card-foot">Big card. Same physics.</div></div></div></div><div class="stage-note"><span class="dot"></span>Move inside a card, then leave. Each card has its own state; one loop moves them all.</div><div class="touch-note">Mouse needed: magnetic motion runs only on devices that support hover (and is off when reduced motion is on). The controls and config still work here.</div></section><section class="panel code-panel"><div class="code-heading"><h2>Your take-home recipe</h2><span>LIVE JS CONSTANTS</span></div><pre><code id="config"></code></pre><div id="status" role="status" aria-live="polite"></div></section></div><aside class="panel settings"><div class="panel-head"><h2>Dial it in</h2><span aria-hidden="true">☷</span></div><div class="controls"><div class="control"><label for="PULL">PULL <output for="PULL" id="oPULL"></output></label><input id="PULL" type="range" min="0" max="1" value="0.35" step="0.01"><small>How far the cursor pulls the card.</small></div><div class="control"><label for="EASE">EASE <output for="EASE" id="oEASE"></output></label><input id="EASE" type="range" min="0.03" max="0.6" value="0.15" step="0.01"><small>Low = floaty. High = snappy.</small></div><div class="control"><label for="SKEW">SKEW <output for="SKEW" id="oSKEW"></output></label><input id="SKEW" type="range" min="0" max="1.5" value="0.25" step="0.01"><small>Give movement a little jelly.</small></div><div class="control"><label for="MAX">MAX DISTANCE <output for="MAX" id="oMAX"></output></label><input id="MAX" type="range" min="10" max="100" value="40" step="1"><small>The travel limit, in pixels.</small></div><div class="control"><label for="SKEW_Y_RATIO">SKEW_Y_RATIO <output for="SKEW_Y_RATIO" id="oSKEW_Y_RATIO"></output></label><input id="SKEW_Y_RATIO" type="range" min="0" max="1" value="0.4" step="0.05"><small>Vertical skew relative to horizontal.</small></div></div><div class="buttons"><button id="copy" type="button">Copy config ↗</button><button id="reset" type="button">Reset ↺</button></div></aside></div><section class="explain"><h2>Under the hood.<br>No magic required.</h2><div><p><span class="number">01</span>Cache the un-transformed center on entry, in page coordinates, so scrolling never breaks the aim.</p><p><span class="number">02</span>Cursor offset × pull, clamped to a circle of radius max. Ease toward it every frame: that’s the magnet.</p><p><span class="number">03</span>Remaining X distance drives skew. As the card catches up, the jelly settles to zero.</p><p><span class="number">04</span>No CSS transform transitions. One requestAnimationFrame loop does the work, timed so 60 Hz and 120 Hz feel the same, and it sleeps when nothing moves.</p><p><span class="number">05</span>A hover and reduced-motion guard skips motion where it isn’t wanted. Leave a card and it returns home.</p></div></section><footer><span>BUILT TO BE TINKERED WITH.</span><span>GO MAKE IT MOVE ↗</span></footer></main>
+<script>
+// ---------- shared loop: runs only while something is moving ----------
+let raf = 0, last = 0;
+const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
+// Frame-rate independent version of "x += (t - x) * a" (a was tuned at 60 fps).
+const ease = (a, dt) => 1 - Math.pow(1 - a, dt);
+let mx = -1e5, my = -1e5; // cursor, client coords
+
+// ---------- ambient dot field ----------
+function createAmbient() {
+  const canvas = document.querySelector('#ambient-dots'), ctx = canvas.getContext('2d'),
+        glow = document.querySelector('#ambient-glow'), warm = document.querySelector('#ambient-warm');
+  const BUCKETS = 8; // dots are batched into a few fill calls by brightness
+  let w = 0, h = 0, n = 0, hx, hy, x, y, vx, vy, bucket = [], waves = [],
+      gx = 0, gy = 0, wx = 0, wy = 0, alpha = 0, active = false, started = false, lastWave = -1000;
+  for (let b = 0; b < BUCKETS; b++) bucket.push([]);
+
+  function draw(feelOf) {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    for (const b of bucket) b.length = 0;
+    for (let i = 0; i < n; i++) bucket[feelOf ? Math.min(BUCKETS - 1, Math.round(feelOf[i] * (BUCKETS - 1))) : 0].push(i);
+    ctx.clearRect(0, 0, w, h);
+    for (let b = 0; b < BUCKETS; b++) {
+      const list = bucket[b]; if (!list.length) continue;
+      const feel = b / (BUCKETS - 1), r = .85 + feel * 1.05;
+      ctx.fillStyle = dark ? `rgba(223,235,226,${.2 + feel * .42})` : `rgba(32,35,31,${.15 + feel * .36})`;
+      ctx.beginPath();
+      for (const i of list) { ctx.moveTo(x[i] + r, y[i]); ctx.arc(x[i], y[i], r, 0, 6.2832); }
+      ctx.fill();
+    }
+  }
+
+  let feel;
+  // Returns true while the field still has motion to show.
+  function step(dt) {
+    const now = performance.now();
+    waves = waves.filter(p => now - p.t < 2100);
+    const kSpring = .05 * dt, damp = Math.pow(.7, dt);
+    let moving = false;
+    for (let i = 0; i < n; i++) {
+      const dx = hx[i] - mx, dy = hy[i] - my, dist = Math.hypot(dx, dy);
+      const near = active ? Math.max(0, 1 - dist / 245) : 0, touch = near * near, push = 14 * touch;
+      let ox = 0, oy = 0, energy = 0;
+      if (touch && dist) {
+        ox = dx / dist * push + Math.sin(now * .013 + hx[i] * .045 + hy[i] * .02) * 2.1 * touch;
+        oy = dy / dist * push + Math.cos(now * .011 + hy[i] * .04 - hx[i] * .02) * 2.1 * touch;
+      }
+      for (const p of waves) {
+        const a = now - p.t, rx = hx[i] - p.x, ry = hy[i] - p.y, rd = Math.hypot(rx, ry), front = a * .24;
+        const d = (rd - front) / 38; if (d > 4 || d < -4) continue; // outside the ring: negligible
+        const wave = Math.exp(-d * d) * Math.exp(-a / 900) * 4;
+        if (rd) { ox += rx / rd * wave; oy += ry / rd * wave; }
+        energy += wave;
+      }
+      vx[i] = (vx[i] + (hx[i] + ox - x[i]) * kSpring) * damp;
+      vy[i] = (vy[i] + (hy[i] + oy - y[i]) * kSpring) * damp;
+      x[i] += vx[i] * dt; y[i] += vy[i] * dt;
+      if (Math.abs(vx[i]) + Math.abs(vy[i]) > .01 || Math.abs(x[i] - hx[i]) + Math.abs(y[i] - hy[i]) > .05) moving = true;
+      feel[i] = Math.min(1, touch + energy * .2);
+    }
+    if (!moving && !waves.length && !active) { x.set(hx); y.set(hy); feel.fill(0); }
+    draw(feel);
+    return moving || waves.length > 0 || active;
+  }
+
+  function resize() {
+    w = innerWidth; h = innerHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const spacing = Math.max(28, Math.ceil(Math.sqrt(w * h / 1400))), px = [], py = [];
+    for (let yy = spacing / 2; yy < h; yy += spacing) for (let xx = spacing / 2; xx < w; xx += spacing) { px.push(xx); py.push(yy); }
+    n = px.length; hx = Float32Array.from(px); hy = Float32Array.from(py);
+    x = Float32Array.from(px); y = Float32Array.from(py); vx = new Float32Array(n); vy = new Float32Array(n); feel = new Float32Array(n);
+    waves = []; draw(null); if (started) wake();
+  }
+  resize();
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(resize, 120); }, { passive: true });
+
+  return {
+    repaint() { draw(started ? feel : null); },
+    start() {
+      started = true; gx = wx = innerWidth / 2; gy = wy = innerHeight / 2;
+      addEventListener('mousemove', e => {
+        const moved = Math.hypot(e.clientX - mx, e.clientY - my); mx = e.clientX; my = e.clientY;
+        const now = performance.now();
+        if ((!active || moved > 3) && now - lastWave > 90) { waves.push({ x: mx, y: my, t: now }); if (waves.length > 10) waves.shift(); lastWave = now; }
+        active = true; wake();
+      }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', () => { active = false; wake(); });
+      addEventListener('blur', () => { active = false; wake(); });
+    },
+    tick(dt) {
+      if (!started) return false;
+      const busy = step(dt);
+      gx += (mx - gx) * ease(.045, dt); gy += (my - gy) * ease(.045, dt);
+      wx += (mx - wx) * ease(.18, dt); wy += (my - wy) * ease(.18, dt);
+      alpha += ((active ? 1 : 0) - alpha) * ease(.035, dt);
+      glow.style.transform = `translate3d(${gx - 325}px,${gy - 325}px,0)`;
+      warm.style.transform = `translate3d(${wx - 115}px,${wy - 115}px,0)`;
+      glow.style.opacity = warm.style.opacity = alpha.toFixed(3);
+      return busy || alpha > .004 || Math.abs(mx - gx) + Math.abs(my - gy) > .5;
+    }
+  };
+}
+const ambient = createAmbient();
+
+// ---------- theme ----------
+const themeButton = document.querySelector('#theme-toggle');
+function themeLabel() { const dark = document.documentElement.dataset.theme === 'dark'; themeButton.textContent = dark ? '☀ Light mode' : '☾ Dark mode'; themeButton.setAttribute('aria-pressed', String(dark)); }
+themeLabel();
+themeButton.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('magnetic-theme', next); } catch (e) {}
+  themeLabel(); ambient.repaint();
+});
+
+// ---------- config ----------
+const defaults = { PULL: 0.35, EASE: 0.15, SKEW: 0.25, MAX: 40, SKEW_Y_RATIO: 0.4 };
+const config = { ...defaults };
+const status = document.querySelector('#status');
+const inputs = Object.keys(config).map(k => document.getElementById(k));
+function sync() {
+  for (const input of inputs) {
+    const k = input.id; input.value = config[k];
+    document.getElementById('o' + k).textContent = k === 'MAX' ? config[k] + ' px' : config[k].toFixed(2);
+    input.style.setProperty('--pct', 100 * (config[k] - Number(input.min)) / (Number(input.max) - Number(input.min)) + '%');
+  }
+  document.querySelector('#config').textContent = 'const ' + Object.entries(config).map(([k, v]) => k + ' = ' + v).join(',\n      ') + ';';
+  wake();
+}
+inputs.forEach(input => input.addEventListener('input', () => { config[input.id] = Number(input.value); status.textContent = ''; sync(); }));
+document.querySelector('#reset').addEventListener('click', () => { Object.assign(config, defaults); sync(); status.textContent = 'Default feel restored.'; });
+document.querySelector('#copy').addEventListener('click', async () => {
+  const text = document.querySelector('#config').textContent;
+  try { await navigator.clipboard.writeText(text); status.textContent = 'Copied! Paste these constants into your JS.'; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    status.textContent = ok ? 'Copied! Paste these constants into your JS.' : 'Clipboard unavailable. Select and copy the constants above.';
+  }
+});
+
+// ---------- magnetic cards ----------
+let states = [];
+function measure(s) { // un-transformed center, in page coordinates
+  const t = s.el.style.transform; s.el.style.transform = 'none';
+  const r = s.el.getBoundingClientRect();
+  s.base = { x: r.left + r.width / 2 + scrollX, y: r.top + r.height / 2 + scrollY };
+  s.el.style.transform = t;
+}
+
+function frame(now) {
+  raf = 0;
+  const dt = last ? Math.min(now - last, 64) / 16.667 : 1; last = now;
+  let busy = ambient.tick(dt);
+  const k = ease(config.EASE, dt);
+  for (const s of states) {
+    let tx = 0, ty = 0;
+    if (s.active) {
+      tx = (mx + scrollX - s.base.x) * config.PULL; ty = (my + scrollY - s.base.y) * config.PULL;
+      const m = Math.hypot(tx, ty); if (m > config.MAX) { tx *= config.MAX / m; ty *= config.MAX / m; }
+    }
+    s.tx = tx; s.ty = ty;
+    if (Math.abs(tx - s.cx) + Math.abs(ty - s.cy) < .02) { // settled: snap and skip the style write if unchanged
+      if (s.cx === tx && s.cy === ty) continue;
+      s.cx = tx; s.cy = ty;
+    } else { s.cx += (tx - s.cx) * k; s.cy += (ty - s.cy) * k; busy = true; }
+    const skew = Math.max(-30, Math.min(30, (tx - s.cx) * config.SKEW));
+    s.el.style.transform = (s.cx || s.cy) ? `translate(${s.cx.toFixed(2)}px, ${s.cy.toFixed(2)}px) skewX(${skew.toFixed(2)}deg) skewY(${(skew * config.SKEW_Y_RATIO).toFixed(2)}deg)` : '';
+  }
+  if (states.some(s => s.active)) busy = true;
+  if (busy) raf = requestAnimationFrame(frame); else last = 0;
+}
+
+sync();
+const motionOK = matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (motionOK) {
+  ambient.start();
+  states = [...document.querySelectorAll('.magnetic')].map(el => {
+    const s = { el, base: null, tx: 0, ty: 0, cx: 0, cy: 0, active: false };
+    el.addEventListener('mouseenter', e => { measure(s); mx = e.clientX; my = e.clientY; s.active = true; wake(); });
+    el.addEventListener('mouseleave', () => { s.active = false; wake(); });
+    return s;
+  });
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', () => states.forEach(s => { if (s.active) measure(s); }), { passive: true });
+  addEventListener('blur', () => { states.forEach(s => { s.active = false; }); wake(); });
+  wake();
+}
+</script></body></html>

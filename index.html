@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Study what the exam asks</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.hero{position:relative; padding:64px 0 80px; overflow:hidden; isolation:isolate}
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:56px; align-items:center}
+@media (max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1 .line2{display:block}
+.hero .lede{margin:22px 0 30px}
+.hero-proof{display:flex; gap:22px; margin-top:34px; flex-wrap:wrap}
+.hero-proof div{display:flex; flex-direction:column}
+.hero-proof b{font:800 1.9rem/1 var(--f-display)}
+.hero-proof span{font-size:.84rem; color:var(--ink-3)}
+.stage{position:relative; min-height:500px}
+.qcard{position:relative; z-index:2; transform:rotate(-1.2deg)}
+.qcard .stem{font-weight:600; font-size:1.04rem; margin:14px 0 16px}
+.mini-opt{display:flex; gap:12px; align-items:center; width:100%; text-align:left; font:600 .95rem/1.3 var(--f-body); color:var(--ink); background:var(--surface); border:2px solid var(--line); border-radius:calc(12px*var(--rs)); padding:11px 13px; margin-top:9px; cursor:pointer; transition:transform .18s var(--ease), box-shadow .18s, background .2s}
+.mini-opt:hover{transform:translate(-2px,-2px); box-shadow:var(--sh-sm)}
+.mini-opt .k{flex:none; width:28px; height:28px; border-radius:calc(8px*var(--rs)); border:2px solid var(--line); display:grid; place-items:center; font:700 .8rem/1 var(--f-mono); background:var(--surface-2)}
+.mini-opt.ok{background:var(--mint-t); animation:pop .4s} .mini-opt.ok .k{background:var(--mint)}
+.mini-opt.no{background:var(--coral-t); animation:shake .4s} .mini-opt.no .k{background:var(--coral)}
+.mini-why{margin-top:14px; display:none}
+.mini-why.show{display:grid; animation:toastIn .4s var(--ease)}
+.stage .s1{top:-18px; right:-8px; --rot:6deg; background:var(--sun); color:var(--on-accent); z-index:3}
+.stage .s2{bottom:6px; left:-26px; --rot:-5deg; z-index:3; display:flex; gap:12px; align-items:center; animation-delay:-2s}
+.stage .s3{bottom:-14px; right:18px; --rot:4deg; background:var(--mint); color:var(--on-accent); z-index:3; animation-delay:-4s; font-family:var(--f-mono); font-size:.85rem}
+.stage .ring{width:62px} .stage .ring::before{inset:8px} .stage .ring b{font-size:1rem}
+.back-card{position:absolute; inset:24px -14px -18px 26px; border:var(--bw) solid var(--line); border-radius:var(--r); background:var(--violet); transform:rotate(4deg); z-index:1; box-shadow:var(--sh)}
+.back-card.b2{inset:40px -26px -30px 46px; background:var(--coral); transform:rotate(8deg); z-index:0}
+
+.cat-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px}
+.cat-grid .card:first-child{grid-column:span 2; grid-row:span 2; display:flex; flex-direction:column; justify-content:space-between; background:var(--violet-t)}
+.cat-grid .card:first-child h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.cat-grid .card:last-child{grid-column:span 2}
+@media (max-width:960px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cat-grid{grid-template-columns:minmax(0,1fr)} .cat-grid .card{grid-column:auto!important; grid-row:auto!important}}
+.cat-card{text-decoration:none; display:flex; flex-direction:column; gap:14px}
+.cat-card p{color:var(--ink-2); margin:0; font-size:.95rem}
+.cat-card .go{margin-top:auto; display:inline-flex; gap:8px; align-items:center; font-weight:700; font-size:.9rem}
+.cat-card .go svg{width:18px; height:18px; transition:transform .2s var(--ease)}
+.cat-card:hover .go svg{transform:translateX(5px)}
+.mini-list{list-style:none; padding:0; margin:6px 0 0; display:grid; gap:8px}
+.mini-list li{display:flex; gap:10px; align-items:center; padding:10px 12px; background:var(--surface); border:2px solid var(--line); border-radius:calc(11px*var(--rs)); font-weight:600; font-size:.92rem}
+.mini-list li i{width:10px; height:10px; border-radius:calc(3px*var(--rs)); background:var(--violet); border:2px solid var(--line); flex:none}
+
+.anatomy{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+@media (max-width:860px){.anatomy{grid-template-columns:minmax(0,1fr)}}
+.rules{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px}
+@media (max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rule-card .n{font:800 4.4rem/.9 var(--f-display); -webkit-text-stroke:2.5px var(--line); color:transparent; margin-bottom:10px}
+.rule-card:nth-child(1) .n{color:var(--sun)} .rule-card:nth-child(2) .n{color:var(--mint)} .rule-card:nth-child(3) .n{color:var(--coral)}
+.rule-card p{color:var(--ink-2); margin:0}
+.quote{text-align:center; padding:72px 28px; border-radius:var(--r-lg)}
+.quote blockquote{margin:0 auto; max-width:20ch; font:800 clamp(2rem,4.6vw,3.8rem)/1.04 var(--f-display); letter-spacing:-.03em}
+.quote cite{display:block; margin-top:20px; font:600 .85rem/1 var(--f-mono); font-style:normal; opacity:.7}
+.sprint{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:28px; align-items:center; background:var(--sun)}
+.sprint h2,.sprint p{color:var(--on-accent)}
+.sprint .clock{width:120px; height:120px; border-radius:50%; border:var(--bw) solid var(--line); background:var(--surface); display:grid; place-items:center; font:800 2.4rem/1 var(--f-display); color:var(--ink); box-shadow:var(--sh-sm); position:relative}
+.sprint .clock::after{content:""; position:absolute; inset:9px; border-radius:50%; border:3px dashed var(--coral); animation:spin 14s linear infinite}
+@media (max-width:760px){.sprint{grid-template-columns:minmax(0,1fr); text-align:center} .sprint .clock{margin:auto}}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="home">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main>
+  <section class="hero">
+    <div class="blob" style="width:420px;height:420px;background:var(--sun-t);top:-120px;left:-120px"></div>
+    <div class="blob" style="width:360px;height:360px;background:var(--violet-t);bottom:-140px;left:38%;animation-delay:-4s"></div>
+    <div class="blob" style="width:300px;height:300px;background:var(--mint-t);top:40px;right:-80px;animation-delay:-8s"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow reveal"><i class="dot"></i>Private study library · seven categories</span>
+        <h1 class="reveal" data-d="1" style="margin-top:18px">Study what the <span class="hl">exam asks.</span><span class="line2 grad-text">Nothing else.</span></h1>
+        <p class="lede reveal" data-d="2">Books, practice questions, recalled past papers and exam analysis, <b>trimmed to what the exam actually tests</b> and kept up to date. No filler. Pick a category, open a file, start working.</p>
+        <div class="row reveal" data-d="3">
+          <a class="btn btn-primary btn-lg" href="library.html">Open the library <span data-icon="arrow"></span></a>
+          <a class="btn btn-lg" href="drill.html?mode=sprint" data-icon="clock">60-second sprint</a>
+        </div>
+        <div class="hero-proof reveal" data-d="4">
+          <div><b>6</b><span>parts to every answer</span></div>
+          <div><b>18</b><span>subjects drilled</span></div>
+          <div><b>60s</b><span>sprint, any time</span></div>
+        </div>
+      </div>
+      <div class="stage reveal" data-d="2">
+        <div class="back-card b2"></div><div class="back-card"></div>
+        <div class="card qcard" id="qod">
+          <div class="row"><span class="tag violet">Question of the day</span><span class="tag">Cardiology</span></div>
+          <p class="stem" id="qodStem"></p>
+          <div id="qodOpts"></div>
+          <div class="callout rule mini-why" id="qodWhy"><span class="ic" data-icon="rule"></span><h4>The rule</h4><p id="qodRule"></p></div>
+        </div>
+        <div class="sticker s1">Answer, then read why</div>
+        <div class="sticker s2"><div class="ring" style="--v:78"><b>78%</b></div><div><div style="font-size:.8rem;color:var(--ink-3)">This week</div>Cardiology</div></div>
+        <div class="sticker s3">+5 sprint best</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="eyebrow"><i class="dot" style="background:var(--violet)"></i>02 · Browse the library</span><h2 style="margin-top:12px">Seven categories</h2></div>
+        <p>Start with the category where you are weakest. Each file is written for the exam, so your time goes on what gets marked.</p>
+      </div>
+      <div class="cat-grid" id="cats"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="eyebrow"><i class="dot" style="background:var(--sun)"></i>How a question teaches</span><h2 style="margin-top:12px">Every answer comes <span class="hl mint">with a why.</span></h2></div>
+        <p>After each question you see six things, in the same place every time, so you learn to look for them.</p>
+      </div>
+      <div class="anatomy">
+        <div class="callout pattern reveal"><span class="ic" data-icon="target"></span><h4>Topic</h4><p>Which syllabus line the question sits on.</p></div>
+        <div class="callout aid reveal" data-d="1"><span class="ic" data-icon="eye"></span><h4>Deciding detail</h4><p>The one clue in the stem that settles it.</p></div>
+        <div class="callout trap reveal" data-d="2"><span class="ic" data-icon="trap"></span><h4>The trap</h4><p>The option built to catch you, and why it works.</p></div>
+        <div class="callout rule reveal"><span class="ic" data-icon="rule"></span><h4>The rule</h4><p>The fact you take away, written to be reused.</p></div>
+        <div class="callout note reveal" data-d="1"><span class="ic" data-icon="x"></span><h4>Why the others fail</h4><p>One line for every wrong option.</p></div>
+        <div class="callout aid reveal" data-d="2" style="background:var(--lilac-t)"><span class="ic" data-icon="bulb" style="background:var(--lilac)"></span><h4>Memory aid</h4><p>A short hook to bring it back under time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="standard" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow"><i class="dot" style="background:var(--coral)"></i>03 · Three rules</span><h2 style="margin-top:12px">Three rules, no exceptions</h2></div></div>
+      <div class="rules">
+        <div class="card lift rule-card reveal"><div class="n">01</div><h3>Start from the syllabus</h3><p>Every study block maps to an official syllabus line. If you can’t point to the line a topic belongs to, skip it. No side topics, no “it might come up”.</p></div>
+        <div class="card lift rule-card reveal" data-d="1"><div class="n">02</div><h3>Answer questions, not pages</h3><p>Reading helps you prepare, but answering questions is the practice. A day with no questions done doesn’t count as a study day.</p></div>
+        <div class="card lift rule-card reveal" data-d="2"><div class="n">03</div><h3>Write down every miss</h3><p>Write down, in your own words, the detail that made the right answer right. Skip that step and the question comes back and takes the mark.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap stack" style="gap:28px">
+      <div class="card panel-ink quote reveal">
+        <blockquote>Reading will not pass the exam. Answering questions <span class="hl" style="color:var(--on-accent)">under time</span> will.</blockquote>
+        <cite>the house standard</cite>
+      </div>
+      <div class="card sprint reveal">
+        <div class="clock" id="clk">60</div>
+        <div><h2 style="margin-bottom:8px">Sixty seconds. Five questions.</h2><p style="margin:0">Every answer you get wrong is listed at the end, so you can see it before you move on.</p></div>
+        <a class="btn btn-ink btn-lg" href="drill.html?mode=sprint">Start a sprint <span data-icon="play"></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/catalog.js?v=3"></script>
+<script src="assets/questions.js"></script>
+<script src="assets/shell.js?v=7"></script>
+<script>
+// categories
+const tint = c => c==='grad' ? 'sky' : c;
+document.getElementById('cats').innerHTML = MCX_CATS.map((c,i) => {
+  const items = MCX_ITEMS.filter(x => x.cat===c.id);
+  const list = i===0 ? `<ul class="mini-list">${items.map(x=>`<li><i></i>${x.title}</li>`).join('')}</ul>` : '';
+  return `<a class="card lift cat-card reveal ${i?'tint-'+tint(c.color):''}" data-d="${i%4}" href="${c.page}">
+    <span class="cat-ic c-${c.color}">${icon(c.icon)}</span>
+    <div><h3>${c.name}</h3><p>${c.blurb}</p>${list}</div>
+    <span class="go">Open ${icon('arrow')}</span></a>`;
+}).join('');
+document.querySelectorAll('#cats .reveal').forEach(el => new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.disconnect()}}),{threshold:.1}).observe(el));
+
+// ticker
+const topics = ['Acute coronary syndrome','Diabetic ketoacidosis','Aortic dissection','Acute kidney injury','Cushing syndrome','Parkinson disease','Atrial fibrillation','Pre-eclampsia','Asthma','Meningitis','Hyperkalaemia','Sepsis'];
+document.getElementById('ticker').innerHTML = [...topics,...topics].map(t=>`<span>${t}</span>`).join('');
+
+// question of the day
+const q = MCX_QUESTIONS[2];
+document.getElementById('qodStem').textContent = q.stem;
+document.getElementById('qodRule').textContent = q.rule;
+const box = document.getElementById('qodOpts');
+box.innerHTML = q.options.slice(0,4).map((o,i)=>`<button class="mini-opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span>${o}</button>`).join('');
+box.addEventListener('click', e => {
+  const b = e.target.closest('.mini-opt'); if (!b || box.dataset.done) return;
+  box.dataset.done = 1; const i = +b.dataset.i;
+  box.children[q.answer].classList.add('ok');
+  if (i !== q.answer) b.classList.add('no');
+  else { const r = b.getBoundingClientRect(); burst(r.left + 20, r.top + r.height/2); }
+  document.getElementById('qodWhy').classList.add('show');
+});
+
+// sprint clock tick
+let s = 60; setInterval(()=>{ s = s<=1 ? 60 : s-1; document.getElementById('clk').textContent = s; }, 1000);
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

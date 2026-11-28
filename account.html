@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCORE · Settings</title>
+<script src="assets/look.js?v=1"></script>
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<style>
+.acct{display:grid; grid-template-columns:260px minmax(0,1fr); gap:28px; align-items:start}
+@media (max-width:860px){.acct{grid-template-columns:minmax(0,1fr)} .side{position:static!important}}
+.side{padding:14px; position:sticky; top:96px}
+.side a{display:flex; gap:10px; align-items:center; padding:11px 12px; border-radius:var(--r-btn-sm); text-decoration:none; font-family:var(--f-ui); font-weight:700; color:var(--ink-2); border:2px solid transparent}
+.side a svg{width:18px; height:18px}
+.side a:hover{background:var(--surface-2)}
+.side a.on{background:var(--sun); color:var(--on-accent); border-color:var(--line)}
+.side .sub{padding-left:40px; font-size:.86rem; font-weight:600}
+.profile{display:flex; gap:20px; align-items:center; background:linear-gradient(120deg,var(--mint-t),var(--sky-t) 50%,var(--violet-t))}
+.profile .avatar{width:84px; height:84px} .profile .avatar svg{width:40px; height:40px}
+.set-row{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 0; border-bottom:2px solid var(--hair)}
+.set-row:last-child{border:0}
+.set-row small{display:block; color:var(--ink-3)}
+.danger{border-color:var(--coral-d)}
+section[id],.lf[id]{scroll-margin-top:96px}
+
+/* Look & feel */
+.look-head{display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap}
+.look-head h3{margin:0}
+.look-head .spacer{flex:1}
+.lf{padding-top:22px; margin-top:22px; border-top:2px dashed var(--hair)}
+.lf h4{display:flex; align-items:center; gap:10px; margin:0 0 4px; font-size:1.08rem}
+.lf h4 .n{display:grid; place-items:center; width:28px; height:28px; border-radius:calc(9px*var(--rs)); border:2px solid var(--line); background:var(--sun); color:var(--on-accent); font:800 .82rem/1 var(--f-display)}
+.lf > p{margin:0 0 14px; color:var(--ink-3); font-size:.9rem}
+.presets{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px}
+.preset{display:flex; flex-direction:column; gap:10px; padding:12px; border:2px solid var(--line); border-radius:var(--r-sm); background:var(--surface); cursor:pointer; font:700 .88rem/1.2 var(--f-ui); color:var(--ink); text-align:left; transition:transform .15s var(--ease), box-shadow .15s}
+.preset:hover{transform:translate(-2px,-2px); box-shadow:var(--sh-sm)}
+.preset[aria-pressed="true"]{background:var(--sun-t); box-shadow:var(--sh-sm); outline:3px solid var(--violet); outline-offset:2px}
+.preset .sw{display:flex; height:22px; border-radius:calc(6px*var(--rs)); overflow:hidden; border:2px solid var(--line)}
+.preset .sw i{flex:1}
+.colors{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px}
+.color{display:flex; align-items:center; gap:12px; padding:10px 12px; border:2px solid var(--hair); border-radius:var(--r-sm); background:var(--surface-2); cursor:pointer}
+.color:hover{border-color:var(--line)}
+.color input[type=color]{width:44px; height:44px; padding:0; border:2px solid var(--line); border-radius:calc(11px*var(--rbs)); background:none; cursor:pointer; flex:none; box-shadow:2px 2px 0 var(--shadow-c)}
+.color input[type=color]::-webkit-color-swatch-wrapper{padding:3px}
+.color input[type=color]::-webkit-color-swatch{border:0; border-radius:calc(7px*var(--rbs))}
+.color b{display:block; font-size:.92rem}
+.color small{display:block; color:var(--ink-3); font-size:.78rem; line-height:1.3}
+.color .undo{margin-left:auto; border:0; background:none; color:var(--ink-3); cursor:pointer; padding:6px; border-radius:8px; visibility:hidden}
+.color .undo.show{visibility:visible}
+.color .undo:hover{color:var(--ink); background:var(--surface)}
+.color .undo svg{width:16px; height:16px}
+.sub-h{font:600 .74rem/1 var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin:16px 0 10px}
+.fonts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+@media (max-width:700px){.fonts{grid-template-columns:minmax(0,1fr)}}
+.font{padding:14px; border:2px solid var(--hair); border-radius:var(--r-sm); background:var(--surface-2); display:flex; flex-direction:column; gap:8px}
+.font b{font-size:.95rem} .font small{color:var(--ink-3); font-size:.8rem; margin-top:-6px}
+.font .sample{font-size:1.15rem; line-height:1.3; color:var(--ink); padding:10px 12px; background:var(--surface); border:2px dashed var(--hair); border-radius:calc(8px*var(--rs)); min-height:52px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sliders{display:grid; gap:4px}
+.slider{display:grid; grid-template-columns:minmax(0,1fr) 200px 64px; gap:16px; align-items:center; padding:12px 0; border-bottom:2px solid var(--hair)}
+.slider:last-child{border:0}
+.slider small{display:block; color:var(--ink-3)}
+.slider output{font:700 .84rem/1 var(--f-mono); text-align:right}
+@media (max-width:640px){.slider{grid-template-columns:minmax(0,1fr) 64px} .slider input{grid-column:1/-1; grid-row:2}}
+.corner-demo{display:flex; gap:10px; margin-top:8px}
+.corner-demo span{width:34px; height:24px; border:2px solid var(--line); background:var(--violet-t)}
+.preview{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:16px; padding:18px; border:2px dashed var(--line); border-radius:var(--r); background:var(--paper)}
+@media (max-width:760px){.preview{grid-template-columns:minmax(0,1fr)}}
+.preview h3{margin:6px 0 8px; font-size:1.6rem}
+.preview p{margin:0 0 12px; color:var(--ink-2)}
+.pv-opts{display:grid; gap:8px}
+.pv-opt{display:flex; gap:10px; align-items:center; padding:10px 12px; border:2px solid var(--line); border-radius:var(--r-btn-sm); background:var(--surface); font-weight:600; font-size:.92rem}
+.pv-opt i{display:grid; place-items:center; width:26px; height:26px; border-radius:calc(8px*var(--rbs)); border:2px solid var(--line); font:700 .78rem/1 var(--f-mono); font-style:normal; background:var(--surface-2); flex:none}
+.pv-opt.ok{background:var(--mint-t)} .pv-opt.ok i{background:var(--mint)}
+.pv-opt.bad{background:var(--coral-t)} .pv-opt.bad i{background:var(--coral)}
+.sticky-save{position:sticky; bottom:16px; z-index:5; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:12px 14px; margin-top:22px; border:var(--bw) solid var(--line); border-radius:var(--r); background:color-mix(in srgb,var(--surface) 92%,transparent); backdrop-filter:blur(10px); box-shadow:var(--sh), var(--amb)}
+.sticky-save p{margin:0; font-size:.88rem; color:var(--ink-2)}
+details.lf-collapse > summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px}
+details.lf-collapse > summary::-webkit-details-marker{display:none}
+details.lf-collapse > summary::after{content:"▸"; font:700 1rem/1 var(--f-mono); color:var(--ink-3); transition:transform .2s var(--ease)}
+details.lf-collapse[open] > summary::after{transform:rotate(90deg)}
+details.lf-collapse > summary h4{margin:0}
+details.lf-collapse[open] > summary{margin-bottom:10px}
+.side-sub{display:none; flex-direction:column; gap:2px}
+.side-sub.open{display:flex}
+.side a[href="#look"]{justify-content:space-between}
+.side a[href="#look"]::after{content:"▸"; font:700 .85rem/1 var(--f-mono); color:var(--ink-3); transition:transform .2s var(--ease)}
+.side a[href="#look"].open::after{transform:rotate(90deg)}
+</style>
+<link rel="stylesheet" href="assets/cursor.css">
+</head>
+<body data-page="">
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="ambient-warm" aria-hidden="true"></div>
+<canvas id="ambient-dots" aria-hidden="true"></canvas>
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-hero"><div class="crumbs"><a href="index.html">Home</a> / Settings</div><h1 style="margin:0">Settings</h1></div>
+  <div class="acct">
+    <nav class="card side" aria-label="Settings sections">
+      <a href="#profile" class="on" data-icon="user">Profile</a>
+      <a href="#study" data-icon="target">Study settings</a>
+      <a href="#look" id="lookNav" data-icon="palette">Look &amp; feel</a>
+      <div class="side-sub" id="lookSub">
+        <a href="#lf-theme" class="sub">Colour themes</a>
+        <a href="#lf-colors" class="sub">Colours</a>
+        <a href="#lf-fonts" class="sub">Fonts</a>
+        <a href="#lf-shape" class="sub">Corners and outlines</a>
+      </div>
+      <a href="#data" data-icon="shield">Your data</a>
+    </nav>
+    <div class="stack" style="gap:22px">
+      <section class="card profile" id="profile"><span class="avatar" data-icon="user"></span><div><h2 style="margin:0">iahmadzafar</h2><p class="muted" style="margin:4px 0 10px">Studying since October 2025</p><div class="row"><span class="tag mint">12-day streak</span><span class="tag violet">1,284 questions</span></div></div><a class="btn btn-sm" style="margin-left:auto" href="#details">Edit</a></section>
+      <section class="card" id="details"><h3>Details</h3>
+        <div class="grid g2" style="margin-top:12px"><div class="field"><label for="u">Username</label><input class="input" id="u" value="iahmadzafar"></div><div class="field"><label for="e">Email</label><input class="input" id="e" value="you@example.com"></div></div>
+        <div class="row" style="margin-top:18px"><button class="btn btn-primary" onclick="toast('Saved.')">Save changes</button><button class="btn btn-ghost">Cancel</button></div>
+      </section>
+      <section class="card" id="password"><h3>Change password</h3>
+        <div class="grid g3" style="margin-top:12px">
+          <div class="field"><label for="pw-cur">Current password</label><input class="input" id="pw-cur" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+          <div class="field"><label for="pw-new">New password</label><input class="input" id="pw-new" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+          <div class="field"><label for="pw-con">Confirm new password</label><input class="input" id="pw-con" type="password" autocomplete="new-password" placeholder="Repeat new password"></div>
+        </div>
+        <div class="row" style="margin-top:18px"><button class="btn btn-primary" id="pwSave">Update password</button><span class="muted" id="pwMsg" style="font-size:.88rem"></span></div>
+      </section>
+      <section class="card" id="study"><h3>Study settings</h3>
+        <div class="set-row"><div><b>Daily goal</b><small>Questions a day before the streak counts</small></div><select class="select" style="width:auto"><option>20</option><option selected>40</option><option>60</option><option>100</option></select></div>
+        <div class="set-row"><div class="slider" style="width:100%; border:0; padding:0; background:transparent"><div><b>Number of MCQs</b><small>Questions per practice session (1 to 100)</small></div><input class="range" type="range" id="mcqCount" min="1" max="100" step="1" value="40"><output id="mcqCountV">40</output></div></div>
+        <div class="set-row"><div><b>Show explanations straight away</b><small>In practice mode, after each answer</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+        <div class="set-row"><div><b>Ask how sure I am</b><small>Before each answer</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+      </section>
+
+      <section class="card" id="look">
+        <div class="look-head">
+          <div><h3>Look &amp; feel</h3><p class="muted" style="margin:4px 0 0">Make MedCORE look the way you like to study. Every change shows straight away, on every page, and is saved on this device.</p></div>
+          <span class="spacer"></span>
+          <button class="btn btn-sm btn-ghost" id="resetAll" data-icon="refresh">Reset everything</button>
+        </div>
+
+        <div class="lf">
+          <h4><span class="n">1</span>Mode and motion</h4>
+          <div class="set-row"><div><b>Mode</b><small>Light or dark. Colours you pick below are kept separately for each mode.</small></div><div class="seg" id="modeSeg"><button data-m="light">Light</button><button data-m="dark">Dark</button></div></div>
+          <div class="set-row"><div><b>Calm motion</b><small>Turns off confetti, floating shapes and the ticker</small></div><label class="switch"><input type="checkbox" id="calm"><span></span></label></div>
+        </div>
+
+        <details class="lf lf-collapse" id="lf-theme">
+          <summary><h4><span class="n">2</span>Colour themes</h4></summary>
+          <p>A starting point for the accent colours. You can fine-tune any of them afterwards.</p>
+          <div class="presets" id="presets"></div>
+        </details>
+
+        <details class="lf lf-collapse" id="lf-colors">
+          <summary><h4><span class="n">3</span>Colours</h4></summary>
+          <p>Click a swatch to choose any colour. The arrow next to a colour puts it back to the default.</p>
+          <div class="sub-h">Accents</div>
+          <div class="colors" id="accentColors"></div>
+          <div class="sub-h">Page, text and logo · <span id="modeName">light</span> mode</div>
+          <div class="colors" id="baseColors"></div>
+        </details>
+
+        <details class="lf lf-collapse" id="lf-fonts">
+          <summary><h4><span class="n">4</span>Fonts</h4></summary>
+          <p>Pick a font for each kind of text. Lexend and Atkinson Hyperlegible are designed to stay easy to read over long sessions.</p>
+          <div class="fonts" id="fonts"></div>
+          <div class="sliders" style="margin-top:8px">
+            <div class="slider"><div><b>Text size</b><small>Scales all text on every page</small></div><input class="range" type="range" id="fs" min="0.875" max="1.25" step="0.025"><output id="fsV"></output></div>
+          </div>
+        </details>
+
+        <details class="lf lf-collapse" id="lf-shape">
+          <summary><h4><span class="n">5</span>Corners, outlines and shadows</h4></summary>
+          <p>Slide all the way left for sharp square corners, all the way right for very round ones.</p>
+          <div class="sliders">
+            <div class="slider"><div><b>Button corners</b><small>Buttons, chips, tags and the top menu</small><div class="corner-demo" aria-hidden="true"><span style="border-radius:var(--r-btn-sm)"></span><span style="border-radius:var(--r-btn)"></span><span style="border-radius:var(--r-pill)"></span></div></div><input class="range" type="range" id="rbs" min="0" max="3" step="0.1"><output id="rbsV"></output></div>
+            <div class="slider"><div><b>Box corners</b><small>Cards, panels, question boxes, inputs</small><div class="corner-demo" aria-hidden="true"><span style="border-radius:var(--r-sm)"></span><span style="border-radius:var(--r)"></span><span style="border-radius:var(--r-lg)"></span></div></div><input class="range" type="range" id="rs" min="0" max="3" step="0.1"><output id="rsV"></output></div>
+            <div class="slider"><div><b>Outline thickness</b><small>The ink border around boxes and buttons</small></div><input class="range" type="range" id="bw" min="0" max="4" step="0.5"><output id="bwV"></output></div>
+          </div>
+          <div class="set-row" style="border:0"><div><b>Shadows</b><small>Hard ink offset, soft glow only, or completely flat</small></div><div class="seg" id="shadowSeg"><button data-s="hard">Hard</button><button data-s="soft">Soft</button><button data-s="none">None</button></div></div>
+        </details>
+
+        <div class="lf">
+          <h4><span class="n">6</span>Preview</h4>
+          <p>A sample question, so you can see how your choices read in a drill.</p>
+          <div class="preview">
+            <div>
+              <span class="tag violet">Cardiology · Q12</span>
+              <h3>Inferior STEMI with low blood pressure</h3>
+              <p>62-year-old, ST elevation in II, III and aVF. BP 85/50, clear lungs, raised JVP. What do you give first?</p>
+              <div class="row"><button class="btn btn-primary btn-sm" type="button">Check answer</button><button class="btn btn-sm" type="button">Flag</button><span class="chip on">Timed</span></div>
+            </div>
+            <div class="pv-opts">
+              <div class="pv-opt"><i>A</i>Nitroglycerin</div>
+              <div class="pv-opt ok"><i>B</i>Saline bolus</div>
+              <div class="pv-opt bad"><i>C</i>Furosemide</div>
+              <div class="callout note" style="padding:12px 14px"><span class="ic" data-icon="bulb"></span><h4>The deciding detail</h4><p>Clear lungs and a raised JVP point to the right ventricle. Give fluids.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sticky-save">
+          <p>Saved automatically on this device.</p>
+          <div class="row"><button class="btn btn-sm btn-ghost" id="resetAll2">Reset everything</button><a class="btn btn-sm btn-mint" href="drill.html">Try it in a drill <span data-icon="arrow"></span></a></div>
+        </div>
+      </section>
+
+      <section class="card danger" id="data"><h3>Your data</h3><p class="muted">Your account stores your email, username and progress. Nothing else, and no advertising.</p>
+        <div class="row"><button class="btn btn-sm">Download my progress</button><button class="btn btn-sm btn-coral">Delete account</button><a class="btn btn-sm btn-ghost" href="signin.html">Sign out</a></div></section>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/shell.js?v=7"></script>
+<script>
+const root = document.documentElement, LK = window.MCX_LOOK, $ = id => document.getElementById(id);
+const mode = () => root.dataset.mode === 'dark' ? 'dark' : 'light';
+const undoIc = icon('refresh');
+
+/* mode and motion */
+const seg = document.querySelectorAll('#modeSeg button');
+const syncMode = () => { seg.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === root.dataset.mode)); $('modeName').textContent = mode(); drawColors(); };
+seg.forEach(b => b.onclick = () => { if (b.dataset.m !== root.dataset.mode) $('modeBtn').click(); });
+addEventListener('mcx:mode', () => setTimeout(syncMode));
+const calm = $('calm'); calm.checked = root.classList.contains('calm');
+calm.onchange = () => { root.classList.toggle('calm', calm.checked); localStorage.setItem('medcore.calm', calm.checked ? '1' : '0'); toast(calm.checked ? 'Calm motion on.' : 'Motion back on.'); };
+
+/* colour themes */
+function drawPresets(){
+  const L = LK.get();
+  $('presets').innerHTML = LK.PRESETS.map(([id, name, c]) => {
+    const sw = LK.ACCENTS.map(([k, , , d]) => `<i style="background:${c[k] || d}"></i>`).join('');
+    return `<button class="preset" type="button" data-p="${id}" aria-pressed="${L.preset === id}"><span class="sw">${sw}</span>${name}</button>`;
+  }).join('');
+  $('presets').querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    const p = LK.PRESETS.find(x => x[0] === b.dataset.p);
+    LK.set({preset:p[0], accents:Object.assign({}, p[2])}); drawColors(); toast(p[1] + ' colours on.');
+  });
+}
+
+/* colours */
+function colorRow(key, label, hint, value, changed){
+  return `<label class="color"><input type="color" data-k="${key}" value="${value}" aria-label="${label}"><span><b>${label}</b><small>${hint}</small></span><button class="undo ${changed ? 'show' : ''}" type="button" data-u="${key}" title="Back to default" aria-label="Reset ${label}">${undoIc}</button></label>`;
+}
+function drawColors(){
+  const L = LK.get(), m = mode(), B = L.base[m] || {};
+  $('accentColors').innerHTML = LK.ACCENTS.map(([k, l, h, d]) => colorRow('a:' + k, l, h, L.accents[k] || d, !!L.accents[k])).join('');
+  $('baseColors').innerHTML = LK.BASE_LABELS.map(([k, l, h]) => colorRow('b:' + k, l, h, B[k] || LK.BASE[m][k], !!B[k])).join('');
+  document.querySelectorAll('.colors input[type=color]').forEach(inp => inp.oninput = () => {
+    const L = LK.get(), [t, k] = inp.dataset.k.split(':');
+    if (t === 'a'){ L.accents[k] = inp.value; L.preset = 'custom'; } else { L.base[mode()] = Object.assign({}, L.base[mode()], {[k]:inp.value}); }
+    LK.save(L); inp.closest('.color').querySelector('.undo').classList.add('show');
+  });
+  document.querySelectorAll('.colors .undo').forEach(b => b.onclick = e => {
+    e.preventDefault(); const L = LK.get(), [t, k] = b.dataset.u.split(':');
+    if (t === 'a') delete L.accents[k]; else if (L.base[mode()]) delete L.base[mode()][k];
+    LK.save(L); drawColors();
+  });
+}
+
+/* fonts */
+function drawFonts(){
+  const L = LK.get(), groups = [...new Set(LK.FONTS.map(f => f[2]))];
+  $('fonts').innerHTML = LK.SLOTS.map(([slot, label, prop, def, hint]) => {
+    const sel = L.fonts[slot] || def;
+    const opts = groups.map(g => `<optgroup label="${g}">${LK.FONTS.filter(f => f[2] === g).map(f => `<option value="${f[0]}" ${f[0] === sel ? 'selected' : ''}>${f[1]}${f[0] === def ? ' (default)' : ''}</option>`).join('')}</optgroup>`).join('');
+    const stack = (LK.FONTS.find(f => f[0] === sel) || [,,,'inherit'])[3].replace(/"/g, "'");
+    const sample = slot === 'mono' ? '00:58 · Q12 of 40 · 72%' : slot === 'display' ? 'Inferior STEMI' : slot === 'ui' ? 'Check answer · Next →' : 'Clear lungs and a raised JVP point to the right ventricle.';
+    return `<div class="font"><b>${label}</b><small>${hint}</small><select class="select" data-slot="${slot}" aria-label="${label} font">${opts}</select><div class="sample" style="font-family:${stack};${slot === 'display' ? 'font-weight:800' : ''}">${sample}</div></div>`;
+  }).join('');
+  $('fonts').querySelectorAll('select').forEach(s => s.onchange = () => {
+    const L = LK.get(); L.fonts[s.dataset.slot] = s.value; LK.save(L); drawFonts();
+  });
+}
+
+/* shape and size */
+const fmt = {rs:v => Math.round(15 * v) + 'px', rbs:v => +v >= 3 ? 'Pill' : Math.round(15 * v) + 'px', bw:v => v + 'px', fs:v => Math.round(v * 100) + '%'};
+function drawShadow(){ const s = LK.get().shadow; document.querySelectorAll('#shadowSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s)); }
+function drawSliders(){
+  const L = LK.get();
+  ['rs','rbs','bw','fs'].forEach(k => { const el = $(k); el.value = L[k]; $(k + 'V').textContent = fmt[k](L[k]);
+    el.oninput = () => { $(k + 'V').textContent = fmt[k](el.value); LK.set({[k]:+el.value}); }; });
+  document.querySelectorAll('#shadowSeg button').forEach(b => b.onclick = () => { LK.set({shadow:b.dataset.s}); drawShadow(); });
+  drawShadow();
+}
+
+function drawAll(){ drawPresets(); drawColors(); drawFonts(); drawSliders(); }
+addEventListener('mcx:look', drawPresets);
+[$('resetAll'), $('resetAll2')].forEach(b => b.onclick = () => { LK.reset(); drawAll(); toast('Back to the original MedCORE look.'); });
+syncMode(); drawAll();
+
+/* side menu follows the section in view */
+const links = [...document.querySelectorAll('.side a')];
+links.forEach(a => a.addEventListener('click', () => links.forEach(x => x.classList.toggle('on', x === a))));
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ const a = links.find(l => l.getAttribute('href') === '#' + e.target.id); if (a) links.forEach(x => x.classList.toggle('on', x === a)); } }), {rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section[id], .lf[id]').forEach(s => spy.observe(s));
+const lookNav = document.getElementById('lookNav'), lookSub = document.getElementById('lookSub');
+if (lookNav && lookSub) {
+  lookNav.addEventListener('click', () => {
+    const open = lookSub.classList.toggle('open');
+    lookNav.classList.toggle('open', open);
+  });
+}
+document.querySelectorAll('.side a.sub').forEach(a => a.addEventListener('click', () => {
+  const target = document.querySelector(a.getAttribute('href'));
+  if (target && target.tagName === 'DETAILS') target.open = true;
+}));
+const mcqEl = document.getElementById('mcqCount'), mcqOut = document.getElementById('mcqCountV');
+if (mcqEl && mcqOut) {
+  const savedMcq = localStorage.getItem('mcx_mcq_count');
+  if (savedMcq) mcqEl.value = savedMcq;
+  mcqOut.textContent = mcqEl.value;
+  mcqEl.oninput = () => { mcqOut.textContent = mcqEl.value; localStorage.setItem('mcx_mcq_count', mcqEl.value); };
+}
+const pwSave = document.getElementById('pwSave');
+if (pwSave) pwSave.onclick = () => {
+  const cur = document.getElementById('pw-cur').value;
+  const nw = document.getElementById('pw-new').value;
+  const con = document.getElementById('pw-con').value;
+  const msg = document.getElementById('pwMsg');
+  if (!cur) { msg.textContent = 'Enter your current password.'; return; }
+  if (nw.length < 8) { msg.textContent = 'New password must be at least 8 characters.'; return; }
+  if (nw !== con) { msg.textContent = 'New passwords do not match.'; return; }
+  document.getElementById('pw-cur').value = '';
+  document.getElementById('pw-new').value = '';
+  document.getElementById('pw-con').value = '';
+  msg.textContent = '';
+  toast('Password updated.');
+};
+</script>
+<script src="assets/cursor.js" defer></script>
+</body>
+</html>

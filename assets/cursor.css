@@ -1,0 +1,10 @@
+/* Sitewide cursor field — extracted as-is from cursor.html (owner's effects code).
+   Only the playground's page-specific styles were left behind. */
+body{isolation:isolate}
+main{position:relative;z-index:1}
+#ambient-dots,#ambient-glow,#ambient-warm{position:fixed;pointer-events:none;z-index:0}
+#ambient-dots{inset:0;width:100%;height:100%}
+#ambient-glow{left:0;top:0;width:650px;height:650px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.58),rgba(139,124,255,.24) 46%,transparent 72%);filter:blur(48px);opacity:0;will-change:transform}
+#ambient-warm{left:0;top:0;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,197,61,.38),rgba(52,211,153,.38) 35%,transparent 72%);filter:blur(24px);opacity:0;will-change:transform}
+@media(hover:none){#ambient-glow,#ambient-warm{display:none}}
+@media print{#ambient-dots,#ambient-glow,#ambient-warm{display:none}}
