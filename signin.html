@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MedCORE · Sign in</title>
+<title>MadMedics · Sign in</title>
 <script src="assets/look.js?v=1"></script>
 <link rel="stylesheet" href="assets/theme.css?v=4">
 <style>
@@ -37,8 +37,9 @@
         <div class="field" id="fMail"><label for="mail">Email</label><div class="input-wrap"><span data-icon="mail"></span><input class="input" id="mail" type="email" autocomplete="email" placeholder="you@example.com"></div><span class="err">That email doesn’t look right.</span></div>
         <div class="field" id="fPw"><label for="pw">Password</label><div class="pw"><input class="input" id="pw" type="password" autocomplete="current-password"><button type="button" id="eye" aria-label="Show password"></button></div><span class="err">At least 8 characters.</span><span class="hint" id="forgot">Forgot it? Ask the librarian to reset it.</span></div>
         <button class="btn btn-primary btn-lg btn-block" type="submit" id="go">Sign in <span data-icon="arrow"></span></button>
+        <p id="authError" role="alert" class="err" style="margin:0"></p>
       </form>
-      <p class="muted" style="font-size:.84rem;margin:18px 0 0">Browsing the catalogue is open to everyone. Opening a file needs a free account.</p>
+      <p class="muted" style="font-size:.84rem;margin:18px 0 0">Create a free account to save your MadMedics sign in.</p>
     </div>
     <div class="auth-art" aria-hidden="true">
       <div class="card a1"><span class="tag mint">Correct</span><h3 style="margin-top:10px">Right coronary artery</h3><p class="muted" style="margin:0">Inferior leads point to the RCA.</p></div>
@@ -61,12 +62,25 @@ document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
   document.getElementById('p').textContent = up ? 'It takes about a minute and keeps your progress with you.' : 'Your progress is waiting where you left it.';
   document.getElementById('go').innerHTML = (up ? 'Create account ' : 'Sign in ') + icon('arrow');
 });
-document.getElementById('form').onsubmit = e => {
+document.getElementById('form').onsubmit = async e => {
   e.preventDefault();
   const checks = [['fMail', /\S+@\S+\.\S+/.test(document.getElementById('mail').value)], ['fPw', pw.value.length>=8]];
   if (mode==='up') checks.push(['fUser', document.getElementById('user').value.trim().length>1]);
   checks.forEach(([id,ok]) => document.getElementById(id).classList.toggle('bad', !ok));
-  if (checks.every(c=>c[1])){ toast(mode==='up' ? 'Account created. Welcome in.' : 'Signed in.'); setTimeout(()=>location.href='account.html', 900); }
+  if (!checks.every(c=>c[1])) return;
+  const button = document.getElementById('go'), error = document.getElementById('authError');
+  button.disabled = true; error.style.display = 'none';
+  try {
+    const response = await fetch('/api/auth/' + (mode === 'up' ? 'signup' : 'login'), {
+      method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin',
+      body:JSON.stringify({username:document.getElementById('user').value.trim(), email:document.getElementById('mail').value.trim(), password:pw.value})
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Please try again.');
+    const wanted = new URLSearchParams(location.search).get('next');
+    const target = wanted ? new URL(wanted, location.origin) : new URL('account.html', location.href);
+    location.href = target.origin === location.origin ? target.pathname + target.search + target.hash : 'account.html';
+  } catch (failure) { error.textContent = failure.message || 'Could not sign in. Try again.'; error.style.display = 'block'; button.disabled = false; }
 };
 </script>
 <script src="assets/cursor.js" defer></script>

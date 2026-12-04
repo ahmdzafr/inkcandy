@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MedCORE · MedCORE Systems</title>
+<title>MadMedics · MadMedics Systems</title>
 <script src="assets/look.js?v=1"></script>
 <link rel="stylesheet" href="assets/theme.css?v=4">
 <style>
@@ -31,8 +31,8 @@
   <nav id="shelf-nav"></nav>
   <section class="card shelf-hero" style="--acc:linear-gradient(135deg,var(--mint),var(--sky)); --tint:linear-gradient(120deg,var(--mint-t),var(--sky-t))">
     <div>
-      <div class="crumbs" style="margin:0"><a href="index.html">Home</a> / <a href="library.html">Library</a> / MedCORE Systems</div>
-      <h1>MedCORE <span class="grad-text">Systems.</span></h1>
+      <div class="crumbs" style="margin:0"><a href="index.html">Home</a> / <a href="library.html">Library</a> / MadMedics Systems</div>
+      <h1>MadMedics <span class="grad-text">Systems.</span></h1>
       <p class="lede">Ten organ-system books, laid out for print and for screen. Each one goes recognise, decide, act, in the order the exam tests it.</p>
       <div class="row"><a class="btn btn-ink" href="resource.html?id=cardiology">Continue Cardiology <span data-icon="arrow"></span></a><a class="btn" href="mocks-drills.html">Drill a system</a></div>
       <div class="facts"><span data-icon="layers">Ten systems</span><span data-icon="file">A4 print-ready</span></div>
@@ -52,7 +52,7 @@ const SYS = [['Cardiology','coral',34],['Neurology','violet',18],['Respiratory',
 function draw(f){
   const list = SYS.map((s,i)=>[...s,i]).filter(([,,p]) => f==='started' ? p>0 : f==='new' ? p===0 : true);
   document.getElementById('row').innerHTML = list.map(([n,c,p,i]) => `<a class="sys reveal in" href="resource.html?id=${n.toLowerCase()}">
-    <div class="cov" style="background:var(--${c})"><small>MedCORE Systems</small><span class="no">${String(i+1).padStart(2,'0')}</span><b>${n}</b></div>
+    <div class="cov" style="background:var(--${c})"><small>MadMedics Systems</small><span class="no">${String(i+1).padStart(2,'0')}</span><b>${n}</b></div>
     <div class="bar"><i style="width:${p}%"></i></div><div class="meta"><span>${p ? 'Read '+p+'%' : 'Not started'}</span><span>${p>=70?'Nearly done':''}</span></div></a>`).join('');
 }
 document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed', x===b)); draw(b.dataset.f); });

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MedCORE · Cardiology</title>
+<title>MadMedics · Cardiology</title>
 <script src="assets/look.js?v=1"></script>
 <link rel="stylesheet" href="assets/theme.css?v=4">
 <style>
@@ -59,7 +59,7 @@
       <div class="row"><a class="btn btn-ink" href="#s1">Start reading <span data-icon="arrow"></span></a><a class="btn" id="res-drill" href="drill.html">Drill this topic</a><button class="btn btn-ghost" onclick="print()">Print</button></div>
       <div class="row" style="margin-top:20px; max-width:420px"><span class="muted" style="font-size:.86rem">Read</span><div class="bar coral" id="res-bar" style="flex:1"><i style="width:0%"></i></div><b class="mono" id="res-pct" style="font-size:.84rem">0%</b></div>
     </div>
-    <div class="cover" id="res-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z"/><path d="M5 12h3l1.5-3 2.5 6 2-4h5"/></svg><span class="mono" id="res-cover-cat" style="font-size:.76rem;color:var(--on-accent)">MedCORE</span><h3 id="res-cover-title">Cardiology</h3></div>
+    <div class="cover" id="res-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z"/><path d="M5 12h3l1.5-3 2.5 6 2-4h5"/></svg><span class="mono" id="res-cover-cat" style="font-size:.76rem;color:var(--on-accent)">MadMedics</span><h3 id="res-cover-title">Cardiology</h3></div>
   </section>
 
   <div class="reader">
@@ -75,7 +75,7 @@
   const id = new URLSearchParams(location.search).get('id') || 'cardiology';
   const res = (window.MCX_RESOURCES && window.MCX_RESOURCES[id]);
   if (!res) {
-    document.title = 'MedCORE · Resource not found';
+    document.title = 'MadMedics · Resource not found';
     document.getElementById('res-title').textContent = 'Resource not found';
     document.getElementById('res-lede').textContent = 'This resource has not been added yet.';
     document.getElementById('res-prose').innerHTML = '<div class="card"><p>Return to the <a href="library.html">library</a> to browse available resources.</p></div>';
@@ -83,7 +83,7 @@
   }
 
   const c = res.color || 'coral';
-  document.title = `MedCORE · ${res.title}`;
+  document.title = `MadMedics · ${res.title}`;
   document.getElementById('res-crumbs').innerHTML = `<a href="index.html">Home</a> / <a href="${res.categoryHref || 'library.html'}">${res.category}</a> / ${res.title}`;
   document.getElementById('res-hero').style.background = `var(--${c}-t)`;
   const tagEl = document.getElementById('res-tag');

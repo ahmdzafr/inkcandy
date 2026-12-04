@@ -5,7 +5,6 @@
    Playground-only UI (sliders, copy, theme button) was left behind.
    Gating is unchanged: runs only on hover-capable devices, off under
    prefers-reduced-motion.
-   Card magnetism (pull / skew / jiggle) removed 28 Nov at owner request.
    The ambient dot field and the two glow blobs remain. */
 
 // ---------- shared loop: runs only while something is moving ----------
@@ -22,6 +21,7 @@ function createAmbient() {
   const BUCKETS = 8; // dots are batched into a few fill calls by brightness
   let w = 0, h = 0, n = 0, hx, hy, x, y, vx, vy, bucket = [], waves = [],
       gx = 0, gy = 0, wx = 0, wy = 0, alpha = 0, active = false, started = false, lastWave = -1000;
+  let enabled = window.MCX_LOOK?.get().ambient === true;
   for (let b = 0; b < BUCKETS; b++) bucket.push([]);
 
   function draw(feelOf) {
@@ -91,6 +91,7 @@ function createAmbient() {
     start() {
       started = true; gx = wx = innerWidth / 2; gy = wy = innerHeight / 2;
       addEventListener('mousemove', e => {
+        if (!enabled) return;
         const moved = Math.hypot(e.clientX - mx, e.clientY - my); mx = e.clientX; my = e.clientY;
         const now = performance.now();
         if ((!active || moved > 3) && now - lastWave > 90) { waves.push({ x: mx, y: my, t: now }); if (waves.length > 10) waves.shift(); lastWave = now; }
@@ -100,7 +101,7 @@ function createAmbient() {
       addEventListener('blur', () => { active = false; wake(); });
     },
     tick(dt) {
-      if (!started) return false;
+      if (!started || !enabled) return false;
       const busy = step(dt);
       gx += (mx - gx) * ease(.045, dt); gy += (my - gy) * ease(.045, dt);
       wx += (mx - wx) * ease(.18, dt); wy += (my - wy) * ease(.18, dt);
@@ -109,12 +110,14 @@ function createAmbient() {
       warm.style.transform = `translate3d(${wx - 115}px,${wy - 115}px,0)`;
       glow.style.opacity = warm.style.opacity = alpha.toFixed(3);
       return busy || alpha > .004 || Math.abs(mx - gx) + Math.abs(my - gy) > .5;
-    }
+    },
+    setEnabled(value) { enabled = value === true; if (!enabled) {active=false; alpha=0;waves=[];ctx.clearRect(0,0,w,h);glow.style.opacity=warm.style.opacity='0';} if (started && enabled) wake(); }
   };
 }
 const ambient = createAmbient();
+document.addEventListener('mcx:look', e => ambient.setEnabled(e.detail?.ambient === true));
 
-// ---------- the loop (ambient field only) ----------
+// ---------- ambient motion loop ----------
 function frame(now) {
   raf = 0;
   const dt = last ? Math.min(now - last, 64) / 16.667 : 1; last = now;
@@ -122,7 +125,7 @@ function frame(now) {
 }
 
 const motionOK = matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (motionOK) {
+if (motionOK && window.MCX_LOOK?.get().ambient === true) {
   ambient.start();
   wake();
 }
@@ -130,5 +133,5 @@ if (motionOK) {
 // ADAPT: repaint the dot field when the shell toggles data-mode / data-theme.
 new MutationObserver(() => ambient.repaint()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'data-theme'] });
 
-// Tuning handle (ambient only — card magnetism removed).
+// Tuning handle for the ambient field.
 window.MCX_CURSOR = { ambient, repaint: () => ambient.repaint() };

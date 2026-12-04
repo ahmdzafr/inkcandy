@@ -1,7 +1,7 @@
 window.MCX_RESOURCES = {
   'cardiology': {
     title: 'Cardiology',
-    category: 'MedCORE Systems',
+    category: 'MadMedics Systems',
     categoryHref: 'systems.html',
     tag: 'Systems book',
     color: 'coral',
@@ -152,7 +152,7 @@ window.MCX_RESOURCES = {
   },
   'neurology': {
     title: 'Neurology',
-    category: 'MedCORE Systems',
+    category: 'MadMedics Systems',
     categoryHref: 'systems.html',
     tag: 'Systems book',
     color: 'violet',
@@ -166,7 +166,7 @@ window.MCX_RESOURCES = {
   },
   'respiratory': {
     title: 'Respiratory',
-    category: 'MedCORE Systems',
+    category: 'MadMedics Systems',
     categoryHref: 'systems.html',
     tag: 'Systems book',
     color: 'sky',
@@ -180,7 +180,7 @@ window.MCX_RESOURCES = {
   },
   'dermatology': {
     title: 'Dermatology',
-    category: 'MedCORE Systems',
+    category: 'MadMedics Systems',
     categoryHref: 'systems.html',
     tag: 'Systems book',
     color: 'sun',
@@ -194,7 +194,7 @@ window.MCX_RESOURCES = {
   },
   'urology': {
     title: 'Urology',
-    category: 'MedCORE Systems',
+    category: 'MadMedics Systems',
     categoryHref: 'systems.html',
     tag: 'Systems book',
     color: 'mint',
@@ -208,7 +208,7 @@ window.MCX_RESOURCES = {
   },
   'gynaecology': {
     title: 'Gynaecology',
-    category: 'MedCORE Systems',
+    category: 'MadMedics Systems',
     categoryHref: 'systems.html',
     tag: 'Systems book',
     color: 'lilac',
@@ -222,7 +222,7 @@ window.MCX_RESOURCES = {
   },
   'obstetrics': {
     title: 'Obstetrics',
-    category: 'MedCORE Systems',
+    category: 'MadMedics Systems',
     categoryHref: 'systems.html',
     tag: 'Systems book',
     color: 'tang',
@@ -236,7 +236,7 @@ window.MCX_RESOURCES = {
   },
   'paediatrics': {
     title: 'Paediatrics',
-    category: 'MedCORE Systems',
+    category: 'MadMedics Systems',
     categoryHref: 'systems.html',
     tag: 'Systems book',
     color: 'sun',
@@ -250,7 +250,7 @@ window.MCX_RESOURCES = {
   },
   'ent': {
     title: 'ENT',
-    category: 'MedCORE Systems',
+    category: 'MadMedics Systems',
     categoryHref: 'systems.html',
     tag: 'Systems book',
     color: 'mint',
@@ -264,7 +264,7 @@ window.MCX_RESOURCES = {
   },
   'ophthalmology': {
     title: 'Ophthalmology',
-    category: 'MedCORE Systems',
+    category: 'MadMedics Systems',
     categoryHref: 'systems.html',
     tag: 'Systems book',
     color: 'violet',

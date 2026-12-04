@@ -1,1 +1,8 @@
 .DS_Store
+
+# Local Netlify folder
+.netlify
+
+# Local Cloudflare state and database exports
+.wrangler/
+_d1-backups/

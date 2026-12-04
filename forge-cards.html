@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MedCORE · Forge Cards</title>
+<title>MadMedics · Forge Cards</title>
 <script src="assets/look.js?v=1"></script>
 <link rel="stylesheet" href="assets/theme.css?v=4">
 <style>
@@ -291,7 +291,7 @@ body.forge-nav-hidden .tool,body.forge-nav-hidden .site-footer{margin-left:0}
       <div class="confidence-stars">☆☆☆☆☆</div>
     </div>
   </div>
-  <footer class="card-footer">Dec 2025 · May 2026 Intel (177 MCQs) · Core-bank Q1+Q3 repeat · MedCORE Day 22 · Hybrid Drill Sheet ACS</footer>
+  <footer class="card-footer">Dec 2025 · May 2026 Intel (177 MCQs) · Core-bank Q1+Q3 repeat · MadMedics Day 22 · Hybrid Drill Sheet ACS</footer>
   <div class="forge-brand">Forge Card 01</div>
 </article>
 
@@ -394,7 +394,7 @@ body.forge-nav-hidden .tool,body.forge-nav-hidden .site-footer{margin-left:0}
       <div class="confidence-stars">☆☆☆☆☆</div>
     </div>
   </div>
-  <footer class="card-footer">Dec 2025 · May 2026 Intel (177 MCQs) · Core-bank Q1+Q3 repeat · MedCORE Day 33 · QBank Q30/Q44/Q80/Q188</footer>
+  <footer class="card-footer">Dec 2025 · May 2026 Intel (177 MCQs) · Core-bank Q1+Q3 repeat · MadMedics Day 33 · QBank Q30/Q44/Q80/Q188</footer>
   <div class="forge-brand">Forge Card 02</div>
 </article>
 
@@ -498,7 +498,7 @@ body.forge-nav-hidden .tool,body.forge-nav-hidden .site-footer{margin-left:0}
       <div class="confidence-stars">☆☆☆☆☆</div>
     </div>
   </div>
-  <footer class="card-footer">Dec 2025 · May 2026 Intel (177 MCQs) · Core-bank Q2+Q4 repeat · MedCORE Day 39 · QBank Q3/Q34/Q38/Q39/Q109/Q189</footer>
+  <footer class="card-footer">Dec 2025 · May 2026 Intel (177 MCQs) · Core-bank Q2+Q4 repeat · MadMedics Day 39 · QBank Q3/Q34/Q38/Q39/Q109/Q189</footer>
   <div class="forge-brand">Forge Card 03</div>
 </article>
 </main>
@@ -557,7 +557,7 @@ body.forge-nav-hidden .tool,body.forge-nav-hidden .site-footer{margin-left:0}
   // confidence stars, saved per card
   cards.forEach((c, i) => {
     const s = c.querySelector('.confidence-stars'); if (!s) return;
-    const key = 'medcore.forge.conf.' + (i+1);
+    const key = 'madmedics.forge.conf.' + (i+1);
     const paint = n => { s.textContent = '★'.repeat(n) + '☆'.repeat(5-n); s.classList.toggle('set', n > 0); s.setAttribute('aria-label', n + ' of 5'); };
     paint(+localStorage.getItem(key) || 0);
     s.setAttribute('role','button'); s.tabIndex = 0;

@@ -1,10 +1,10 @@
-/* MedCORE look: light or dark, calm motion, and each reader's own colours, fonts and shape.
+/* MadMedics look: light or dark, calm motion, and each reader's own colours, fonts and shape.
    Load in <head> before the stylesheet paints:  <script src="assets/look.js"></script>
-   Choices are saved under medcore.look; Settings › Look & feel edits them through window.MCX_LOOK. */
+   Choices are saved under madmedics.look; Settings › Look & feel edits them through window.MCX_LOOK. */
 (function(){
-  const root = document.documentElement, KEY = 'medcore.look';
-  root.dataset.mode = localStorage.getItem('medcore.mode') || 'light';
-  if (localStorage.getItem('medcore.calm') === '1') root.classList.add('calm');
+  const root = document.documentElement, KEY = 'madmedics.look';
+  root.dataset.mode = localStorage.getItem('madmedics.mode') || 'light';
+  if (localStorage.getItem('madmedics.calm') === '1') root.classList.add('calm');
 
   // [id, label, group, CSS stack, Google Fonts family spec ('' = already on the device)]
   const FONTS = [
@@ -62,7 +62,7 @@
     ['grape','Grape soda',{mint:'#A3E635',coral:'#F0ABFC',sun:'#FDE68A',violet:'#A78BFA',sky:'#93C5FD'}],
     ['mono','Quiet grey',{mint:'#BFD8CC',coral:'#E3C4CF',sun:'#E9E1C8',violet:'#CBC8DE',sky:'#C6D6E2'}]
   ];
-  const DEFAULTS = {preset:'candy', accents:{}, base:{light:{}, dark:{}}, fonts:{}, rs:1, rbs:1, bw:2.5, shadow:'hard', fs:1};
+  const DEFAULTS = {preset:'candy', accents:{}, base:{light:{}, dark:{}}, fonts:{}, rs:1, rbs:1, bw:2.5, shadow:'hard', fs:1, ambient:false};
 
   const clone = o => JSON.parse(JSON.stringify(o));
   function get(){
@@ -121,7 +121,7 @@
   }
 
   addEventListener('mcx:mode', apply);
-  addEventListener('storage', e => { if (e.key === KEY || e.key === 'medcore.mode'){ if (e.key === 'medcore.mode') root.dataset.mode = e.newValue || 'light'; apply(); } });
+  addEventListener('storage', e => { if (e.key === KEY || e.key === 'madmedics.mode'){ if (e.key === 'madmedics.mode') root.dataset.mode = e.newValue || 'light'; apply(); } });
   apply();
 
   window.MCX_LOOK = {

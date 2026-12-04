@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MedCORE · Drills</title>
+<title>MadMedics · Drills</title>
 <script src="assets/look.js?v=1"></script>
 <link rel="stylesheet" href="assets/theme.css?v=4">
 <style>
@@ -266,7 +266,7 @@ function side(){
 function finish(){
   if (finished) return; finished = true;
   const secs = Math.round((Date.now()-start)/1000);
-  sessionStorage.setItem('medcore.session', JSON.stringify({
+  sessionStorage.setItem('madmedics.session', JSON.stringify({
     mode, secs, at:Date.now(),
     items: Q.map((q,i)=>({id:q.id, chosen:S[i].chosen, flag:S[i].flag, conf:S[i].conf, note:S[i].note}))
   }));

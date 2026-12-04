@@ -1,4 +1,4 @@
-/* MedCORE shell: one header, one footer, mode, reveals, toasts, confetti.
+/* MadMedics shell: one header, one footer, mode, reveals, toasts, confetti.
    Every page carries <header id="site-header"></header> and <footer id="site-footer"></footer>
    and sets <body data-page="...">. */
 (function(){
@@ -48,8 +48,8 @@
   /* ---- mode (look.js sets it in <head>; this covers pages without it) ---- */
   const root = document.documentElement;
   if (!window.MCX_LOOK){
-    root.dataset.mode = localStorage.getItem('medcore.mode') || 'light';
-    if (localStorage.getItem('medcore.calm') === '1') root.classList.add('calm');
+    root.dataset.mode = localStorage.getItem('madmedics.mode') || 'light';
+    if (localStorage.getItem('madmedics.calm') === '1') root.classList.add('calm');
   }
 
   const page = document.body.dataset.page || '';
@@ -58,35 +58,42 @@
     ['mocks','Mocks','mocks.html'],['papers','Past papers','past-papers.html'],['cards','Cards','cards.html'],['stats','Progress','stats.html']
   ];
   const MARK = `<span class="mark"><svg viewBox="0 0 24 24" ${P}><path d="M2 13h5l2-6 4 12 3-9 2 3h4"/></svg></span>`;
-  const WORDMARK = `<span class="wm"><span class="wm-med">Med</span><span class="wm-core">CORE</span></span>`;
+  const WORDMARK = `<span class="wm"><span class="wm-mad">Mad</span><span class="wm-medics">Medics</span></span>`;
 
   const head = document.getElementById('site-header');
   if (head){
     head.className = 'site-header';
     head.innerHTML = `
       <div class="wrap inner">
-        <a class="brand" href="index.html" aria-label="MedCORE home">${MARK}${WORDMARK}</a>
+        <a class="brand" href="index.html" aria-label="MadMedics home">${MARK}${WORDMARK}</a>
         <nav class="nav" id="nav" aria-label="Main">
           ${NAV.map(([k,l,h]) => `<a href="${h}" ${k===page?'aria-current="page"':''}>${l}</a>`).join('')}
         </nav>
         <div class="head-tools">
-          <span class="streak-pill" title="Days in a row with questions done">${icon('flame')}12 days</span>
+          <span class="streak-pill" title="Study progress">${icon('flame')}Study</span>
           <a class="btn icon-btn" href="account.html#look" aria-label="Look and feel settings" title="Colours, fonts and corners">${icon('palette')}</a>
           <button class="btn icon-btn" id="modeBtn" aria-label="Switch light or dark mode">${icon(root.dataset.mode==='dark'?'sun':'moon')}</button>
-          <a class="avatar" href="account.html" aria-label="Your account" title="Your account">${icon('user')}</a>
+          <a class="btn icon-btn" id="accountLink" href="signin.html" aria-label="Sign in" title="Sign in">${icon('user')}</a>
           <button class="btn icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">${icon('menu')}</button>
         </div>
       </div>`;
     const mb = document.getElementById('modeBtn');
     mb.addEventListener('click', () => {
       const next = root.dataset.mode === 'dark' ? 'light' : 'dark';
-      root.dataset.mode = next; localStorage.setItem('medcore.mode', next);
+      root.dataset.mode = next; localStorage.setItem('madmedics.mode', next);
       mb.innerHTML = icon(next==='dark'?'sun':'moon');
       window.dispatchEvent(new CustomEvent('mcx:mode', {detail:next}));
     });
     const menu = document.getElementById('menuBtn'), nav = document.getElementById('nav');
     menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
   }
+
+  fetch('/api/auth/me', {credentials:'same-origin'}).then(response => {
+    if (response.ok) {
+      const link = document.getElementById('accountLink');
+      if (link) { link.href = 'account.html'; link.setAttribute('aria-label', 'Your account'); link.title = 'Your account'; }
+    }
+  }).catch(() => {});
 
   const foot = document.getElementById('site-footer');
   if (foot){
@@ -95,7 +102,7 @@
       <div class="wrap">
         <div class="foot-top">
           <div class="foot-brand">
-            <a class="brand" href="index.html" aria-label="MedCORE home">${MARK}${WORDMARK}</a>
+            <a class="brand" href="index.html" aria-label="MadMedics home">${MARK}${WORDMARK}</a>
             <p>A study library built around the exam, kept current and accurate.</p>
             <div class="foot-strip" aria-hidden="true"><i class="c-mint"></i><i class="c-coral"></i><i class="c-sun"></i><i class="c-violet"></i></div>
           </div>
@@ -107,11 +114,11 @@
             <li><a href="stats.html">Progress</a></li><li><a href="results.html">Last session</a></li>
             <li><a href="account.html">Account</a></li><li><a href="account.html#look">Look &amp; feel</a></li>
             <li><a href="signin.html">Sign in</a></li></ul></div>
-          <div><h5>MedCORE</h5><ul>
+          <div><h5>MadMedics</h5><ul>
             <li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
         </div>
         <div class="foot-bottom">
-          <span>© 2026 MedCORE. All rights reserved. · Developed by AHMDZAFR</span>
+          <span>© 2026 MadMedics. All rights reserved. · Developed by AHMDZAFR</span>
           <span class="mono">understand it once · remember it for good</span>
         </div>
       </div>`;
@@ -125,7 +132,7 @@
     ['exam-intel','Exam Intelligence','exam-intelligence.html','var(--tang)'],
     ['quick-ref','Quick Reference','quick-reference.html','var(--sky)'],
     ['frameworks','Frameworks','frameworks.html','var(--lilac)'],
-    ['systems','MedCORE Systems','systems.html','linear-gradient(135deg,var(--mint),var(--sky))']
+    ['systems','MadMedics Systems','systems.html','linear-gradient(135deg,var(--mint),var(--sky))']
   ];
   const strip = document.getElementById('shelf-nav');
   if (strip){

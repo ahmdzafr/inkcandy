@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MedCORE · Settings</title>
+<title>MadMedics · Settings</title>
 <script src="assets/look.js?v=1"></script>
 <link rel="stylesheet" href="assets/theme.css?v=4">
 <style>
 .acct{display:grid; grid-template-columns:260px minmax(0,1fr); gap:28px; align-items:start}
+#look{width:min(100%,860px); margin-inline:auto}
 @media (max-width:860px){.acct{grid-template-columns:minmax(0,1fr)} .side{position:static!important}}
 .side{padding:14px; position:sticky; top:96px}
 .side a{display:flex; gap:10px; align-items:center; padding:11px 12px; border-radius:var(--r-btn-sm); text-decoration:none; font-family:var(--f-ui); font-weight:700; color:var(--ink-2); border:2px solid transparent}
@@ -81,8 +82,7 @@ details.lf-collapse > summary h4{margin:0}
 details.lf-collapse[open] > summary{margin-bottom:10px}
 .side-sub{display:none; flex-direction:column; gap:2px}
 .side-sub.open{display:flex}
-.side a[href="#look"]{justify-content:space-between}
-.side a[href="#look"]::after{content:"▸"; font:700 .85rem/1 var(--f-mono); color:var(--ink-3); transition:transform .2s var(--ease)}
+.side a[href="#look"]::after{content:"▸"; margin-inline-start:auto; font:700 .85rem/1 var(--f-mono); color:var(--ink-3); transition:transform .2s var(--ease)}
 .side a[href="#look"].open::after{transform:rotate(90deg)}
 </style>
 <link rel="stylesheet" href="assets/cursor.css">
@@ -108,10 +108,9 @@ details.lf-collapse[open] > summary{margin-bottom:10px}
       <a href="#data" data-icon="shield">Your data</a>
     </nav>
     <div class="stack" style="gap:22px">
-      <section class="card profile" id="profile"><span class="avatar" data-icon="user"></span><div><h2 style="margin:0">iahmadzafar</h2><p class="muted" style="margin:4px 0 10px">Studying since October 2025</p><div class="row"><span class="tag mint">12-day streak</span><span class="tag violet">1,284 questions</span></div></div><a class="btn btn-sm" style="margin-left:auto" href="#details">Edit</a></section>
+      <section class="card profile" id="profile"><span class="avatar" data-icon="user"></span><div><h2 style="margin:0" id="profileName">Your account</h2><p class="muted" style="margin:4px 0 10px" id="profileSince"></p></div></section>
       <section class="card" id="details"><h3>Details</h3>
-        <div class="grid g2" style="margin-top:12px"><div class="field"><label for="u">Username</label><input class="input" id="u" value="iahmadzafar"></div><div class="field"><label for="e">Email</label><input class="input" id="e" value="you@example.com"></div></div>
-        <div class="row" style="margin-top:18px"><button class="btn btn-primary" onclick="toast('Saved.')">Save changes</button><button class="btn btn-ghost">Cancel</button></div>
+        <div class="grid g2" style="margin-top:12px"><div class="field"><label for="u">Username</label><input class="input" id="u" readonly></div><div class="field"><label for="e">Email</label><input class="input" id="e" readonly></div></div>
       </section>
       <section class="card" id="password"><h3>Change password</h3>
         <div class="grid g3" style="margin-top:12px">
@@ -130,7 +129,7 @@ details.lf-collapse[open] > summary{margin-bottom:10px}
 
       <section class="card" id="look">
         <div class="look-head">
-          <div><h3>Look &amp; feel</h3><p class="muted" style="margin:4px 0 0">Make MedCORE look the way you like to study. Every change shows straight away, on every page, and is saved on this device.</p></div>
+          <div><h3>Look &amp; feel</h3><p class="muted" style="margin:4px 0 0">Make MadMedics look the way you like to study. Every change shows straight away, on every page, and is saved on this device.</p></div>
           <span class="spacer"></span>
           <button class="btn btn-sm btn-ghost" id="resetAll" data-icon="refresh">Reset everything</button>
         </div>
@@ -139,6 +138,7 @@ details.lf-collapse[open] > summary{margin-bottom:10px}
           <h4><span class="n">1</span>Mode and motion</h4>
           <div class="set-row"><div><b>Mode</b><small>Light or dark. Colours you pick below are kept separately for each mode.</small></div><div class="seg" id="modeSeg"><button data-m="light">Light</button><button data-m="dark">Dark</button></div></div>
           <div class="set-row"><div><b>Calm motion</b><small>Turns off confetti, floating shapes and the ticker</small></div><label class="switch"><input type="checkbox" id="calm"><span></span></label></div>
+          <div class="set-row"><div><b>Cursor glow and dots</b><small>Move the glow and animate the background dots with your pointer. Off by default.</small></div><label class="switch"><input type="checkbox" id="ambient"><span></span></label></div>
         </div>
 
         <details class="lf lf-collapse" id="lf-theme">
@@ -201,8 +201,8 @@ details.lf-collapse[open] > summary{margin-bottom:10px}
         </div>
       </section>
 
-      <section class="card danger" id="data"><h3>Your data</h3><p class="muted">Your account stores your email, username and progress. Nothing else, and no advertising.</p>
-        <div class="row"><button class="btn btn-sm">Download my progress</button><button class="btn btn-sm btn-coral">Delete account</button><a class="btn btn-sm btn-ghost" href="signin.html">Sign out</a></div></section>
+      <section class="card danger" id="data"><h3>Your data</h3><p class="muted">Your account stores your email, username and a protected password hash. Study settings and progress currently stay on this device.</p>
+        <div class="row"><button class="btn btn-sm btn-ghost" id="signOut">Sign out</button></div></section>
     </div>
   </div>
 </main>
@@ -210,6 +210,28 @@ details.lf-collapse[open] > summary{margin-bottom:10px}
 <script src="assets/shell.js?v=7"></script>
 <script>
 const root = document.documentElement, LK = window.MCX_LOOK, $ = id => document.getElementById(id);
+fetch('/api/auth/me', {credentials:'same-origin'}).then(async response => {
+  if (!response.ok) {
+    $('profileName').textContent = 'Settings on this device';
+    $('profileSince').textContent = 'Appearance preferences are saved in this browser.';
+    $('u').closest('.field').hidden = true; $('e').closest('.field').hidden = true;
+    $('signOut').closest('.row').hidden = true;
+    return;
+  }
+  const {user} = await response.json();
+  $('profileName').textContent = user.username;
+  $('profileSince').textContent = 'Member since ' + new Date(user.created_at).toLocaleDateString();
+  $('u').value = user.username; $('e').value = user.email;
+}).catch(() => {
+  $('profileName').textContent = 'Settings on this device';
+  $('profileSince').textContent = 'Appearance preferences are saved in this browser.';
+  $('u').closest('.field').hidden = true; $('e').closest('.field').hidden = true;
+  $('signOut').closest('.row').hidden = true;
+});
+$('signOut').onclick = async () => {
+  await fetch('/api/auth/logout', {method:'POST', credentials:'same-origin'});
+  location.replace('signin.html');
+};
 const mode = () => root.dataset.mode === 'dark' ? 'dark' : 'light';
 const undoIc = icon('refresh');
 
@@ -219,7 +241,9 @@ const syncMode = () => { seg.forEach(b => b.setAttribute('aria-pressed', b.datas
 seg.forEach(b => b.onclick = () => { if (b.dataset.m !== root.dataset.mode) $('modeBtn').click(); });
 addEventListener('mcx:mode', () => setTimeout(syncMode));
 const calm = $('calm'); calm.checked = root.classList.contains('calm');
-calm.onchange = () => { root.classList.toggle('calm', calm.checked); localStorage.setItem('medcore.calm', calm.checked ? '1' : '0'); toast(calm.checked ? 'Calm motion on.' : 'Motion back on.'); };
+calm.onchange = () => { root.classList.toggle('calm', calm.checked); localStorage.setItem('madmedics.calm', calm.checked ? '1' : '0'); toast(calm.checked ? 'Calm motion on.' : 'Motion back on.'); };
+const ambientToggle = $('ambient'); ambientToggle.checked = LK.get().ambient === true;
+ambientToggle.onchange = () => { LK.set({ambient:ambientToggle.checked}); toast(ambientToggle.checked ? 'Cursor effects on.' : 'Cursor effects off.'); };
 
 /* colour themes */
 function drawPresets(){
@@ -282,7 +306,7 @@ function drawSliders(){
 
 function drawAll(){ drawPresets(); drawColors(); drawFonts(); drawSliders(); }
 addEventListener('mcx:look', drawPresets);
-[$('resetAll'), $('resetAll2')].forEach(b => b.onclick = () => { LK.reset(); drawAll(); toast('Back to the original MedCORE look.'); });
+[$('resetAll'), $('resetAll2')].forEach(b => b.onclick = () => { LK.reset(); drawAll(); toast('Back to the original MadMedics look.'); });
 syncMode(); drawAll();
 
 /* side menu follows the section in view */
@@ -309,7 +333,7 @@ if (mcqEl && mcqOut) {
   mcqEl.oninput = () => { mcqOut.textContent = mcqEl.value; localStorage.setItem('mcx_mcq_count', mcqEl.value); };
 }
 const pwSave = document.getElementById('pwSave');
-if (pwSave) pwSave.onclick = () => {
+if (pwSave) pwSave.onclick = async () => {
   const cur = document.getElementById('pw-cur').value;
   const nw = document.getElementById('pw-new').value;
   const con = document.getElementById('pw-con').value;
@@ -317,6 +341,13 @@ if (pwSave) pwSave.onclick = () => {
   if (!cur) { msg.textContent = 'Enter your current password.'; return; }
   if (nw.length < 8) { msg.textContent = 'New password must be at least 8 characters.'; return; }
   if (nw !== con) { msg.textContent = 'New passwords do not match.'; return; }
+  pwSave.disabled = true;
+  try {
+    const response = await fetch('/api/auth/password', {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify({current:cur, next:nw})});
+    const result = await response.json();
+    if (!response.ok) { msg.textContent = result.error || 'Could not update password.'; return; }
+  } catch { msg.textContent = 'Could not update password.'; return; }
+  finally { pwSave.disabled = false; }
   document.getElementById('pw-cur').value = '';
   document.getElementById('pw-new').value = '';
   document.getElementById('pw-con').value = '';

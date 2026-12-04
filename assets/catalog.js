@@ -5,14 +5,14 @@ window.MCX_CATS = [
   {id:'exam-intel', page:'exam-intelligence.html', name:'Exam Intelligence & Strategy', color:'tang', icon:'target', blurb:'What keeps coming back, and where the marks cluster.'},
   {id:'quick-ref', page:'quick-reference.html', name:'Quick Reference', color:'sky', icon:'grid', blurb:'One-page sheets for thresholds, clusters and repeat topics.'},
   {id:'frameworks', page:'frameworks.html', name:'Frameworks & Interactive', color:'lilac', icon:'ladder', blurb:'Step-by-step tools for working a case from presentation to answer.'},
-  {id:'systems', page:'systems.html', name:'MedCORE Systems', color:'grad', icon:'layers', blurb:'Ten organ-system books, laid out for print and for screen.'}
+  {id:'systems', page:'systems.html', name:'MadMedics Systems', color:'grad', icon:'layers', blurb:'Ten organ-system books, laid out for print and for screen.'}
 ];
 window.MCX_ITEMS = [
   ['core-books','MCQ Architecture','How the exam is built, and how its questions are written','Book','resource.html?id=mcq-architecture'],
   ['core-books','Forge Cards','100 high-yield cards with traps and rapid-fire checks','Cards','cards.html'],
   ['core-books','Memory Master','Core file: learn it by recalling it, not rereading it','Book','resource.html?id=memory-master'],
   ['core-books','Logic-First Bank','Clinical reasoning questions on high-yield topics only','Drill','drill.html'],
-  ['mocks-drills','MedCORE Question Bank','Eighteen subjects, a breakdown for every question','Drill','drill.html'],
+  ['mocks-drills','MadMedics Question Bank','Eighteen subjects, a breakdown for every question','Drill','drill.html'],
   ['past-papers','June 2025 paper','Recalled and keyed, 140 questions','Paper','past-papers.html'],
   ['past-papers','December 2025 paper','Recalled and keyed, 200 questions','Paper','past-papers.html'],
   ['past-papers','December 2025 recalled set','Second recall, 187 questions','Paper','past-papers.html'],

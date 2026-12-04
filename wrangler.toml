@@ -1,0 +1,8 @@
+name = "madmedics"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-29"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "madmedics-users"
+database_id = "b2b990bd-8650-460e-b5b2-a96cd1d4e525"
